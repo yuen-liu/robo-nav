@@ -1,0 +1,14 @@
+{
+ "scene": "lab3f",
+ "marks": "marks.json",
+ "grid": "grid.npz",
+ "episodes": [
+  {"episode_id": "S01_short_fridge", "start": "S01",
+   "tasks": [{"category": "fridge", "type": "object", "goals": ["G_fridge"]}]},
+  {"episode_id": "M01_medium_mirror", "start": "M01",
+   "tasks": [{"category": "mirror", "type": "description", "text": "the mirror next to the coat rack",
+              "goals": ["G_mirror_coatrack"]}]},
+  {"episode_id": "L01_long_couch", "start": "L01",
+   "tasks": [{"category": "couch", "type": "object", "goals": ["G_couch_a", "G_couch_b"]}]}
+ ]
+}
