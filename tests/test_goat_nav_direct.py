@@ -198,6 +198,61 @@ class TestDirect(unittest.TestCase):
         self.assertIn("already be near it", systems[1][2][0]["text"])
         self.assertEqual(sum(1 for c in systems[1][2] if c.get("text") == "img"), 1)  # no look-around
 
+    def test_hfov_and_camera_auto_from_info(self):
+        from robo_nav.landmark.planner import planner_system
+        # Default 120 deg keeps exact Habitat prompt wording unchanged.
+        d120 = goat_nav.direct_system(None)[0]["text"]
+        self.assertIn("sees about 120 degrees.", d120)
+        self.assertIn("eight views (45 degrees apart)", d120)
+        p120 = planner_system("m", goat_nav.CAMERA)[0]["text"]
+        self.assertIn("Its camera is about 0.9 m above the floor and faces forward.", p120)
+
+        # myAGV reset info (52.52 deg Hikrobot + 0.42 m camera height) updates all 4 system prompts.
+        myagv_info = {**INFO, "hfov_deg": 52.52, "camera_height_m": 0.42}
+        cam = goat_nav.camera_desc(myagv_info)
+        hfov = goat_nav.resolve_hfov(myagv_info)
+        n_views = goat_nav.look_around_views(hfov)
+        self.assertEqual(cam, "about 42 cm above the floor")
+        self.assertAlmostEqual(hfov, 52.52)
+        self.assertEqual(n_views, 8)  # 8 * 52.52 = 420 deg > 360 deg
+
+        p53 = planner_system("m", cam, "new", hfov_deg=hfov)[0]["text"]
+        self.assertIn("about 42 cm above the floor", p53)
+        self.assertIn("sees only about 53 degrees horizontally (narrow field of view", p53)
+        self.assertNotIn("120 degrees", p53)
+
+        d53 = goat_nav.direct_system(None, "new", camera=cam, hfov_deg=hfov, n_views=n_views)[0]["text"]
+        self.assertIn("sees only about 53 degrees horizontally", d53)
+        self.assertNotIn("120 degrees", d53)
+
+        run = goat_nav.Run(FakeEnv(), None, types.SimpleNamespace(
+            subtask_steps=500, max_direct_calls=60, effort="medium", max_planner_calls=20,
+            max_driver_calls=10, instruction_steps=60, verify_arrival=1, final_approach=2,
+            camera=None, hfov=None, look_views=None), {"rgb": np.zeros((4, 4, 3), np.uint8)}, myagv_info)
+        self.assertIn("sees only about 53 degrees", run._driver_system[0]["text"])
+        self.assertIn("sees about 53 degrees", run._verify_system[0]["text"])
+        self.assertIn("sees only about 53 degrees", run._approach_system[0]["text"])
+
+        # Ultra-narrow lens (< 48 deg) automatically increases look_around views to avoid blind seams.
+        self.assertEqual(goat_nav.look_around_views(35.0), 12)
+
+    def test_policy_yaw_scale(self):
+        class FakePolicy:
+            def reset(self, _): pass
+            def act(self, _obs, _info):
+                # +30 deg/s (raw +1.0) on step 1, then STOP (-1.0 lin, 0.0 ang)
+                self.n = getattr(self, "n", 0) + 1
+                if self.n == 1:
+                    return {"action": "velocity_control", "action_args": {"linear_velocity": -1.0, "angular_velocity": 1.0}}
+                return {"action": "velocity_control", "action_args": {"linear_velocity": -1.0, "angular_velocity": 0.0}}
+
+        env = FakeEnv()
+        a = types.SimpleNamespace(subtask_steps=10, stall_steps=8, policy_yaw_scale=0.5,
+                                  camera=None, hfov=None, look_views=None)
+        run = goat_nav.Run(env, FakePolicy(), a, env.obs(), INFO)
+        self.assertEqual(run.drive("Turn left.", budget=5), "stopped")
+        self.assertAlmostEqual(math.degrees(env.yaw), 15.0, places=4)  # 30 deg scaled by 0.5 -> 15 deg
+
 
 class TestFloors(unittest.TestCase):
     def test_levels_and_tags(self):

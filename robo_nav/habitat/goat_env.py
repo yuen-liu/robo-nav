@@ -227,7 +227,8 @@ class GoatEnv:
         subtasks = [{"category": t[0], "type": t[1], "text": subtask_text(self.ep, t)} for t in self.ep["tasks"]]
         info = {"episode_index": episode, "episode_id": self.ep["episode_id"], "scene_id": self.ep["scene_id"],
                 "subtasks": subtasks, "habitat_time_step": DT, "lin_vel_range": LIN_VEL_RANGE,
-                "ang_vel_range": ANG_VEL_RANGE, "pose": self.pose()}
+                "ang_vel_range": ANG_VEL_RANGE, "hfov_deg": HFOV, "camera_height_m": CAMERA_HEIGHT,
+                "pose": self.pose()}
         return {"obs": self._obs(), "info": info}
 
     def step(self, action: dict) -> dict:
@@ -454,6 +455,7 @@ def render_tour(env: GoatEnv, episode: int, out_dir: str, n_points: int = 40, mi
     os.makedirs(out_dir, exist_ok=True)
     agent = env.sim.get_agent(0)
     n = [0]
+    poses = []
 
     def shoot(pos, yaw):
         st = habitat_sim.AgentState()
@@ -461,6 +463,7 @@ def render_tour(env: GoatEnv, episode: int, out_dir: str, n_points: int = 40, mi
         st.rotation = quat_from_angle_axis(yaw, np.array([0.0, 1.0, 0.0]))
         agent.set_state(st)
         Image.fromarray(env._obs()["rgb"]).save(os.path.join(out_dir, f"f{n[0]:05d}.jpg"), quality=90)
+        poses.append([round(float(pos[0]), 4), round(float(pos[1]), 4), round(float(pos[2]), 4), round(float(yaw), 4)])
         n[0] += 1
 
     yaw = 0.0
@@ -479,6 +482,8 @@ def render_tour(env: GoatEnv, episode: int, out_dir: str, n_points: int = 40, mi
                 shoot(p0 + (p1 - p0) * t / seg, yaw)
         for k in range(1, 13):  # look around at the point
             shoot(pts[b], yaw + k * math.pi / 6)
+    with open(os.path.join(os.path.dirname(out_dir), "poses.json"), "w") as f:
+        json.dump(poses, f)
     return n[0]
 
 

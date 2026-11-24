@@ -21,10 +21,25 @@ ARRIVE = {
 }
 
 
-def planner_system(map_md: str, camera: str = "about 20 cm above the floor", arrive: str = "old") -> List[dict]:
+def fov_note(hfov_deg: float, has_look_around: bool = True) -> str:
+    deg = round(float(hfov_deg))
+    if deg == 120:
+        return "sees about 120 degrees"
+    if hfov_deg < 80:
+        scan = "turn or use 'look_around'" if has_look_around else "turn to scan left or right"
+        return (f"sees only about {deg} degrees horizontally (narrow field of view: doorways and objects "
+                f"off to the side are out of frame unless you {scan})")
+    return f"sees about {deg} degrees"
+
+
+def planner_system(map_md: str, camera: str = "about 20 cm above the floor", arrive: str = "old",
+                   hfov_deg: float = 120.0) -> List[dict]:
+    cam_line = (f"Its camera is {camera} and faces forward."
+                if round(float(hfov_deg)) == 120
+                else f"Its camera is {camera}, faces forward and {fov_note(hfov_deg, has_look_around=True)}.")
     text = (
-        "You guide a small wheeled robot through a building using only landmarks. Its camera is "
-        f"{camera} and faces forward. You never know its coordinates; work out where it is "
+        f"You guide a small wheeled robot through a building using only landmarks. {cam_line} "
+        "You never know its coordinates; work out where it is "
         "from what the camera shows and the landmark map below, which you wrote earlier from a video of a "
         "walk through this building.\n\n"
         "A local driving policy executes your instructions. Give it one short instruction at a time that "

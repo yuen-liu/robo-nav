@@ -38,9 +38,31 @@ import numpy as np
 
 from robo_nav.claude import ask_json, client as make_client, image_block, obj_schema, print_cost, usage_summary
 from robo_nav.habitat.floors import annotate_map_md, describe_floor
-from robo_nav.landmark.planner import ARRIVE, PLAN_SCHEMA, planner_system
+from robo_nav.landmark.planner import ARRIVE, PLAN_SCHEMA, fov_note, planner_system
 
 CAMERA = "about 0.9 m above the floor"
+_VIEW_WORDS = {8: "eight", 9: "nine", 10: "ten", 12: "twelve"}
+
+
+def camera_desc(info: dict, override: Optional[str] = None) -> str:
+    if override:
+        return override
+    h = info.get("camera_height_m")
+    if h is None or abs(float(h) - 0.88) <= 0.05:
+        return CAMERA
+    h = float(h)
+    return f"about {round(h * 100)} cm above the floor" if h < 0.6 else f"about {h:.1f} m above the floor"
+
+
+def resolve_hfov(info: dict, override: Optional[float] = None) -> float:
+    return float(override if override is not None else (info.get("hfov_deg") or 120.0))
+
+
+def look_around_views(hfov_deg: float, override: Optional[int] = None) -> int:
+    if override:
+        return int(override)
+    return 8 if hfov_deg >= 48.0 else max(8, math.ceil(360.0 / (hfov_deg * 0.9)))
+
 
 DIRECT_SCHEMA = obj_schema({
     "observation": {"type": "string", "description": "what the robot camera shows right now"},
@@ -50,17 +72,20 @@ DIRECT_SCHEMA = obj_schema({
 })
 
 
-def direct_system(map_md: Optional[str], arrive: str = "old") -> List[dict]:
+def direct_system(map_md: Optional[str], arrive: str = "old", camera: str = CAMERA,
+                  hfov_deg: float = 120.0, n_views: int = 8) -> List[dict]:
     """System prompt for the VLM-only modes; arrival wording matches planner_system for a fair comparison."""
+    vn = _VIEW_WORDS.get(n_views, str(n_views))
+    step_deg = f"{360.0 / n_views:g}"
     text = (
-        f"You drive a wheeled robot through a building to find a goal. Its camera is {CAMERA}, faces "
-        "forward and sees about 120 degrees. You never know its coordinates; work out where it is from what "
+        f"You drive a wheeled robot through a building to find a goal. Its camera is {camera}, faces "
+        f"forward and {fov_note(hfov_deg, has_look_around=True)}. You never know its coordinates; work out where it is from what "
         "the camera shows" + (" and the landmark map below, which you wrote earlier from a video of a walk "
                               "through this building." if map_md else ".") + "\n\n"
         "Each turn, pick one move. 'forward' drives straight ahead `amount` meters (0.25 to 3); it stops "
         "early if something blocks it. 'turn' turns in place `amount` degrees, positive = left "
         "(counter-clockwise), negative = right, up to 180. Then you see a new camera view.\n\n"
-        "Use 'look_around' to get eight views (45 degrees apart) when you cannot tell where the robot is, "
+        f"Use 'look_around' to get {vn} views ({step_deg} degrees apart) when you cannot tell where the robot is, "
         f"'stop' only when {ARRIVE[arrive]}, and 'give_up' only if the goal cannot be found.")
     if map_md:
         text += "\n\n# Landmark map\n\n" + map_md
@@ -74,12 +99,12 @@ DRIVER_SCHEMA = obj_schema({
 })
 
 
-def driver_system() -> List[dict]:
+def driver_system(camera: str = CAMERA, hfov_deg: float = 120.0) -> List[dict]:
     """System prompt for the VLM standing in for LightNav-0 in landmark_vlm: it only sees the planner's
     instruction and the camera, like LightNav, no goal and no map."""
     text = (
-        f"You are the local driving policy of a wheeled robot. Its camera is {CAMERA}, faces forward and "
-        "sees about 120 degrees. You get one short instruction at a time, e.g. 'Go forward past the grey "
+        f"You are the local driving policy of a wheeled robot. Its camera is {camera}, faces forward and "
+        f"{fov_note(hfov_deg, has_look_around=False)}. You get one short instruction at a time, e.g. 'Go forward past the grey "
         "couch toward the wooden doors.' or 'Turn left and go through the open doorway.', and carry it out.\n\n"
         "Each turn, pick one move. 'forward' drives straight ahead `amount` meters (0.25 to 3); it stops "
         "early if something blocks it. 'turn' turns in place `amount` degrees, positive = left "
@@ -98,10 +123,12 @@ VERIFY_SCHEMA = obj_schema({
 })
 
 
-def verify_system() -> List[dict]:
+def verify_system(camera: str = CAMERA, hfov_deg: float = 120.0, n_views: int = 8) -> List[dict]:
+    vn = _VIEW_WORDS.get(n_views, str(n_views))
+    step_deg = f"{360.0 / n_views:g}"
     text = (
-        f"You check a robot's claim that it has reached its goal. Its camera is {CAMERA} and sees about 120 "
-        "degrees; you get eight views 45 degrees apart from where it stands. Be strict: a house often has "
+        f"You check a robot's claim that it has reached its goal. Its camera is {camera} and sees about "
+        f"{round(float(hfov_deg))} degrees; you get {vn} views {step_deg} degrees apart from where it stands. Be strict: a house often has "
         "several objects of the same kind (mirrors, pictures, dressers, rugs), and a description names one of "
         "them. Check every detail the goal gives -- color, material, what it is next to or above, where it is -- "
         "against what the views show. If the views do not show the details, it does not match.")
@@ -158,6 +185,12 @@ class Run:
     def __init__(self, env: EnvClient, policy, args, obs: dict, info: dict):
         self.env, self.policy, self.args = env, policy, args
         self.obs, self.info = obs, info
+        self.camera = camera_desc(info, getattr(args, "camera", None))
+        self.hfov_deg = resolve_hfov(info, getattr(args, "hfov", None))
+        self.n_views = look_around_views(self.hfov_deg, getattr(args, "look_views", None))
+        self._driver_system = driver_system(self.camera, self.hfov_deg)
+        self._verify_system = verify_system(self.camera, self.hfov_deg, self.n_views)
+        self._approach_system = direct_system(None, "new", self.camera, self.hfov_deg, self.n_views)
         self.log: List[dict] = []
         self.planner_s = 0.0
         self.usage: List[dict] = []  # planner token usage, one entry per call
@@ -188,17 +221,26 @@ class Run:
 
     def look_around(self) -> List[bytes]:
         views = []
-        for _ in range(8):
+        step_deg = 360.0 / self.n_views
+        for _ in range(self.n_views):
             views.append(jpeg(self.obs["rgb"]))
-            self.turn(45)
+            self.turn(step_deg)
         return views
 
     def drive(self, instruction: str, budget: int, stall: bool = True) -> str:
         """LightNav-0 on one instruction until it stops, stalls (if `stall`), or the budget runs out."""
         self.policy.reset({"instruction": {"text": instruction}})
         stuck = 0
+        yaw_scale = float(getattr(self.args, "policy_yaw_scale", 1.0) or 1.0)
+        alo, ahi = self.info["ang_vel_range"]
         for _ in range(budget):
-            info = self.step(self.policy.act(self.obs, None))
+            act = self.policy.act(self.obs, None)
+            if yaw_scale != 1.0:
+                aa = dict(act["action_args"])
+                ang = (alo + (float(aa["angular_velocity"]) + 1) / 2 * (ahi - alo)) * yaw_scale
+                aa["angular_velocity"] = max(-1.0, min(1.0, 2 * (ang - alo) / (ahi - alo) - 1))
+                act = {**act, "action_args": aa}
+            info = self.step(act)
             if info["stopped"]:
                 return "stopped"
             stuck = stuck + 1 if info["collided"] else 0
@@ -236,7 +278,8 @@ class Run:
         if history:
             content.append({"type": "text", "text": "Steps so far:\n" + "\n".join(history)})
         if len(views) > 1:
-            content.append({"type": "text", "text": "Look-around: view 0 is the current heading; each next view is 45 degrees further left (counter-clockwise). After the look-around the robot faces view 0 again."})
+            step_deg = f"{360.0 / len(views):g}"
+            content.append({"type": "text", "text": f"Look-around: view 0 is the current heading; each next view is {step_deg} degrees further left (counter-clockwise). After the look-around the robot faces view 0 again."})
             for v, img in enumerate(views):
                 content += [{"type": "text", "text": f"view {v}"}, image_block(img)]
         else:
@@ -285,12 +328,11 @@ class Run:
                 moves.append(f"{len(moves) + 1}. turn {deg:+.0f} deg")
         return "driver_limit"
 
-    _driver_system = driver_system()
-
     def verify(self, cl, text: str, views: List[bytes]) -> dict:
         """--verify_arrival: a separate VLM call checks the planner's 'arrived' against a fresh look-around."""
+        step_deg = f"{360.0 / len(views):g}"
         content = [{"type": "text", "text": f"Goal: {text}"},
-                   {"type": "text", "text": "Look-around from where the robot stands: view 0 is its heading; each next view is 45 degrees further left."}]
+                   {"type": "text", "text": f"Look-around from where the robot stands: view 0 is its heading; each next view is {step_deg} degrees further left."}]
         for v, img in enumerate(views):
             content += [{"type": "text", "text": f"view {v}"}, image_block(img)]
         content.append({"type": "text", "text": "Is the robot at the goal?"})
@@ -304,16 +346,12 @@ class Run:
         self.usage[-1]["role"] = "verify"
         return out
 
-    _verify_system = verify_system()
-
     def approach(self, cl, text: str) -> str:
         """--final_approach: after an accepted 'arrived', the VLM makes small moves to get right next to the goal."""
         goal = (f"{text} (The robot should already be near it. Make small moves to get right next to it, "
                 "about an arm's length away and facing it, then stop.)")
         ended = self.direct(cl, self._approach_system, goal, max_calls=self.args.final_approach, look=False)
         return "planner_arrived+approach_" + ended.split("_", 1)[1]
-
-    _approach_system = direct_system(None, "new")
 
     def landmark(self, cl, system, text: str, vlm_driver: bool = False) -> str:
         history: List[str] = []
@@ -416,6 +454,14 @@ def main():
                         help="tag map landmarks with floors (<maps>/<scene>/floors.json, robo_nav.habitat.floors) and tell the planner the robot's floor")
     parser.add_argument("--arrive_prompt", default="old", choices=sorted(ARRIVE),
                         help="When the planner/VLM may stop (landmark.planner.ARRIVE); 'old' = the first val_unseen run")
+    parser.add_argument("--hfov", type=float, default=None,
+                        help="Camera horizontal FOV in deg (default: env info['hfov_deg'], e.g. 52.5 on myAGV, else 120)")
+    parser.add_argument("--camera", default=None,
+                        help="Camera mount height description override (default: from env info['camera_height_m'] or ~0.9 m)")
+    parser.add_argument("--look_views", type=int, default=None,
+                        help="Views per 360 look_around (default: 8, raised automatically if hfov < 48 deg)")
+    parser.add_argument("--policy_yaw_scale", type=float, default=1.0,
+                        help="Scale LightNav-0 angular velocity (e.g. 0.5 on narrow 52.5 deg camera if visual servoing overshoots)")
     args = parser.parse_args()
     if bool(args.episodes) == bool(args.goals):
         parser.error("give exactly one of --episodes / --goals")
@@ -456,10 +502,13 @@ def main():
                         with open(os.path.join(args.maps, scene, "floors.json")) as f:
                             floors = json.load(f)
                         map_md = annotate_map_md(map_md, floors)
+                cam = camera_desc(info, args.camera)
+                hfov = resolve_hfov(info, args.hfov)
+                n_views = look_around_views(hfov, args.look_views)
                 if mode in ("landmark", "landmark_vlm"):
-                    system = planner_system(map_md, CAMERA, args.arrive_prompt)
+                    system = planner_system(map_md, cam, args.arrive_prompt, hfov_deg=hfov)
                 elif mode in ("vlm", "vlm_map"):
-                    system = direct_system(map_md, args.arrive_prompt)
+                    system = direct_system(map_md, args.arrive_prompt, camera=cam, hfov_deg=hfov, n_views=n_views)
                 if mode != "zeroshot":
                     cl = cl or make_client()
                 run = Run(env, policy, args, obs, info)
@@ -495,7 +544,7 @@ def main():
                     print(f"   -> subtask {k} {sub['type']}: {'SUCCESS' if score['success'] else 'miss'} "
                           f"{score['distance_to_goal']:.2f} m, SPL {score['spl']:.2f}, {run.steps} steps, {ended}", flush=True)
                 out = {"episode": idx, "only_subtask": only, "start": start, "scene": scene, "mode": mode, "arrive_prompt": args.arrive_prompt, "noise": noise,
-                       "budget_factor": args.budget_factor, "verify_arrival": args.verify_arrival, "final_approach": args.final_approach, "floors": args.floors, "ended": ended_ep,
+                       "hfov_deg": round(hfov, 2), "camera": cam, "budget_factor": args.budget_factor, "verify_arrival": args.verify_arrival, "final_approach": args.final_approach, "floors": args.floors, "ended": ended_ep,
                        "planner_s": round(run.planner_s, 1), "usage": usage_summary(run.usage), "subtasks": results, "log": run.log}
                 with open(path, "w") as f:
                     json.dump(out, f, indent=1, default=float)
