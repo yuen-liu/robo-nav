@@ -20,6 +20,7 @@ export MAMBA_ROOT_PREFIX=${MAMBA_ROOT_PREFIX:-$HOME/micromamba}
 MM=${MICROMAMBA:-$(command -v micromamba || echo "$HOME/.local/bin/micromamba")}
 export ROBO_NAV_DATA=${ROBO_NAV_DATA:-$ROOT/data}
 PY=$REPO/.venv-loc/bin/python
+[ -x "$PY" ] || PY=$ROOT/LightNav-0/.venv/bin/python
 
 DS=${1:?usage: build_maps.sh <goat|rxr> [options]}; shift
 case $DS in goat) SPLIT=val_seen; TOURS=$ROBO_NAV_DATA/goat_tours; EXTRA=(--navmesh_cell_height 0.05);;

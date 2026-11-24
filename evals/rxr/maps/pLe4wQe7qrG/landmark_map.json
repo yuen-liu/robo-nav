@@ -1,0 +1,212 @@
+{
+ "landmarks": [
+  {
+   "name": "entrance doorway",
+   "description": "rectangular stone-framed doorway opening into a brighter adjoining space",
+   "seen_at": [
+    0,
+    8,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "stone altar table",
+   "description": "T-shaped stone table on a single central stone pillar set on a raised stone floor slab",
+   "seen_at": [
+    0,
+    1,
+    2,
+    7,
+    8,
+    9,
+    11,
+    12,
+    18
+   ]
+  },
+  {
+   "name": "arched wall niche",
+   "description": "shallow arched recess in the weathered stone wall flanked by two tall square stone pillars behind the stone altar table",
+   "seen_at": [
+    0,
+    1,
+    2,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "mounted wall plaques",
+   "description": "pair of vertical rectangular carved stone slabs mounted side-by-side on the plaster wall near the low stone partition",
+   "seen_at": [
+    1,
+    5,
+    6,
+    10
+   ]
+  },
+  {
+   "name": "low stone partition",
+   "description": "waist-high grey stone wall with a central gap and tall slender columns supporting a dark overhead beam",
+   "seen_at": [
+    5,
+    7,
+    10,
+    13,
+    17,
+    18,
+    24,
+    30,
+    31
+   ]
+  },
+  {
+   "name": "paired round columns",
+   "description": "two pairs of tall grey stone columns standing on the low stone partition next to its central gap",
+   "seen_at": [
+    6,
+    7,
+    13,
+    17,
+    18,
+    24
+   ]
+  },
+  {
+   "name": "right wooden choir stalls",
+   "description": "dark carved wooden stalls with a curved coffered canopy and a long front bench on the wall adjacent to the mounted wall plaques",
+   "seen_at": [
+    14,
+    15,
+    16,
+    17,
+    19,
+    24,
+    25,
+    26,
+    27
+   ]
+  },
+  {
+   "name": "left wooden choir stalls",
+   "description": "dark carved wooden stalls with a curved coffered canopy and a long front bench on the wall opposite the mounted wall plaques",
+   "seen_at": [
+    20,
+    21,
+    22,
+    24,
+    27,
+    28,
+    30,
+    31
+   ]
+  },
+  {
+   "name": "back wooden choir stalls",
+   "description": "short section of dark carved wooden stalls with a coffered canopy along the rear wall between the two side stall rows",
+   "seen_at": [
+    21,
+    23,
+    27,
+    32
+   ]
+  },
+  {
+   "name": "wooden lectern",
+   "description": "small pitched-roof wooden book rest mounted on a post attached to the front bench of the wooden choir stalls",
+   "seen_at": [
+    15,
+    20,
+    21,
+    27
+   ]
+  },
+  {
+   "name": "center stone pedestal",
+   "description": "slender stone pillar on a square stone base standing in the middle of the patterned stone floor between the two rows of wooden choir stalls",
+   "seen_at": [
+    17,
+    22,
+    24
+   ]
+  },
+  {
+   "name": "rear corner recess",
+   "description": "alcove with a smooth white plaster pillar next to a brown wall at the back corner between the left and back wooden choir stalls",
+   "seen_at": [
+    28,
+    29,
+    32
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "from": "entrance doorway",
+   "to": "stone altar table",
+   "how": "With the entrance doorway on your right, move forward toward the arched wall niche; the stone altar table is ahead on the left on a raised stone slab."
+  },
+  {
+   "from": "stone altar table",
+   "to": "mounted wall plaques",
+   "how": "Pass the stone altar table and arched wall niche on your left, go into the corner ahead, and turn left to face the mounted wall plaques along the wall near the low stone partition."
+  },
+  {
+   "from": "mounted wall plaques",
+   "to": "low stone partition",
+   "how": "From the mounted wall plaques, turn toward the paired round columns to reach the central gap in the low stone partition."
+  },
+  {
+   "from": "low stone partition",
+   "to": "right wooden choir stalls",
+   "how": "Step through the gap in the low stone partition with the paired round columns on your left and turn right to enter the aisle of the right wooden choir stalls."
+  },
+  {
+   "from": "right wooden choir stalls",
+   "to": "center stone pedestal",
+   "how": "Step out from the front bench of the right wooden choir stalls into the central patterned stone floor where the center stone pedestal stands."
+  },
+  {
+   "from": "center stone pedestal",
+   "to": "left wooden choir stalls",
+   "how": "From the center stone pedestal near the low stone partition, cross to the opposite side and enter the aisle behind the front bench and wooden lectern of the left wooden choir stalls."
+  },
+  {
+   "from": "left wooden choir stalls",
+   "to": "back wooden choir stalls",
+   "how": "Walk straight down the aisle of the left wooden choir stalls away from the low stone partition until you reach the back wooden choir stalls ahead."
+  },
+  {
+   "from": "back wooden choir stalls",
+   "to": "right wooden choir stalls",
+   "how": "At the back wooden choir stalls, turn around to face the center stone pedestal and low stone partition, then turn right into the rear corner of the right wooden choir stalls."
+  },
+  {
+   "from": "right wooden choir stalls",
+   "to": "rear corner recess",
+   "how": "From the back end of the right wooden choir stalls, turn left to face across the floor, then walk forward passing the back wooden choir stalls on your left and the right wooden choir stalls on your right straight into the rear corner recess ahead."
+  },
+  {
+   "from": "rear corner recess",
+   "to": "left wooden choir stalls",
+   "how": "Turn right to back out of the rear corner recess and step onto the raised wooden walkway of the left wooden choir stalls facing the low stone partition."
+  }
+ ],
+ "walk_summary": [
+  "Start with the entrance doorway on the right and move forward past the stone altar table and arched wall niche on the left into the corner.",
+  "Turn left toward the mounted wall plaques next to the low stone partition and paired round columns, then turn around in the corner to look back toward the stone altar table and entrance doorway.",
+  "Turn right and pass through the central gap in the low stone partition beside the paired round columns.",
+  "Turn right into the aisle of the right wooden choir stalls, passing the wooden lectern on the left, then step out onto the central patterned floor by the center stone pedestal and low stone partition.",
+  "Move into the aisle of the left wooden choir stalls and walk straight past its wooden lectern on the right all the way to the back wooden choir stalls.",
+  "Turn around to face the center stone pedestal and low stone partition, then turn right into the back corner of the right wooden choir stalls.",
+  "Turn left and walk across between the back wooden choir stalls on the left and the right wooden choir stalls on the right straight into the rear corner recess.",
+  "Turn right out of the rear corner recess onto the platform of the left wooden choir stalls to face the low stone partition in the distance, then turn left in place back toward the rear corner recess and back wooden choir stalls."
+ ],
+ "source": {
+  "video": null,
+  "frames": "/usr/local/google/home/bridgetliu/robonav/data/vlnce_tours/pLe4wQe7qrG/frames",
+  "n_keyframes": 33,
+  "camera": "about 0.9 m above the floor"
+ }
+}

@@ -34,6 +34,8 @@ def scored(e):
 def at_budget(s, factor):
     """(success, spl) of subtask s had its budget been ceil(factor x geodesic / MAX_LIN) steps."""
     geo = s["geodesic_m"]
+    if not math.isfinite(geo):
+        return None
     b = max(1, math.ceil(factor * geo / MAX_LIN))
     track = s.get("track")
     if track is None:

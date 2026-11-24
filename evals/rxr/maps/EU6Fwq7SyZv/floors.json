@@ -1,0 +1,152 @@
+{
+ "levels": [
+  -2.4,
+  0.04,
+  3.6
+ ],
+ "landmarks": {
+  "twin beds": [
+   3
+  ],
+  "white nightstand": [
+   3
+  ],
+  "distressed wooden door": [
+   3
+  ],
+  "green vanity": [
+   3
+  ],
+  "glass shower enclosure": [
+   3
+  ],
+  "white toilet": [
+   3
+  ],
+  "wooden loft railing": [
+   3
+  ],
+  "wooden armoire": [
+   3
+  ],
+  "grey trunk": [
+   3
+  ],
+  "upholstered armchair": [
+   3
+  ],
+  "wooden staircase": [
+   2,
+   3
+  ],
+  "pool table": [
+   2
+  ],
+  "tall grid windows": [
+   2
+  ],
+  "wooden dining table": [
+   2
+  ],
+  "stainless steel range": [
+   2
+  ],
+  "white farmhouse sink": [
+   2
+  ],
+  "arched hutch": [
+   2
+  ],
+  "white console table": [
+   2
+  ],
+  "wall map": [
+   2
+  ],
+  "lower wooden stairs": [
+   1,
+   2
+  ],
+  "stone wall with recessed windows": [
+   1
+  ],
+  "wooden bench": [
+   1
+  ],
+  "patterned area rug": [
+   1
+  ],
+  "open white door": [
+   1
+  ],
+  "wooden flag": [
+   1
+  ],
+  "grey stone pillar": [
+   1
+  ],
+  "magazine shelves": [
+   1
+  ],
+  "dark exterior door": [
+   1
+  ],
+  "grey chest of drawers": [
+   1
+  ],
+  "carved floor lamp": [
+   2
+  ],
+  "brown wooden sideboard": [
+   2
+  ],
+  "beige chaise lounges": [
+   2
+  ],
+  "patchwork sofa": [
+   2
+  ],
+  "barrel stool": [
+   2
+  ],
+  "white plaster fireplace": [
+   2
+  ],
+  "patterned wingback armchair": [
+   2
+  ],
+  "grey glass-front cabinet": [
+   2
+  ],
+  "double glass doors with urns": [
+   2
+  ],
+  "large bed with tufted headboard": [
+   3
+  ],
+  "dark wooden hutch": [
+   3
+  ],
+  "white four-drawer chest": [
+   3
+  ],
+  "built-in wooden bookshelves": [
+   2
+  ],
+  "wooden desk": [
+   2
+  ],
+  "Z-brace wooden door": [
+   2
+  ],
+  "enclosed wooden stairs": [
+   2
+  ],
+  "upholstered wooden bench": [
+   2
+  ],
+  "pool cue rack": [
+   2
+  ]
+ }
+}

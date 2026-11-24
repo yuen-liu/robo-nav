@@ -39,7 +39,7 @@ OUT=${2:?usage: run_eval.sh <goat|rxr|r2r> <out_dir> [options] [-- goat_nav args
 shift 2
 case $DS in goat|rxr|r2r) ;; *) echo "dataset must be goat, rxr or r2r"; exit 2;; esac
 SPLIT=val_unseen; K=1; ENV_GPU=0; NAV_GPU=; PORT=5560; GOALS=; LIST=; EPISODES=
-MAPS=evals/$DS/maps; [ $DS = r2r ] && MAPS=
+MAPS=evals/$DS/maps; [ $DS = r2r ] && MAPS=evals/rxr/maps
 while [ $# -gt 0 ]; do
   case $1 in
     --goals) GOALS=$2;; --episode_list) LIST=$2;; --episodes) EPISODES=$2;;
@@ -51,7 +51,7 @@ while [ $# -gt 0 ]; do
   shift 2
 done
 NAV_ARGS=("$@")
-[ $(( ${GOALS:+1} + ${LIST:+1} + ${EPISODES:+1} )) = 1 ] || { echo "give exactly one of --goals / --episode_list / --episodes"; exit 2; }
+[ $(( ${GOALS:+1}${GOALS:-0} + ${LIST:+1}${LIST:-0} + ${EPISODES:+1}${EPISODES:-0} )) = 1 ] || { echo "give exactly one of --goals / --episode_list / --episodes"; exit 2; }
 [ -n "$GOALS" ] && [ $DS != goat ] && { echo "--goals is GOAT only"; exit 2; }
 
 [ -n "${ROBO_NAV_ENV_FILE:-}" ] && { set -a; source "$ROBO_NAV_ENV_FILE"; set +a; }

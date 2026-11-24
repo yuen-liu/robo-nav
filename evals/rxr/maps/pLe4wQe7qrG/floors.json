@@ -1,0 +1,43 @@
+{
+ "levels": [
+  0.1
+ ],
+ "landmarks": {
+  "entrance doorway": [
+   1
+  ],
+  "stone altar table": [
+   1
+  ],
+  "arched wall niche": [
+   1
+  ],
+  "mounted wall plaques": [
+   1
+  ],
+  "low stone partition": [
+   1
+  ],
+  "paired round columns": [
+   1
+  ],
+  "right wooden choir stalls": [
+   1
+  ],
+  "left wooden choir stalls": [
+   1
+  ],
+  "back wooden choir stalls": [
+   1
+  ],
+  "wooden lectern": [
+   1
+  ],
+  "center stone pedestal": [
+   1
+  ],
+  "rear corner recess": [
+   1
+  ]
+ }
+}

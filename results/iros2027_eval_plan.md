@@ -38,16 +38,18 @@ To make that claim reviewer-proof, experiments separate two orthogonal axes plus
 
 ### B. Planner / VLM Reasoning Layer (`robo_nav/claude.py`)
 
-**Goal:** Plot **map gain ($\text{SR}_{\text{vlm\_map}} - \text{SR}_{\text{vlm}}$, and $\text{SR}_{\text{landmark}}$) vs. planner strength / cost**. Run first on the fixed long-horizon subsets (`evals/goat/far_goals_10m.json` [120 goals] + `evals/rxr/rxr_far_12m.json` [120 episodes]), reusing the committed maps in `evals/{goat,rxr}/maps/` for an apples-to-apples planner comparison.
+**Goal:** Plot **map gain ($\text{SR}_{\text{vlm\_map}} - \text{SR}_{\text{vlm}}$, and $\text{SR}_{\text{landmark}}$) vs. planner strength / cost / latency**.
+- **Cross-benchmark frontier triad (all 14 benchmarks, 180–330 stratified subsets):** **`gemini-4-argon`** (reference baseline) + **`gemini-4-neon`** *(or `gemini-4-carbon`)* + **`claude-opus-5-5`**.
+- **5-point capability/cost curve (on `far_goals_10m` + `rxr_far_12m` + `r2r_val_218`):** **`Qwen3-VL-8B`** ($0 local) $\to$ **`gemini-4-hydrogen` / `gemini-3.8-flash`** (cheap tier) $\to$ **`gemini-4-argon`** $\to$ **`gemini-4-neon`** (fast frontier) $\to$ **`gemini-4-carbon` + `claude-opus-5-5`** (heavy frontier).
 
-| Status | Planner / VLM | Why Test It | How to Run (`robo_nav/claude.py`) |
-| :--- | :--- | :--- | :--- |
-| **Done (Baseline)** | **`gemini-4-argon`** | Reference planner & map annotator used for all shipped maps and initial Habitat runs. | `ROBO_NAV_VLM=gemini ROBO_NAV_GEMINI_MODEL=gemini-4-argon` |
-| **Next up** | **`gemini-4-carbon`** | Next Gemini 4 frontier comparison against Argon on identical maps & fixed starts. | `ROBO_NAV_VLM=gemini ROBO_NAV_GEMINI_MODEL=gemini-4-carbon` *(add price row in `claude.py`)* |
-| **Next up** | **Claude Opus 5.5** (`claude-opus-5-5`) | Second frontier model family; backend + pricing already wired (previously only tested on 12-ep MuJoCo pilot). | `ROBO_NAV_VLM=claude` (`ANTHROPIC_API_KEY`) |
-| **High priority** | **Flash-tier Gemini** (e.g., `gemini-3.8-flash` / latest Flash) | Low latency & low API cost — realistic on-robot deployable choice; tests if weaker/cheaper planners gain *more* from `landmark_map.md`. | `ROBO_NAV_VLM=gemini ROBO_NAV_GEMINI_MODEL=<flash-id>` |
-| **High priority** | **Gemini Robotics-ER** `(verify current model ID)` | Tuned for embodied & spatial reasoning; directly targets object-instance disambiguation (e.g., the "wrong mirror" failure mode). | `ROBO_NAV_VLM=gemini ROBO_NAV_GEMINI_MODEL=<robotics-er-id>` |
-| **Reproducibility** | **Qwen3-VL-8B / 32B-Instruct** (local vLLM) | Open-weight planner for full reproducibility with zero API spend. | `ROBO_NAV_VLM=qwen ROBO_NAV_QWEN_MODEL=Qwen/Qwen3-VL-8B-Instruct` |
+| Status | Planner / VLM | Rate Card (In / Out per 1M) | Why Test It | How to Run (`robo_nav/claude.py`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Done (Baseline)** | **`gemini-4-argon`** | `$2 / $10` *(thru Nov 30)* $\to$ `$4 / $20` | Reference planner & map annotator used for all shipped maps, full GOAT `val_unseen` (59.3% vs. 50.5% SR), and `rxr12_b2` (62.5% `vlm_map` vs. 50.0% `vlm`). | `ROBO_NAV_VLM=gemini ROBO_NAV_GEMINI_MODEL=gemini-4-argon` |
+| **Core Triad / Robot** | **`gemini-4-neon`** | **`$3.00 / $15.00`** flat (`$0.15` cache) | Matches/edges out Carbon on agentic reasoning at **~2$\times$ output speed (~110 tok/s)** and leaner thinking tokens — top choice for **on-robot `myAGV`** latency and 25% cheaper than post-Nov-30 Argon/Carbon. | `ROBO_NAV_VLM=gemini ROBO_NAV_GEMINI_MODEL=gemini-4-neon` |
+| **Core Subset Ceiling** | **`gemini-4-carbon`** | `$2 / $10` *(thru Nov 30)* $\to$ `$4 / $20` | Heavy Gemini 4 flagship (~10 pts higher reasoning index than Argon); run on core subsets **before Nov 30** while still half-price. | `ROBO_NAV_VLM=gemini ROBO_NAV_GEMINI_MODEL=gemini-4-carbon` |
+| **Core Triad** | **Claude Opus 5.5** (`claude-opus-5-5`) | `$4.00 / $20.00` (`$0.20` cache) | Second frontier model family; already verified on 48-ep MuJoCo `batch1` (`landmark` 8/12 vs. `zeroshot` 2/12). | `ROBO_NAV_VLM=claude` (`ANTHROPIC_API_KEY`) |
+| **Cheap / Fast Tier** *(pick one)* | **`gemini-4-hydrogen`** *or* **`gemini-3.8-flash`** | Hydrogen: `$1.50 / $7.50`<br>3.8-Flash: `$0.75 / $3.75` *(thru Dec 31)* | Tests whether cheaper/faster models gain *more* from `landmark_map.md` (+ map-annotator ablation). `gemini-4-hydrogen` is much stronger on agentic benchmarks; `gemini-3.8-flash` is lowest cost and matches MuJoCo pilots. | `ROBO_NAV_VLM=gemini ROBO_NAV_GEMINI_MODEL=gemini-4-hydrogen` *(or `gemini-3.8-flash`)* |
+| **Reproducibility** | **Qwen3-VL-8B / 32B-Instruct** (local vLLM) | **`$0.00`** (local GPU) | Open-weight planner for full reproducibility with zero API spend. | `ROBO_NAV_VLM=qwen ROBO_NAV_QWEN_MODEL=Qwen/Qwen3-VL-8B-Instruct` |
 
 ---
 
@@ -81,28 +83,30 @@ To make that claim reviewer-proof, experiments separate two orthogonal axes plus
 5. **IR2R-CE** (or **LHPR-VLN**) for persistent-scene multi-instruction VLN.
 6. **Planner-strength & driver-strength sweeps** (`DualVLN`, `StreamVLN`, Flash, Qwen3-VL).
 
-> **Navmesh note (from `LightNav-0/docs/EVAL_HABITAT.md`):**
+> **Step-budget & Navmesh rules:**
+> - **Always run at `--subtask_steps 500` (never truncate at `--budget_factor 2.0` at runtime):** `goat_env.py` logs per-step `[dtg, path_m]` in `track`, so `goal_report.py --factors 1.5 2.0 3.0 4.0` computes tighter budgets offline without prematurely cutting off `landmark` episodes mid-route. Pass `--floors --verify_arrival 2 --arrive_prompt new` on `0.25 m` / `0.10 m` object/instance tasks (+13.7 pt SR in GOAT pilot).
+> - **Episode budget:** Run `zeroshot` drivers ($0 API) on **full official splits**; run API-backed modes (`landmark`, `vlm_map`) on **180–330 deterministic scene-stratified episodes per benchmark** first, expanding to full splits where extra compute/quota permits.
 > - **Use `--navmesh_cell_height 0.05`** for **GOAT-Bench** and **HM3D ObjectNav v2** (fixes 0.05–0.15 m vertical floor offset).
-> - **Leave it OFF** for **HM3D ObjectNav v1**, **MP3D ObjectNav**, **R2R-CE**, **RxR-CE**, and **HM3D-OVON** (so numbers match published evaluations; OVON uses `0.25 m` success radius).
+> - **Leave it OFF** for **HM3D ObjectNav v1**, **MP3D ObjectNav**, **R2R-CE**, **RxR-CE**, **IR2R-CE**, **REVERIE-CE / SOON-CE**, and **HM3D-OVON** (`0.25 m` SR).
 
-### Full 14-Benchmark Candidate Matrix
+### Full 14-Benchmark Matrix
 
-| # | Benchmark | Task | Horizon | Tier | Repo / Map Status & Notes |
+| # | Benchmark | Task | Horizon | Status / Subset Target | Repo / Map Status & Notes |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **GOAT-Bench (`hm3d/v1`) + Image Goals** | Lifelong multi-goal (object + desc + image) | Long | **Must** | Object + desc done; add image-goal matching against tour keyframes / map to compare with published GOAT numbers. (`0.25 m` SR, `--navmesh_cell_height 0.05`, 36 HM3D maps ready.) |
-| 2 | **RxR-CE (`RxR_VLNCE_v0`)** | Fine-grained VLN (MP3D) | Med–Long | **Must** | `rxr_far_12m.json` (120 eps) ready; run full English `val_unseen` (3,669 eps, or fixed 500-ep subset) to compare to LightNav-0's 73.6 SR (`3.0 m`). |
-| 3 | **R2R-CE (`R2R_VLNCE_v1-3`)** | VLN (MP3D) | Short–Med | **Must** | Already supported in `goat_env.py --dataset r2r` (1,839 `val_unseen` eps, `3.0 m`); reuses MP3D maps (+1 scene). |
-| 4 | **HM3D-OVON** (`seen` / `synonyms` / `unseen`) | Open-vocab ObjectNav | Short–Med | **Must** | 3 splits (3,000 eps each; subsample e.g. 500 fixed IDs/split); `objectnav_ovon.yaml` exists (`0.25 m` SR); reuses 36 HM3D maps (verify scene IDs). |
-| 5 | **IR2R-CE** (Iterative VLN) | Sequential VLN tours in persistent scene | Long | **Strong** | Closest VLN benchmark to our persistent scene-map story (MP3D scenes). |
-| 6 | **LHPR-VLN / LH-VLN** *(CVPR 2025)* | Multi-stage long-horizon VLN (~150 steps) | Long | **Strong** | Purpose-built long-horizon benchmark; requires separate `NavGen` platform — pick **either** IR2R-CE or LHPR-VLN. |
-| 7 | **HM3D ObjectNav v2** | ObjectNav (HM3D v0.2) | Short–Med | **Good** | 1,000 `val` eps; `objectnav_hm3d_v2.yaml` exists (`0.1 m` SR, requires `--navmesh-cell-height 0.05`). |
-| 8 | **MP3D ObjectNav v1** | ObjectNav (MP3D, 21 cats) | Short–Med | **Good** | 2,195 `val` eps; `objectnav_mp3d.yaml` exists (`0.1 m` SR); reuses RxR MP3D maps. |
-| 9 | **INSIGHT-Bench** | Deployment-style VLN (in/outdoor) | Mixed | **Good** | 1,097 eps, same 120° camera interface; caveat: LightNav-0's own benchmark. |
-| 10 | **InstanceImageNav (HM3D)** | Image-goal instance nav | Short–Med | Optional | Redundant once GOAT-Bench image goals (#1) are implemented. |
-| 11 | **VLN-PE** *(ICCV 2025)* `(verify)` | VLN with physical robot embodiments | Medium | Optional | Nice sim-to-real bridge, heavier setup. |
-| 12 | **MultiON** | Sequential multi-object | Long | Optional | Older synthetic-object setup; superseded by GOAT-Bench. |
-| 13 | **A-EQA / OpenEQA** | Embodied question answering | Long | Optional | Tests scene memory, but shifts task away from navigation. |
-| 14 | **REVERIE / SOON** | Remote object grounding | Medium | **Skip** | Mostly discrete MP3D connectivity graphs. |
+| 1 | **GOAT-Bench (`hm3d/v1`) + Image Goals** | Lifelong multi-goal (object + desc + image) | Long | **Text `val_unseen` done** (Argon: 59.3% vs 50.5% SR); add 822 image goals | Add image-goal rendering + tour keyframe / VLM matching (`0.25 m` SR, `--navmesh_cell_height 0.05`, 36/36 HM3D maps ready). |
+| 2 | **RxR-CE (`RxR_VLNCE_v0`)** | Fine-grained VLN (MP3D) | Med–Long | **`rxr12_b2` VLM modes done** (62.5% `vlm_map` vs 50.0% `vlm`); `zeroshot` + 500-step `landmark` running in `tmux` | 11/11 MP3D maps (`pLe4wQe7qrG` built); run full 3,669 `zeroshot` + 180–330 stratified VLM subset (`3.0 m`). |
+| 3 | **R2R-CE (`R2R_VLNCE_v1-3`)** | VLN (MP3D) | Short–Med | **Running in `tmux`** (`evals/r2r/r2r_val_218.json` + full 1,839 `zeroshot`) | Supported in `goat_env.py --dataset r2r` (`3.0 m`); reuses all 11 MP3D maps (`evals/rxr/maps`). |
+| 4 | **HM3D-OVON** (`seen` / `synonyms` / `unseen`) | Open-vocab ObjectNav | Short–Med | **180 eps / split** (540 total) + full `zeroshot` | `objectnav_ovon.yaml` (`0.25 m` SR); add raw-sim `load_objectnav()` in `goat_env.py`; reuses 36 HM3D maps. |
+| 5 | **IR2R-CE** (Iterative VLN) | Sequential VLN tours in persistent scene | Long | **110–200 tours** (MP3D) | Multi-instruction `tasks` list in `goat_env.py`; reuses 11 MP3D maps. |
+| 6 | **LHPR-VLN / LH-VLN** *(CVPR 2025)* | Multi-stage long-horizon VLN (~150 steps) | Long | **180 fixed episodes** | Separate `NavGen` platform behind `goat_env` 6-command ZMQ wrapper + new tour maps. |
+| 7 | **HM3D ObjectNav v2** | ObjectNav (HM3D v0.2) | Short–Med | **216 stratified eps** + full 1,000 `zeroshot` | `0.1 m` SR, requires `--navmesh_cell_height 0.05` + `--arrive_prompt new --final_approach 3`; reuses 36 HM3D maps. |
+| 8 | **MP3D ObjectNav v1** | ObjectNav (MP3D, 21 cats) | Short–Med | **220 stratified eps** + full 2,195 `zeroshot` | `0.1 m` SR (no navmesh rebake); reuses 11 MP3D maps + `load_objectnav()`. |
+| 9 | **INSIGHT-Bench** | Deployment-style VLN (in/outdoor) | Mixed | **180 eps across 36 stratified scenes** | 1,097 eps across 210 scenes, 120° camera; wrap `Light-INSIGHT-Bench` over ZMQ + build 36 scene maps. |
+| 10 | **InstanceImageNav (HM3D)** | Image-goal instance nav | Short–Med | **180 stratified eps** + full 1,000 `zeroshot` | Reuses 36 HM3D maps + GOAT image-goal pipeline (#1) + `load_objectnav()` (#4). |
+| 11 | **VLN-PE** *(ICCV 2025)* `(verify)` | VLN with physical robot embodiments | Medium | **180 eps** (across embodiments) | Verify public release; wrap embodiment locomotion policy behind ZMQ `step`. |
+| 12 | **MultiON (2.0 / HM3D)** | Sequential multi-object | Long | **180 3-goal episodes** | Sequential multi-subtask loader in `goat_env.py`; reuses 36 HM3D maps. |
+| 13 | **A-EQA / OpenEQA** | Active embodied question answering | Long | **~184 HM3D episodes** | Navigate until STOP + shared frozen post-rollout VLM QA scorer (OpenEQA LLM-Match); reuses HM3D maps. |
+| 14 | **REVERIE-CE / SOON-CE** | Continuous remote object grounding (MP3D) | Medium | **220 stratified eps** + full `zeroshot` | Adopted **continuous MP3D navmesh ports** (`--dataset reverie|soon`, `3.0 m` SR/SPL + VLM bbox RGS) instead of discrete graphs; reuses 11 MP3D maps. |
 
 *(Unverified search hits — do not adopt without checking paper/code: `VLNVerse`, `EmbodiedBench / EB-Navigation`, `NaviTrace`, `CoNavBench`.)*
 
@@ -110,15 +114,14 @@ To make that claim reviewer-proof, experiments separate two orthogonal axes plus
 
 ## Part 3 — `myAGV` Physical Robot Experiments (3–5 Days)
 
-### 1. Hardware Constraints & Design Choices (`myAGV 2023`)
+### 1. Hardware Stack & Verified Architecture (`myAGV` + Jetson AGX Thor — Commit `00feaed`)
 
-| Component | Spec *(confirm unit's controller)* | Implication / Setup Decision |
+| Component | Live Rig Spec (`robo_nav/real/myagv_env.py` — **Done & Verified**) | Setup / Protocol Note |
 | :--- | :--- | :--- |
-| **Onboard Compute** | Raspberry Pi 4B or Jetson Nano | Cannot run LightNav-0 or local VLMs onboard. Stream RGB + `cmd_vel` over WiFi to GPU workstation (`waluigi`). |
-| **Camera** | Stock 65° (Pi) / 77° (Nano) FOV at ~0.10 m height | **Mismatch** with LightNav/Habitat (`480×270`, `120°` HFOV, `0.88 m`). Mount a **120° USB camera (or Orbbec)** on a rigid mast at **0.5–0.6 m** (avoids wobble on the 31×23 cm footprint) and set `CAMERA` in `goat_nav.py` to match across all modes. |
-| **2D LiDAR** | 360° scan, 0.12–8 m | **Scoring & safety only** (`gmapping`/Cartographer map + `AMCL` pose + `< 0.15 m` e-stop) — **never** passed to the agent, matching sim GT protocol. |
-| **Drive & Power** | Mecanum wheels, 5 kg payload, ~3 h battery | Tracks SE(2)/velocity commands cleanly; wheel slip acts as natural actuation noise (score with AMCL, not `/odom`). Cap ~2 trial blocks per charge. |
-| **Software Stack** | Ubuntu 20.04, ROS 1 Noetic *(confirm)* | Write a lightweight Python ROS 1 ↔ ZeroMQ server (`robo_nav/real/myagv_env.py`) instead of porting `LightNav-0/robot_deploy` (ROS 2). |
+| **Compute** | **NVIDIA Jetson AGX Thor** + `myAGV` Pi (UDP `10.42.0.1:5802` at 20 Hz, 0.3 s watchdog) | Thor runs `fastlivo` container + `myagv_env.py` (and can host `LightNav-0` locally or over LAN); speed caps `0.15 m/s`, `28.6 deg/s` (`0.50 rad/s`). |
+| **Camera** | **Hikrobot MV-CA013-21UC** (`1280×1024` center-cropped 16:9 $\to$ `480×270`, **`52.5°` HFOV**) | Narrower than Habitat's `120°` HFOV (`8 × 45°` `look_around` still covers full `360°` with `7.5°` overlap, but pass `--camera_hfov 53` / update `goat_nav.py` prompt from `"120 degrees"` so the VLM knows peripheral doorways require turning, or swap a wide lens if LightNav-0 OOD narrows turns). |
+| **3D LiDAR / Pose** | **Livox Mid-360 + FAST-LIVO2** *(plus `--no_lidar` RGB-only dead-reckon fallback)* | **Scoring & `<bump>` safety stop only** (`grid` / `mark` subcommands for geodesic SPL + bumper e-stop) — **never** passed to the agent. |
+| **Server & Tests** | `robo_nav/real/myagv_env.py` + `scripts/real/myagv_env.sh` + `tests/test_myagv_env.py` (15 tests) | **Already verified on rig:** live camera $\to$ ZMQ $\to$ `goat_nav` round-trip, `LightNav-0` `zeroshot` driving base (320/320 UDP packets, 0% loss), and `gemini-4-argon` `vlm` dry run. |
 
 ### 2. Zero-Change Controller Architecture: `robo_nav/real/myagv_env.py`
 

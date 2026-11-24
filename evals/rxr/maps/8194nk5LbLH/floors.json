@@ -1,0 +1,90 @@
+{
+ "levels": [
+  0.1,
+  2.9
+ ],
+ "landmarks": {
+  "bridge mural wall": [
+   1
+  ],
+  "tan sectional sofa": [
+   1
+  ],
+  "curved bar counter": [
+   1
+  ],
+  "grey exit door": [
+   1
+  ],
+  "stacked wall ovens": [
+   1
+  ],
+  "blue-lit grey wall": [
+   1
+  ],
+  "central grey pillar": [
+   1
+  ],
+  "wall-mounted TV": [
+   1
+  ],
+  "square dining tables": [
+   1
+  ],
+  "stainless steel refrigerator": [
+   1
+  ],
+  "frosted glass upper cabinets": [
+   1
+  ],
+  "orange accent wall": [
+   1
+  ],
+  "fireplace": [
+   1,
+   2
+  ],
+  "glass exterior wall": [
+   1,
+   2
+  ],
+  "blue armchairs": [
+   1
+  ],
+  "metal staircase": [
+   1,
+   2
+  ],
+  "corkboard with horse photos": [
+   1,
+   2
+  ],
+  "orange wall with gymnast poster": [
+   2
+  ],
+  "dumbbell racks": [
+   2
+  ],
+  "yellow-green wall": [
+   2
+  ],
+  "blue recycling bin": [
+   2
+  ],
+  "treadmills": [
+   2
+  ],
+  "mezzanine railing": [
+   2
+  ],
+  "wall clock on pillar": [
+   2
+  ],
+  "cable weight machine": [
+   2
+  ],
+  "green barrel chair": [
+   1
+  ]
+ }
+}

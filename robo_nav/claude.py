@@ -41,9 +41,17 @@ QWEN_MAX_TOKENS = int(os.environ.get("ROBO_NAV_QWEN_MAX_TOKENS", "16384"))
 # includes thinking tokens. A model missing here gets tokens logged but no cost.
 PRICES = {
     "claude-opus-5-5": (4.00, 20.00, 0.20, 5.00),
-    "gemini-4-argon": (4.00, 20.00, None, None),  # $2 / $10 introductory through 2026-11-30
+    "gemini-4-argon": (4.00, 20.00, 0.20, None),     # $2 / $10 introductory through 2026-11-30
+    "gemini-4-carbon": (4.00, 20.00, 0.20, None),    # $2 / $10 introductory through 2026-11-30
+    "gemini-4-neon": (3.00, 15.00, 0.15, None),
+    "gemini-4-hydrogen": (1.50, 7.50, 0.075, None),
+    "gemini-3.8-flash": (1.50, 7.50, 0.075, None),   # $0.75 / $3.75 promo through 2026-12-31
 }
-INTRO_PRICES = {"gemini-4-argon": ((2.00, 10.00, None, None), datetime.date(2026, 11, 30))}
+INTRO_PRICES = {
+    "gemini-4-argon": ((2.00, 10.00, 0.10, None), datetime.date(2026, 11, 30)),
+    "gemini-4-carbon": ((2.00, 10.00, 0.10, None), datetime.date(2026, 11, 30)),
+    "gemini-3.8-flash": ((0.75, 3.75, 0.0375, None), datetime.date(2026, 12, 31)),
+}
 
 USAGE: List[dict] = []  # every call this process made (see usage_summary)
 _usage_lock = threading.Lock()

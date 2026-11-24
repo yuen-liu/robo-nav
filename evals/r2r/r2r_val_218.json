@@ -1,0 +1,1310 @@
+[
+ {
+  "index": 11,
+  "episode_id": "63",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 8.211
+ },
+ {
+  "index": 14,
+  "episode_id": "72",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 15.644
+ },
+ {
+  "index": 37,
+  "episode_id": "161",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 9.721
+ },
+ {
+  "index": 60,
+  "episode_id": "277",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 12.796
+ },
+ {
+  "index": 68,
+  "episode_id": "315",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 9.997
+ },
+ {
+  "index": 79,
+  "episode_id": "365",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 7.134
+ },
+ {
+  "index": 88,
+  "episode_id": "449",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 7.959
+ },
+ {
+  "index": 99,
+  "episode_id": "511",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 4.343
+ },
+ {
+  "index": 106,
+  "episode_id": "623",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 11.061
+ },
+ {
+  "index": 130,
+  "episode_id": "806",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 5.796
+ },
+ {
+  "index": 149,
+  "episode_id": "960",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 7.745
+ },
+ {
+  "index": 152,
+  "episode_id": "981",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 6.044
+ },
+ {
+  "index": 174,
+  "episode_id": "1255",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 9.163
+ },
+ {
+  "index": 190,
+  "episode_id": "1373",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 4.972
+ },
+ {
+  "index": 199,
+  "episode_id": "1415",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 8.776
+ },
+ {
+  "index": 228,
+  "episode_id": "1606",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 6.975
+ },
+ {
+  "index": 231,
+  "episode_id": "1621",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 8.54
+ },
+ {
+  "index": 237,
+  "episode_id": "1729",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 10.492
+ },
+ {
+  "index": 241,
+  "episode_id": "1757",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 13.441
+ },
+ {
+  "index": 251,
+  "episode_id": "1818",
+  "scene": "2azQ1b91cZZ",
+  "geodesic_m": 5.39
+ },
+ {
+  "index": 253,
+  "episode_id": "221",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 11.806
+ },
+ {
+  "index": 256,
+  "episode_id": "290",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 5.832
+ },
+ {
+  "index": 258,
+  "episode_id": "349",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 14.448
+ },
+ {
+  "index": 260,
+  "episode_id": "351",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 14.448
+ },
+ {
+  "index": 261,
+  "episode_id": "400",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 5.67
+ },
+ {
+  "index": 263,
+  "episode_id": "402",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 5.67
+ },
+ {
+  "index": 265,
+  "episode_id": "731",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 10.879
+ },
+ {
+  "index": 267,
+  "episode_id": "919",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 9.114
+ },
+ {
+  "index": 269,
+  "episode_id": "921",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 9.114
+ },
+ {
+  "index": 271,
+  "episode_id": "1079",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 8.651
+ },
+ {
+  "index": 273,
+  "episode_id": "1147",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 8.65
+ },
+ {
+  "index": 275,
+  "episode_id": "1149",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 8.65
+ },
+ {
+  "index": 277,
+  "episode_id": "1211",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 6.755
+ },
+ {
+  "index": 279,
+  "episode_id": "1234",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 11.67
+ },
+ {
+  "index": 281,
+  "episode_id": "1236",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 11.67
+ },
+ {
+  "index": 283,
+  "episode_id": "1508",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 8.361
+ },
+ {
+  "index": 285,
+  "episode_id": "1591",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 8.311
+ },
+ {
+  "index": 287,
+  "episode_id": "1593",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 8.311
+ },
+ {
+  "index": 288,
+  "episode_id": "1693",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 6.405
+ },
+ {
+  "index": 290,
+  "episode_id": "1695",
+  "scene": "8194nk5LbLH",
+  "geodesic_m": 6.405
+ },
+ {
+  "index": 291,
+  "episode_id": "127",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 4.615
+ },
+ {
+  "index": 297,
+  "episode_id": "202",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 11.123
+ },
+ {
+  "index": 301,
+  "episode_id": "212",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 9.902
+ },
+ {
+  "index": 305,
+  "episode_id": "282",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 12.342
+ },
+ {
+  "index": 313,
+  "episode_id": "320",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 4.759
+ },
+ {
+  "index": 318,
+  "episode_id": "388",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 7.707
+ },
+ {
+  "index": 321,
+  "episode_id": "424",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 6.05
+ },
+ {
+  "index": 325,
+  "episode_id": "443",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 11.291
+ },
+ {
+  "index": 361,
+  "episode_id": "764",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 6.309
+ },
+ {
+  "index": 368,
+  "episode_id": "777",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 10.262
+ },
+ {
+  "index": 371,
+  "episode_id": "783",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 5.613
+ },
+ {
+  "index": 380,
+  "episode_id": "972",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 6.699
+ },
+ {
+  "index": 385,
+  "episode_id": "1232",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 9.545
+ },
+ {
+  "index": 389,
+  "episode_id": "1245",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 8.271
+ },
+ {
+  "index": 394,
+  "episode_id": "1304",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 7.364
+ },
+ {
+  "index": 396,
+  "episode_id": "1315",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 8.528
+ },
+ {
+  "index": 407,
+  "episode_id": "1536",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 7.674
+ },
+ {
+  "index": 409,
+  "episode_id": "1553",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 6.057
+ },
+ {
+  "index": 412,
+  "episode_id": "1565",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 7.935
+ },
+ {
+  "index": 420,
+  "episode_id": "1810",
+  "scene": "EU6Fwq7SyZv",
+  "geodesic_m": 7.149
+ },
+ {
+  "index": 428,
+  "episode_id": "51",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 14.054
+ },
+ {
+  "index": 444,
+  "episode_id": "142",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 5.446
+ },
+ {
+  "index": 451,
+  "episode_id": "152",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 13.62
+ },
+ {
+  "index": 465,
+  "episode_id": "334",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 10.287
+ },
+ {
+  "index": 469,
+  "episode_id": "380",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 12.643
+ },
+ {
+  "index": 472,
+  "episode_id": "422",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 11.141
+ },
+ {
+  "index": 479,
+  "episode_id": "435",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 15.726
+ },
+ {
+  "index": 482,
+  "episode_id": "456",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 9.381
+ },
+ {
+  "index": 534,
+  "episode_id": "874",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 11.811
+ },
+ {
+  "index": 539,
+  "episode_id": "879",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 10.598
+ },
+ {
+  "index": 547,
+  "episode_id": "953",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 7.381
+ },
+ {
+  "index": 550,
+  "episode_id": "977",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 8.9
+ },
+ {
+  "index": 584,
+  "episode_id": "1131",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 7.721
+ },
+ {
+  "index": 589,
+  "episode_id": "1142",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 6.574
+ },
+ {
+  "index": 599,
+  "episode_id": "1185",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 8.448
+ },
+ {
+  "index": 601,
+  "episode_id": "1202",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 8.154
+ },
+ {
+  "index": 618,
+  "episode_id": "1357",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 10.776
+ },
+ {
+  "index": 624,
+  "episode_id": "1420",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 13.187
+ },
+ {
+  "index": 666,
+  "episode_id": "1741",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 7.015
+ },
+ {
+  "index": 670,
+  "episode_id": "1751",
+  "scene": "QUCTc6BB5sX",
+  "geodesic_m": 15.048
+ },
+ {
+  "index": 718,
+  "episode_id": "299",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 6.081
+ },
+ {
+  "index": 726,
+  "episode_id": "337",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 6.356
+ },
+ {
+  "index": 736,
+  "episode_id": "377",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 7.655
+ },
+ {
+  "index": 739,
+  "episode_id": "407",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 9.933
+ },
+ {
+  "index": 741,
+  "episode_id": "409",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 7.015
+ },
+ {
+  "index": 745,
+  "episode_id": "452",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 6.645
+ },
+ {
+  "index": 748,
+  "episode_id": "473",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 8.893
+ },
+ {
+  "index": 752,
+  "episode_id": "519",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 9.672
+ },
+ {
+  "index": 800,
+  "episode_id": "897",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 14.588
+ },
+ {
+  "index": 818,
+  "episode_id": "1038",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 8.497
+ },
+ {
+  "index": 830,
+  "episode_id": "1113",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 5.359
+ },
+ {
+  "index": 854,
+  "episode_id": "1248",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 7.421
+ },
+ {
+  "index": 855,
+  "episode_id": "1270",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 8.104
+ },
+ {
+  "index": 862,
+  "episode_id": "1280",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 10.963
+ },
+ {
+  "index": 873,
+  "episode_id": "1330",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 11.802
+ },
+ {
+  "index": 884,
+  "episode_id": "1371",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 8.309
+ },
+ {
+  "index": 888,
+  "episode_id": "1408",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 4.612
+ },
+ {
+  "index": 899,
+  "episode_id": "1449",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 10.345
+ },
+ {
+  "index": 921,
+  "episode_id": "1660",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 8.388
+ },
+ {
+  "index": 936,
+  "episode_id": "1822",
+  "scene": "TbHJrupSAjP",
+  "geodesic_m": 9.467
+ },
+ {
+  "index": 946,
+  "episode_id": "113",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 5.527
+ },
+ {
+  "index": 959,
+  "episode_id": "243",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 7.082
+ },
+ {
+  "index": 963,
+  "episode_id": "304",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 9.216
+ },
+ {
+  "index": 967,
+  "episode_id": "371",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 9.304
+ },
+ {
+  "index": 969,
+  "episode_id": "373",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 5.469
+ },
+ {
+  "index": 979,
+  "episode_id": "563",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 10.897
+ },
+ {
+  "index": 991,
+  "episode_id": "614",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 6.93
+ },
+ {
+  "index": 998,
+  "episode_id": "636",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 11.257
+ },
+ {
+  "index": 1000,
+  "episode_id": "653",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 8.441
+ },
+ {
+  "index": 1002,
+  "episode_id": "685",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 4.869
+ },
+ {
+  "index": 1007,
+  "episode_id": "690",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 21.045
+ },
+ {
+  "index": 1017,
+  "episode_id": "901",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 8.226
+ },
+ {
+  "index": 1023,
+  "episode_id": "985",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 7.275
+ },
+ {
+  "index": 1030,
+  "episode_id": "1154",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 6.45
+ },
+ {
+  "index": 1052,
+  "episode_id": "1338",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 7.769
+ },
+ {
+  "index": 1055,
+  "episode_id": "1446",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 6.646
+ },
+ {
+  "index": 1070,
+  "episode_id": "1677",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 5.582
+ },
+ {
+  "index": 1074,
+  "episode_id": "1759",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 9.774
+ },
+ {
+  "index": 1078,
+  "episode_id": "1796",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 5.136
+ },
+ {
+  "index": 1081,
+  "episode_id": "1814",
+  "scene": "X7HyMhZNoso",
+  "geodesic_m": 15.325
+ },
+ {
+  "index": 1086,
+  "episode_id": "322",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 8.224
+ },
+ {
+  "index": 1112,
+  "episode_id": "552",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 16.913
+ },
+ {
+  "index": 1121,
+  "episode_id": "588",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 5.35
+ },
+ {
+  "index": 1133,
+  "episode_id": "669",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 13.366
+ },
+ {
+  "index": 1146,
+  "episode_id": "904",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 15.896
+ },
+ {
+  "index": 1158,
+  "episode_id": "1027",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 8.32
+ },
+ {
+  "index": 1165,
+  "episode_id": "1103",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 13.415
+ },
+ {
+  "index": 1169,
+  "episode_id": "1134",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 11.939
+ },
+ {
+  "index": 1175,
+  "episode_id": "1194",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 6.59
+ },
+ {
+  "index": 1177,
+  "episode_id": "1217",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 11.212
+ },
+ {
+  "index": 1181,
+  "episode_id": "1227",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 10.497
+ },
+ {
+  "index": 1186,
+  "episode_id": "1250",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 10.697
+ },
+ {
+  "index": 1192,
+  "episode_id": "1301",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 9.893
+ },
+ {
+  "index": 1209,
+  "episode_id": "1555",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 15.267
+ },
+ {
+  "index": 1212,
+  "episode_id": "1558",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 5.029
+ },
+ {
+  "index": 1220,
+  "episode_id": "1590",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 9.686
+ },
+ {
+  "index": 1224,
+  "episode_id": "1651",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 11.789
+ },
+ {
+  "index": 1228,
+  "episode_id": "1658",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 8.036
+ },
+ {
+  "index": 1233,
+  "episode_id": "1786",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 10.225
+ },
+ {
+  "index": 1237,
+  "episode_id": "1820",
+  "scene": "Z6MFQCViBuw",
+  "geodesic_m": 9.983
+ },
+ {
+  "index": 1252,
+  "episode_id": "131",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 6.051
+ },
+ {
+  "index": 1271,
+  "episode_id": "480",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 7.331
+ },
+ {
+  "index": 1283,
+  "episode_id": "684",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 6.577
+ },
+ {
+  "index": 1285,
+  "episode_id": "692",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 8.853
+ },
+ {
+  "index": 1301,
+  "episode_id": "738",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 11.591
+ },
+ {
+  "index": 1305,
+  "episode_id": "787",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 8.553
+ },
+ {
+  "index": 1314,
+  "episode_id": "844",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 7.842
+ },
+ {
+  "index": 1319,
+  "episode_id": "852",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 13.824
+ },
+ {
+  "index": 1324,
+  "episode_id": "938",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 5.464
+ },
+ {
+  "index": 1336,
+  "episode_id": "1046",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 9.154
+ },
+ {
+  "index": 1342,
+  "episode_id": "1073",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 8.935
+ },
+ {
+  "index": 1344,
+  "episode_id": "1258",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 8.015
+ },
+ {
+  "index": 1349,
+  "episode_id": "1326",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 7.582
+ },
+ {
+  "index": 1354,
+  "episode_id": "1403",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 5.898
+ },
+ {
+  "index": 1368,
+  "episode_id": "1468",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 5.303
+ },
+ {
+  "index": 1375,
+  "episode_id": "1532",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 5.761
+ },
+ {
+  "index": 1381,
+  "episode_id": "1547",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 9.431
+ },
+ {
+  "index": 1383,
+  "episode_id": "1576",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 4.449
+ },
+ {
+  "index": 1401,
+  "episode_id": "1735",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 8.251
+ },
+ {
+  "index": 1415,
+  "episode_id": "1833",
+  "scene": "oLBMNvg9in8",
+  "geodesic_m": 7.126
+ },
+ {
+  "index": 1419,
+  "episode_id": "412",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 4.523
+ },
+ {
+  "index": 1420,
+  "episode_id": "413",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 4.523
+ },
+ {
+  "index": 1421,
+  "episode_id": "414",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 4.523
+ },
+ {
+  "index": 1422,
+  "episode_id": "649",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 5.102
+ },
+ {
+  "index": 1423,
+  "episode_id": "650",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 5.102
+ },
+ {
+  "index": 1424,
+  "episode_id": "651",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 5.102
+ },
+ {
+  "index": 1425,
+  "episode_id": "1483",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 6.819
+ },
+ {
+  "index": 1426,
+  "episode_id": "1484",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 6.819
+ },
+ {
+  "index": 1427,
+  "episode_id": "1485",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 6.819
+ },
+ {
+  "index": 1428,
+  "episode_id": "1582",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 7.766
+ },
+ {
+  "index": 1429,
+  "episode_id": "1583",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 7.766
+ },
+ {
+  "index": 1430,
+  "episode_id": "1584",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 7.766
+ },
+ {
+  "index": 1431,
+  "episode_id": "1624",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 4.981
+ },
+ {
+  "index": 1432,
+  "episode_id": "1625",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 4.981
+ },
+ {
+  "index": 1433,
+  "episode_id": "1626",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 4.981
+ },
+ {
+  "index": 1434,
+  "episode_id": "1777",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 6.271
+ },
+ {
+  "index": 1435,
+  "episode_id": "1778",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 6.271
+ },
+ {
+  "index": 1436,
+  "episode_id": "1779",
+  "scene": "pLe4wQe7qrG",
+  "geodesic_m": 6.271
+ },
+ {
+  "index": 1439,
+  "episode_id": "9",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 10.452
+ },
+ {
+  "index": 1441,
+  "episode_id": "32",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 6.362
+ },
+ {
+  "index": 1455,
+  "episode_id": "229",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 10.364
+ },
+ {
+  "index": 1465,
+  "episode_id": "521",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 7.478
+ },
+ {
+  "index": 1469,
+  "episode_id": "555",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 6.051
+ },
+ {
+  "index": 1473,
+  "episode_id": "631",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 5.035
+ },
+ {
+  "index": 1479,
+  "episode_id": "817",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 7.748
+ },
+ {
+  "index": 1494,
+  "episode_id": "1054",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 6.712
+ },
+ {
+  "index": 1497,
+  "episode_id": "1117",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 8.571
+ },
+ {
+  "index": 1504,
+  "episode_id": "1268",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 8.384
+ },
+ {
+  "index": 1508,
+  "episode_id": "1293",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 8.644
+ },
+ {
+  "index": 1510,
+  "episode_id": "1349",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 7.843
+ },
+ {
+  "index": 1514,
+  "episode_id": "1380",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 5.488
+ },
+ {
+  "index": 1517,
+  "episode_id": "1596",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 7.748
+ },
+ {
+  "index": 1519,
+  "episode_id": "1604",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 6.894
+ },
+ {
+  "index": 1523,
+  "episode_id": "1635",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 6.791
+ },
+ {
+  "index": 1527,
+  "episode_id": "1669",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 6.705
+ },
+ {
+  "index": 1531,
+  "episode_id": "1727",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 9.458
+ },
+ {
+  "index": 1535,
+  "episode_id": "1782",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 8.846
+ },
+ {
+  "index": 1536,
+  "episode_id": "1798",
+  "scene": "x8F5xyUWy9e",
+  "geodesic_m": 10.437
+ },
+ {
+  "index": 1542,
+  "episode_id": "13",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 12.038
+ },
+ {
+  "index": 1561,
+  "episode_id": "74",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 7.303
+ },
+ {
+  "index": 1568,
+  "episode_id": "126",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 11.444
+ },
+ {
+  "index": 1603,
+  "episode_id": "362",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 9.069
+ },
+ {
+  "index": 1631,
+  "episode_id": "516",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 9.575
+ },
+ {
+  "index": 1657,
+  "episode_id": "743",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 10.271
+ },
+ {
+  "index": 1665,
+  "episode_id": "826",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 7.025
+ },
+ {
+  "index": 1672,
+  "episode_id": "866",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 14.275
+ },
+ {
+  "index": 1696,
+  "episode_id": "956",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 8.775
+ },
+ {
+  "index": 1700,
+  "episode_id": "963",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 7.966
+ },
+ {
+  "index": 1719,
+  "episode_id": "1084",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 3.85
+ },
+ {
+  "index": 1726,
+  "episode_id": "1109",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 10.928
+ },
+ {
+  "index": 1738,
+  "episode_id": "1199",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 6.018
+ },
+ {
+  "index": 1749,
+  "episode_id": "1321",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 8.38
+ },
+ {
+  "index": 1775,
+  "episode_id": "1440",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 6.518
+ },
+ {
+  "index": 1798,
+  "episode_id": "1613",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 7.574
+ },
+ {
+  "index": 1801,
+  "episode_id": "1637",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 5.727
+ },
+ {
+  "index": 1809,
+  "episode_id": "1681",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 9.979
+ },
+ {
+  "index": 1813,
+  "episode_id": "1685",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 12.92
+ },
+ {
+  "index": 1838,
+  "episode_id": "1809",
+  "scene": "zsNo4HB9uLZ",
+  "geodesic_m": 15.506
+ }
+]
