@@ -655,6 +655,7 @@ class MyAgvEnv:
         self.log_f = open(os.path.join(self.out, "steps.jsonl"), "a")
         self.interrupted = False
         self.place_hook = None  # --fake: the operator stand-in that carries the robot to a mark
+        self.last_success: Optional[bool] = None  # --no_lidar chains: operator-judged result of the last subtask
 
     # -- setup ----------------------------------------------------------------------------------
     def _load_manifest(self, path: Optional[str]):
@@ -669,12 +670,15 @@ class MyAgvEnv:
                 marks = json.load(f)
         grid_path = self.args.grid or m.get("grid")
         grid = Grid(os.path.join(base, grid_path)) if grid_path else None
+        no_lidar = getattr(self.args, "no_lidar", False)
         for ep in m["episodes"]:
             names = [ep["start"]] + [g for t in ep["tasks"] for g in t["goals"]]
             missing = [n for n in names if n not in marks]
-            if missing:
+            if missing and no_lidar:  # taped marks have no coordinates without LiDAR: names only
+                marks.update({n: {} for n in missing})
+            elif missing:
                 raise SystemExit(f"episode {ep['episode_id']}: marks {missing} not in the marks file")
-        if grid is None:
+        if grid is None and not no_lidar:
             logger.warning("no grid: distances fall back to straight lines (not geodesic)")
         return m, marks, grid
 
@@ -812,7 +816,29 @@ class MyAgvEnv:
 
     def _mark_xyyaw(self, name: str) -> Tuple[float, float, float]:
         m = self.marks[name]
+        if "position" not in m:  # --no_lidar: a named tape mark; dead reckoning restarts at 0 there
+            return 0.0, 0.0, 0.0
         return float(m["position"][0]), float(m["position"][2]), float(m["heading"])
+
+    def ask_float(self, text: str) -> float:
+        """Operator types a number (e.g. the tape-measured distance); --yes gives NaN."""
+        while True:
+            ans = self.prompt(text)
+            if self.args.yes:
+                return math.nan
+            try:
+                return float(ans)
+            except ValueError:
+                print("    please type a number in meters, e.g. 0.8", flush=True)
+
+    def ask_yes_no(self, text: str) -> Optional[bool]:
+        while True:
+            ans = self.prompt(text + " [y/n]")
+            if self.args.yes:
+                return None
+            if ans in ("y", "yes", "n", "no"):
+                return ans.startswith("y")
+            print("    please type y or n", flush=True)
 
     # -- commands -------------------------------------------------------------------------------
     def reset(self, episode: int, noise: Optional[dict] = None) -> dict:
@@ -825,6 +851,7 @@ class MyAgvEnv:
             self.ep = {"episode_id": f"free{episode}", "start": None,
                        "tasks": [{"category": "anything", "type": "object", "text": self.args.free_text, "goals": []}]}
         self.ep_index, self.steps, self.sub = episode, 0, {}
+        self.last_success = None
         self.wait_fresh("reset")
         placed = self._place(self.ep["start"], self._mark_xyyaw(self.ep["start"])) if self.ep.get("start") else None
         subtasks = []
@@ -850,22 +877,46 @@ class MyAgvEnv:
 
     def begin(self, subtask: int) -> dict:
         task = self.ep["tasks"][subtask]
-        pts = [self._mark_xyyaw(g)[:2] for g in task["goals"]]
-        if not pts:
+        reply = {}
+        if getattr(self.args, "no_lidar", False) and subtask > 0 and self.last_success is False:
+            # Chained episode, reset on failure: every subtask starts from the previous goal's tape mark,
+            # so all modes face the same task. goat_nav takes the fresh camera frame from reply["obs"].
+            prev = self.ep["tasks"][subtask - 1]["goals"]
+            if prev:
+                placed = self._place(prev[0], self._mark_xyyaw(prev[0]))
+                self.log("chain_reset", after_failed_subtask=subtask - 1, placement=placed)
+                reply["obs"] = self.obs()
+                reply["chain_reset"] = prev[0]
+        pts = [] if getattr(self.args, "no_lidar", False) else [self._mark_xyyaw(g)[:2] for g in task["goals"]]
+        if not pts and not getattr(self.args, "no_lidar", False):
             logger.warning("subtask %d has no goal marks: free run, unscored (distances = inf)", subtask)
         x, y, _, _ = self.pose_raw()
         field = self.grid.field(pts) if (self.grid is not None and pts) else None
         self.sub = {"k": subtask, "points": pts, "field": field, "start": (x, y), "anchor": (x, y),
                     "path": 0.0, "track": []}
         geo = self._distance(x, y)
-        route_m = task.get("route_m")
+        route_m = task.get("route_m", task.get("shortest_path_m"))
         if route_m is not None and self.grid is None:
             # no occupancy grid (e.g. --no_lidar): the straight line between marks says nothing about the
             # walkable route, so the manifest's tape-measured route length sets the budget (and SPL) instead.
             geo = float(route_m)
         self.sub["geo"] = geo
         self.log("begin", goals=task["goals"], geodesic_m=geo, route_m=route_m, pose=self.pose())
-        return {"geodesic_m": geo}
+        return {"geodesic_m": geo, **reply}
+
+    def _score_by_operator(self, subtask: int) -> dict:
+        """--no_lidar: the operator tape-measures the final distance and checks the goal is in view."""
+        task = self.ep["tasks"][subtask]
+        goal = task.get("text") or task.get("category")
+        dtg = self.ask_float(f"Subtask {subtask} ended ({goal!r}). Tape-measure the chassis mark to the goal's "
+                             f"front, in meters (type e.g. 0.8; 99 if nowhere near):")
+        in_view = self.ask_yes_no("Is the goal visible in the robot's camera view right now?")
+        ok = in_view is True and math.isfinite(dtg)
+        success = ok and dtg <= SUCCESS_DISTANCE
+        self.last_success = bool(success)
+        return {"success": bool(success), "distance_to_goal": dtg, "goal_in_view": in_view,
+                "success_at": {str(d): bool(ok and dtg <= d) for d in (EXTRA_SUCCESS[0], SUCCESS_DISTANCE, EXTRA_SUCCESS[1])},
+                "scored_by": "operator_tape"}
 
     def score(self, subtask: int) -> dict:
         assert self.sub.get("k") == subtask, f"score({subtask}) without begin({subtask})"
@@ -883,6 +934,10 @@ class MyAgvEnv:
                "success_at": {str(d): bool(dtg < d) for d in (EXTRA_SUCCESS[0], SUCCESS_DISTANCE, EXTRA_SUCCESS[1])},
                "euclid_to_goal_m": min((math.hypot(x - gx, y - gy) for gx, gy in self.sub["points"]), default=math.inf),
                "final_image": img, "grid": self.grid.path if self.grid else None}
+        if getattr(self.args, "no_lidar", False):
+            # Pose is dead reckoning: keep it for the record (path_m is approximate), score by tape instead.
+            out.update(self._score_by_operator(subtask), spl=math.nan, path_m_approx=path, euclid_to_goal_m=None)
+            out.pop("path_m")
         self.log("score", **{k: v for k, v in out.items() if k != "track"})
         return out
 

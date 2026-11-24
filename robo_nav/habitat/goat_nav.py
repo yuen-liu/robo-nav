@@ -526,7 +526,11 @@ def main():
                         results.append({"subtask": k, **sub, "ended": "skipped"})
                         continue
                     run.steps = 0
-                    geo = env.call("begin", {"subtask": k})["geodesic_m"]
+                    began = env.call("begin", {"subtask": k})
+                    geo = began["geodesic_m"]
+                    if "obs" in began:  # real robot: the operator carried it to this subtask's start mark
+                        run.obs = began["obs"]
+                        run.event("chain_reset", mark=began.get("chain_reset"))
                     if args.budget_factor:
                         args.subtask_steps = max(1, math.ceil(args.budget_factor * geo / info["lin_vel_range"][1]))
                         if args.min_subtask_steps:

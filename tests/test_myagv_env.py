@@ -332,3 +332,45 @@ def test_ctrl_c_mid_step_stops_and_exits(setup):
     assert "interrupted: wheels stopped" in out
     with open(os.path.join(out_dir, "steps.jsonl")) as f:
         assert json.loads(f.readlines()[-1])["event"] == "close"
+
+
+def test_no_lidar_chain_scores_by_operator_and_resets_on_failure(setup):
+    """--no_lidar chained episode: marks without coordinates, route length from the manifest, operator scoring
+    (--yes = no answer = failure), and a carry to the previous goal's mark before the next subtask."""
+    manifest = {"scene": "chain_room", "episodes": [
+        {"episode_id": "O1", "start": "S0", "tasks": [
+            {"category": "fridge", "type": "object", "goals": ["G_fridge"], "route_m": 3.0},
+            {"category": "lamp", "type": "description", "text": "the floor lamp", "goals": ["G_lamp"],
+             "route_m": 12.0}]}]}
+    path = os.path.join(WORK, "chain.json")
+    with open(path, "w") as f:
+        json.dump(manifest, f)
+    port, pi_port = free_port(), free_port()
+    out_dir = os.path.join(WORK, "runs_chain")
+    import shutil
+    shutil.rmtree(out_dir, ignore_errors=True)  # steps.jsonl is opened in append mode
+    cmd = python_cmd() + [srv_path(os.path.join(ROOT, "robo_nav/real/myagv_env.py")), "serve", "--fake", "--yes",
+                          "--no_lidar", "--manifest", srv_path(path), "--out", srv_path(out_dir),
+                          "--port", str(port), "--fake_pi_port", str(pi_port), "--stale_wait_s", "1.0"]
+    log = open(os.path.join(WORK, "server_chain.log"), "w")
+    proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
+    time.sleep(2.0 if IN_CONTAINER else 1.0)
+    env = goat_nav.EnvClient(f"tcp://127.0.0.1:{port}", timeout_ms=60000)
+    try:
+        info = env.call("reset", {"episode": 0})["info"]
+        assert [s["text"] for s in info["subtasks"]] == ["Find the fridge.", "the floor lamp"]
+        b0 = env.call("begin", {"subtask": 0})
+        assert b0["geodesic_m"] == 3.0 and "obs" not in b0  # first subtask starts where reset put it
+        s0 = env.call("score", {"subtask": 0})
+        assert s0["scored_by"] == "operator_tape" and s0["success"] is False and s0["goal_in_view"] is None
+        assert math.isnan(s0["distance_to_goal"]) and math.isnan(s0["spl"]) and "path_m_approx" in s0
+        b1 = env.call("begin", {"subtask": 1})  # subtask 0 failed -> carried to G_fridge
+        assert b1["geodesic_m"] == 12.0 and b1["chain_reset"] == "G_fridge"
+        assert b1["obs"]["rgb"].shape == (270, 480, 3)
+    finally:
+        env.close()
+        proc.wait(timeout=10)
+        log.close()
+    with open(os.path.join(out_dir, "steps.jsonl")) as f:
+        recs = [json.loads(line) for line in f]
+    assert [r["placement"]["mark"] for r in recs if r["event"] == "chain_reset"] == ["G_fridge"]
