@@ -962,7 +962,7 @@ class MyAgvEnv:
         t_start = time.monotonic()
         t_end, period = t_start + DT, 1.0 / RESEND_HZ
         t_last = t_start
-        wz = math.radians(ang)
+        wz = math.radians(ang) * getattr(self.args, "ang_gain", 1.0)  # --ang_gain: turn calibration
         no_lidar = getattr(self.args, "no_lidar", False)
         try:
             while estop is None:
@@ -1115,6 +1115,8 @@ def main():
     p.add_argument("--grid", help="override the manifest's grid .npz")
     p.add_argument("--out", required=True, help="steps.jsonl + final/*.jpg")
     p.add_argument("--pi", default=f"{PI_ADDR[0]}:{PI_ADDR[1]}")
+    p.add_argument("--ang_gain", type=float, default=1.0,
+                   help="multiply every turn command sent to the base (calibration: on concrete the myAGV turned 402 deg for 360 commanded -> 0.90). The reported ang_deg stays the policy's command.")
     p.add_argument("--max_lin", type=float, default=LIN_VEL_RANGE[1], help=f"<= {LIN_VEL_RANGE[1]} (smoke tests: 0.08)")
     p.add_argument("--camera_height", type=float, default=None, help="measured lens height above the floor (m), logged")
     p.add_argument("--stale_s", type=float, default=0.4)
