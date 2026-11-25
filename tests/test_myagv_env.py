@@ -374,3 +374,23 @@ def test_no_lidar_chain_scores_by_operator_and_resets_on_failure(setup):
     with open(os.path.join(out_dir, "steps.jsonl")) as f:
         recs = [json.loads(line) for line in f]
     assert [r["placement"]["mark"] for r in recs if r["event"] == "chain_reset"] == ["G_fridge"]
+
+
+def test_spin_out_ends_a_zeroshot_drive_that_only_turns(server):
+    """--spin_out_steps: a policy that keeps turning in place is cut off after N steps (and off = unchanged)."""
+    env, _, _ = server
+    reply = env.call("reset", {"episode": 0})
+
+    class TurnInPlace:
+        def reset(self, _):
+            pass
+
+        def act(self, obs, _):  # lin = 0 m/s, ang = +28.6 deg/s
+            return {"action": "velocity_control", "action_args": {"linear_velocity": -1.0, "angular_velocity": 1.0}}
+
+    run = goat_nav.Run(env, TurnInPlace(), Namespace(subtask_steps=12, stall_steps=8, spin_out_steps=5),
+                       reply["obs"], reply["info"])
+    assert run.zeroshot("Find the fridge.") == "spun_out" and run.steps == 5
+    run = goat_nav.Run(env, TurnInPlace(), Namespace(subtask_steps=6, stall_steps=8, spin_out_steps=0),
+                       reply["obs"], reply["info"])
+    assert run.zeroshot("Find the fridge.") == "step_limit" and run.steps == 6

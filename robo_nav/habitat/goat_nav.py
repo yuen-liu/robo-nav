@@ -41,6 +41,7 @@ from robo_nav.habitat.floors import annotate_map_md, describe_floor
 from robo_nav.landmark.planner import ARRIVE, PLAN_SCHEMA, fov_note, planner_system
 
 CAMERA = "about 0.9 m above the floor"
+SPIN_OUT_MIN_LIN = 0.025  # m/s; below this a policy step is "no forward motion" (goat_env's STOP threshold)
 _VIEW_WORDS = {8: "eight", 9: "nine", 10: "ten", 12: "twelve"}
 
 
@@ -231,6 +232,7 @@ class Run:
         """LightNav-0 on one instruction until it stops, stalls (if `stall`), or the budget runs out."""
         self.policy.reset({"instruction": {"text": instruction}})
         stuck = 0
+        spinning = 0
         yaw_scale = float(getattr(self.args, "policy_yaw_scale", 1.0) or 1.0)
         alo, ahi = self.info["ang_vel_range"]
         for _ in range(budget):
@@ -246,6 +248,15 @@ class Run:
             stuck = stuck + 1 if info["collided"] else 0
             if stall and stuck >= self.args.stall_steps:
                 return "stalled"
+            # --spin_out_steps: N policy steps in a row without forward motion (turning in place to search)
+            # end the drive. Off by default, so sim runs are unchanged.
+            spin_out = int(getattr(self.args, "spin_out_steps", 0) or 0)
+            if spin_out:
+                lo, hi = self.info["lin_vel_range"]
+                lin = lo + (float(act["action_args"]["linear_velocity"]) + 1) / 2 * (hi - lo)
+                spinning = spinning + 1 if lin < SPIN_OUT_MIN_LIN else 0
+                if spinning >= spin_out:
+                    return "spun_out"
         return "step_limit"
 
     def zeroshot(self, text: str) -> str:
@@ -443,6 +454,10 @@ def main():
                         help="With --budget_factor: cap on the per-subtask budget (0 = none)")
     parser.add_argument("--instruction_steps", type=int, default=60, help="Policy steps per planner instruction")
     parser.add_argument("--stall_steps", type=int, default=8, help="End an instruction after this many blocked steps")
+    parser.add_argument("--spin_out_steps", type=int, default=0,
+                        help="End a LightNav-0 drive after this many policy steps in a row without forward motion "
+                             f"(< {SPIN_OUT_MIN_LIN} m/s, i.e. turning in place to search); zeroshot: ends the subtask, "
+                             "landmark: ends the instruction. 0 = off (sim default)")
     parser.add_argument("--max_planner_calls", type=int, default=20, help="Per subtask")
     parser.add_argument("--max_driver_calls", type=int, default=10, help="VLM driver calls per planner instruction in landmark_vlm")
     parser.add_argument("--max_direct_calls", type=int, default=60, help="VLM calls per subtask in vlm/vlm_map")
