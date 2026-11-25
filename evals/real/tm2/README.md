@@ -22,7 +22,7 @@ scripts/real/myagv_env.sh serve --no_lidar --camera_height <H> \
 python -m robo_nav.habitat.goat_nav --model_path checkpoints/LightNav-0 --backend hf \
     --env tcp://127.0.0.1:5560 --maps evals/real/tm2/maps \
     --episodes 0 1 2 3 4 5 6 7 --modes zeroshot \
-    --budget_factor 3.0 --min_subtask_steps 60 --max_subtask_steps 480 \
+    --budget_factor 3.0 --min_subtask_steps 60 --max_subtask_steps 540 \
     --out sim_data/real/tm2/runs/O1_zeroshot
 ```
 

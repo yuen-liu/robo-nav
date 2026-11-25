@@ -78,9 +78,9 @@
      "goals": [
       "G6"
      ],
-     "route_m": 1.0,
-     "route_m_status": "est",
-     "bin": "short",
+     "route_m": 11.18,
+     "route_m_status": "measured",
+     "bin": "long",
      "ambiguous": false,
      "goal_area": "Microkitchen"
     }
@@ -179,13 +179,13 @@
     {
      "category": "floor_lamp",
      "type": "description",
-     "text": "the floor lamp next to the wall of spoon art",
+     "text": "the floor lamp next to the ping-pong table",
      "goals": [
       "G16"
      ],
-     "route_m": 3.7,
-     "route_m_status": "est",
-     "bin": "short",
+     "route_m": 5.33,
+     "route_m_status": "measured",
+     "bin": "medium",
      "ambiguous": false,
      "goal_area": "Game room"
     }
@@ -204,8 +204,8 @@
      "goals": [
       "G12"
      ],
-     "route_m": 4.1,
-     "route_m_status": "est",
+     "route_m": 9.58,
+     "route_m_status": "measured",
      "bin": "medium",
      "ambiguous": false,
      "goal_area": "Lounge"
@@ -225,8 +225,8 @@
      "goals": [
       "G9"
      ],
-     "route_m": 13.9,
-     "route_m_status": "est",
+     "route_m": 16.38,
+     "route_m_status": "measured",
      "bin": "long",
      "ambiguous": true,
      "goal_area": "Kitchen"
@@ -246,8 +246,8 @@
      "goals": [
       "G5"
      ],
-     "route_m": 13.1,
-     "route_m_status": "est",
+     "route_m": 13.03,
+     "route_m_status": "measured",
      "bin": "long",
      "ambiguous": false,
      "goal_area": "Microkitchen"
@@ -267,9 +267,9 @@
      "goals": [
       "G2"
      ],
-     "route_m": 11.4,
-     "route_m_status": "est",
-     "bin": "long",
+     "route_m": 3.86,
+     "route_m_status": "measured",
+     "bin": "short",
      "ambiguous": true,
      "goal_area": "Corridor"
     }
@@ -288,8 +288,8 @@
      "goals": [
       "R1"
      ],
-     "route_m": 18.6,
-     "route_m_status": "est",
+     "route_m": 23.8,
+     "route_m_status": "measured",
      "bin": "long",
      "ambiguous": false,
      "goal_area": "Robotics lab"
@@ -303,9 +303,9 @@
    "start": "R1",
    "tasks": [
     {
-     "category": "treadmill",
-     "type": "object",
-     "text": "Find the treadmill.",
+     "category": "tm2_goal_tbd",
+     "type": "description",
+     "text": "TBD: a fixed object in the TM2 lab (there is no treadmill)",
      "goals": [
       "T1"
      ],
@@ -372,7 +372,7 @@
      "goals": [
       "G2"
      ],
-     "route_m": 12.0,
+     "route_m": 17.2,
      "route_m_status": "est",
      "bin": "long",
      "ambiguous": true,
@@ -393,9 +393,9 @@
      "goals": [
       "G5"
      ],
-     "route_m": 11.4,
-     "route_m_status": "est",
-     "bin": "long",
+     "route_m": 3.86,
+     "route_m_status": "measured",
+     "bin": "short",
      "ambiguous": false,
      "goal_area": "Microkitchen"
     }
@@ -582,9 +582,9 @@
      "goals": [
       "G4"
      ],
-     "route_m": 1.0,
-     "route_m_status": "est",
-     "bin": "short",
+     "route_m": 11.18,
+     "route_m_status": "measured",
+     "bin": "long",
      "ambiguous": true,
      "goal_area": "Lobby"
     }
@@ -639,9 +639,9 @@
    "start": "R1",
    "tasks": [
     {
-     "category": "treadmill",
-     "type": "object",
-     "text": "Find the treadmill.",
+     "category": "tm2_goal_tbd",
+     "type": "description",
+     "text": "TBD: a fixed object in the TM2 lab (there is no treadmill)",
      "goals": [
       "T1"
      ],

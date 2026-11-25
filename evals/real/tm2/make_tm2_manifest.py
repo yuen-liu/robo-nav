@@ -14,10 +14,10 @@ OUT = sys.argv[1]
 # name: (p, area, category, type, text, ambiguous)
 MARKS = {
     "S0": (-10.24, "TM2 lab", None, None, None, False),
-    "T1": (-10.0, "TM2 lab", "treadmill", "object", "Find the treadmill.", False),
+    "T1": (-10.0, "TM2 lab", "tm2_goal_tbd", "description", "TBD: a fixed object in the TM2 lab (there is no treadmill)", False),
     "R1": (-4.57, "Robotics lab", "aloha_enclosure", "description", "the black enclosure labeled ALOHA 3", False),
     "G1": (4.0, "Corridor", "floor_map_sign", "object", "Find the floor map sign on the wall.", False),
-    "G2": (14.0, "Corridor", "trash_can", "description", "the grey trash can next to the black door mat", True),
+    "G2": (19.23, "Corridor", "trash_can", "description", "the grey trash can next to the black door mat", True),
     "G3": (2.0, "Corridor", "stairwell_door", "object", "Find the stairwell exit door.", False),
     "G4": (29.42, "Lobby", "potted_plant", "description",
            "the potted plant on the floor in front of the white double doors", True),
@@ -35,7 +35,7 @@ MARKS = {
     "G12": (52.4, "Lounge", "android_statue", "object", "Find the green Android statue.", False),
     "G14": (52.83, "Game room", "ping_pong_table", "description", "the ping-pong table closest to the shelves", True),
     "G15": (54.5, "Game room", "pouf", "description", "the knitted pouf in front of the shelves", False),
-    "G16": (56.5, "Game room", "floor_lamp", "description", "the floor lamp next to the wall of spoon art", False),
+    "G16": (56.5, "Game room", "floor_lamp", "description", "the floor lamp next to the ping-pong table", False),
 }
 
 CHAINS = {
@@ -56,6 +56,14 @@ MEASURED_IN = {
     ("G10", "G11"): 267,       # standing sign -> green armchairs (pair closest to the sign)
     ("G11", "G14"): 135,       # armchairs -> ping-pong table
     ("G11", "G8"): 267 + 330,  # via the standing sign
+    ("G4", "G6"): 180 + 260,   # lobby plant -> fridge
+    ("G14", "G16"): 210,       # ping-pong -> floor lamp (lamp moved next to the recorded ping-pong table)
+    ("G16", "G12"): 130 + 140 + 107,  # floor lamp -> Android statue
+    ("G12", "G9"): 645,        # Android -> white pot near the kitchen
+    ("G9", "G5"): 513,         # white pot -> waste counter (= the microkitchen table corner)
+    ("G5", "G2"): 152,         # waste counter -> trash can near the corridor end
+    ("G2", "R1"): 757 + 180,   # trash can -> corridor entrance 757, entrance -> ALOHA 3 180
+    ("G2", "G1"): 757 - 113,   # both along the corridor
 }
 MEASURED = {}
 for (a, b), inches in MEASURED_IN.items():
