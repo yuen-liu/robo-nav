@@ -303,16 +303,16 @@
    "start": "R1",
    "tasks": [
     {
-     "category": "tm2_goal_tbd",
+     "category": "office_chair",
      "type": "description",
-     "text": "TBD: a fixed object in the TM2 lab (there is no treadmill)",
+     "text": "the black office chair in front of the desk with the monitor",
      "goals": [
       "T1"
      ],
      "route_m": 5.4,
      "route_m_status": "est",
      "bin": "medium",
-     "ambiguous": false,
+     "ambiguous": true,
      "goal_area": "TM2 lab"
     }
    ]
@@ -639,16 +639,16 @@
    "start": "R1",
    "tasks": [
     {
-     "category": "tm2_goal_tbd",
+     "category": "office_chair",
      "type": "description",
-     "text": "TBD: a fixed object in the TM2 lab (there is no treadmill)",
+     "text": "the black office chair in front of the desk with the monitor",
      "goals": [
       "T1"
      ],
      "route_m": 5.4,
      "route_m_status": "est",
      "bin": "medium",
-     "ambiguous": false,
+     "ambiguous": true,
      "goal_area": "TM2 lab"
     }
    ]

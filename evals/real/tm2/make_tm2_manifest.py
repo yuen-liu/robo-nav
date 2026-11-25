@@ -14,7 +14,7 @@ OUT = sys.argv[1]
 # name: (p, area, category, type, text, ambiguous)
 MARKS = {
     "S0": (-10.24, "TM2 lab", None, None, None, False),
-    "T1": (-10.0, "TM2 lab", "tm2_goal_tbd", "description", "TBD: a fixed object in the TM2 lab (there is no treadmill)", False),
+    "T1": (-10.0, "TM2 lab", "office_chair", "description", "the black office chair in front of the desk with the monitor", True),
     "R1": (-4.57, "Robotics lab", "aloha_enclosure", "description", "the black enclosure labeled ALOHA 3", False),
     "G1": (4.0, "Corridor", "floor_map_sign", "object", "Find the floor map sign on the wall.", False),
     "G2": (19.23, "Corridor", "trash_can", "description", "the grey trash can next to the black door mat", True),
