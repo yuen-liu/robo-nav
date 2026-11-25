@@ -309,8 +309,8 @@
      "goals": [
       "T1"
      ],
-     "route_m": 5.4,
-     "route_m_status": "est",
+     "route_m": 6.35,
+     "route_m_status": "measured",
      "bin": "medium",
      "ambiguous": true,
      "goal_area": "TM2 lab"
@@ -330,8 +330,8 @@
      "goals": [
       "R1"
      ],
-     "route_m": 5.4,
-     "route_m_status": "est",
+     "route_m": 6.35,
+     "route_m_status": "measured",
      "bin": "medium",
      "ambiguous": false,
      "goal_area": "Robotics lab"
@@ -645,8 +645,8 @@
      "goals": [
       "T1"
      ],
-     "route_m": 5.4,
-     "route_m_status": "est",
+     "route_m": 6.35,
+     "route_m_status": "measured",
      "bin": "medium",
      "ambiguous": true,
      "goal_area": "TM2 lab"

@@ -64,6 +64,7 @@ MEASURED_IN = {
     ("G5", "G2"): 152,         # waste counter -> trash can near the corridor end
     ("G2", "R1"): 757 + 180,   # trash can -> corridor entrance 757, entrance -> ALOHA 3 180
     ("G2", "G1"): 757 - 113,   # both along the corridor
+    ("R1", "T1"): 250,         # ALOHA 3 -> black office chair in the TM2 lab
 }
 MEASURED = {}
 for (a, b), inches in MEASURED_IN.items():
