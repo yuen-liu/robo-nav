@@ -9,16 +9,16 @@
    "start": "R1",
    "tasks": [
     {
-     "category": "floor_map_sign",
-     "type": "object",
-     "text": "Find the floor map sign on the wall.",
+     "category": "rolling_trash_bin",
+     "type": "description",
+     "text": "the large grey rolling trash bin at the corner where the hallway turns, below the floor map sign",
      "goals": [
       "G1"
      ],
      "route_m": 7.44,
      "route_m_status": "measured",
      "bin": "medium",
-     "ambiguous": false,
+     "ambiguous": true,
      "goal_area": "Corridor"
     }
    ]
@@ -74,7 +74,7 @@
     {
      "category": "dining_table",
      "type": "description",
-     "text": "the long wood dining table under the orange paper lanterns",
+     "text": "the long wooden table on tan drum-shaped bases with orange and grey chairs around it",
      "goals": [
       "G8"
      ],
@@ -263,7 +263,7 @@
     {
      "category": "aloha_table",
      "type": "description",
-     "text": "the robot table with an overhead frame labeled ALOHA 3",
+     "text": "the robot table with a black computer tower and a yellow emergency stop button, right beside the row of tall black glass-door enclosures",
      "goals": [
       "R1"
      ],
@@ -473,7 +473,7 @@
     {
      "category": "dining_table",
      "type": "description",
-     "text": "the long wood dining table under the orange paper lanterns",
+     "text": "the long wooden table on tan drum-shaped bases with orange and grey chairs around it",
      "goals": [
       "G8"
      ],
@@ -534,16 +534,16 @@
    "start": "G4",
    "tasks": [
     {
-     "category": "floor_map_sign",
-     "type": "object",
-     "text": "Find the floor map sign on the wall.",
+     "category": "rolling_trash_bin",
+     "type": "description",
+     "text": "the large grey rolling trash bin at the corner where the hallway turns, below the floor map sign",
      "goals": [
       "G1"
      ],
      "route_m": 26.11,
      "route_m_status": "measured",
      "bin": "long",
-     "ambiguous": false,
+     "ambiguous": true,
      "goal_area": "Corridor"
     }
    ]
@@ -557,7 +557,7 @@
     {
      "category": "aloha_table",
      "type": "description",
-     "text": "the robot table with an overhead frame labeled ALOHA 3",
+     "text": "the robot table with a black computer tower and a yellow emergency stop button, right beside the row of tall black glass-door enclosures",
      "goals": [
       "R1"
      ],

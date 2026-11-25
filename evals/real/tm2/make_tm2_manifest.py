@@ -13,8 +13,8 @@ OUT = sys.argv[1]
 
 # name: (p, area, category, type, text, ambiguous)
 MARKS = {
-    "R1": (-4.57, "Robotics lab", "aloha_table", "description", "the robot table with an overhead frame labeled ALOHA 3", True),
-    "G1": (4.0, "Corridor", "floor_map_sign", "object", "Find the floor map sign on the wall.", False),
+    "R1": (-4.57, "Robotics lab", "aloha_table", "description", "the robot table with a black computer tower and a yellow emergency stop button, right beside the row of tall black glass-door enclosures", True),
+    "G1": (4.0, "Corridor", "rolling_trash_bin", "description", "the large grey rolling trash bin at the corner where the hallway turns, below the floor map sign", True),
     "G2": (19.23, "Corridor", "trash_can", "description", "the slim grey trash can propping open the door at the end of the corridor", True),
     "G3": (2.0, "Corridor", "stairwell_door", "object", "Find the stairwell exit door.", False),
     "G4": (29.42, "Lobby", "potted_plant", "description",
@@ -24,7 +24,7 @@ MARKS = {
     "G6": (28.45, "Microkitchen", "refrigerator", "description", "the tall glass-door refrigerator next to the white water dispenser", True),
     "G7": (33.3, "Kitchen", "planter", "description",
            "the dark brown planter box with a tall tree next to the long wood dining table", True),
-    "G8": (34.24, "Kitchen", "dining_table", "description", "the long wood dining table under the orange paper lanterns", True),
+    "G8": (34.24, "Kitchen", "dining_table", "description", "the long wooden table on tan drum-shaped bases with orange and grey chairs around it", True),
     "G9": (38.5, "Kitchen", "plant_pot", "description",
            "the white round plant pot next to the dark brown planter boxes", True),
     "G10": (42.62, "Hall junction", "standing_sign", "description", "the white standing sign near the glass doors", False),
