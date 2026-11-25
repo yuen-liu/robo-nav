@@ -1,6 +1,6 @@
 """Writes evals/real/tm2/{marks.json, trials.json, trial_sheet.csv} for the TM2 myAGV chain experiment.
 
-Route coordinate p (m) runs along the route, corridor entrance = 0. Measured so far: S0 -> TM2 door 4.27,
+Route coordinate p (m) runs along the route, corridor entrance = 0 (positions past the corridor re-anchored to the Nov 24 tape measurements). Measured so far: S0 -> TM2 door 4.27,
 TM2 door -> corridor entrance 5.97, corridor 19.56. Everything else is a video estimate; route_m values are
 |p_start - p_goal| until replaced by tape-measured numbers (route_m_status says which).
 """
@@ -14,28 +14,28 @@ OUT = sys.argv[1]
 # name: (p, area, category, type, text, ambiguous)
 MARKS = {
     "S0": (-10.24, "TM2 lab", None, None, None, False),
-    "T1": (-11.0, "TM2 lab", "treadmill", "object", "Find the treadmill.", False),
-    "R1": (-2.0, "Robotics lab", "aloha_enclosure", "description", "the black enclosure labeled ALOHA 3", False),
+    "T1": (-10.0, "TM2 lab", "treadmill", "object", "Find the treadmill.", False),
+    "R1": (-4.57, "Robotics lab", "aloha_enclosure", "description", "the black enclosure labeled ALOHA 3", False),
     "G1": (4.0, "Corridor", "floor_map_sign", "object", "Find the floor map sign on the wall.", False),
     "G2": (14.0, "Corridor", "trash_can", "description", "the grey trash can next to the black door mat", True),
     "G3": (2.0, "Corridor", "stairwell_door", "object", "Find the stairwell exit door.", False),
-    "G4": (21.6, "Lobby", "potted_plant", "description",
+    "G4": (29.42, "Lobby", "potted_plant", "description",
            "the potted plant on the floor in front of the white double doors", True),
-    "G5": (27.6, "Microkitchen", "waste_counter", "description",
+    "G5": (25.45, "Microkitchen", "waste_counter", "description",
            "the white counter with round holes for waste sorting", False),
-    "G6": (34.6, "Microkitchen", "refrigerator", "object", "Find the refrigerator.", False),
-    "G7": (41.6, "Kitchen", "planter", "description",
+    "G6": (28.45, "Microkitchen", "refrigerator", "object", "Find the refrigerator.", False),
+    "G7": (33.3, "Kitchen", "planter", "description",
            "the black planter box with a tall tree beside the tables with red chairs", True),
-    "G8": (43.6, "Kitchen", "dining_table", "object", "Find the dining table with red chairs.", False),
-    "G9": (49.6, "Kitchen", "plant_pot", "description",
+    "G8": (34.24, "Kitchen", "dining_table", "object", "Find the dining table with red chairs.", False),
+    "G9": (38.5, "Kitchen", "plant_pot", "description",
            "the white round plant pot next to the black planter boxes", True),
-    "G10": (55.6, "Hall junction", "standing_sign", "description", "the white standing sign near the glass doors", False),
-    "G11": (67.6, "Lounge", "armchair", "description",
-            "the pair of green armchairs closest to the glass exit doors", True),
-    "G12": (71.6, "Lounge", "android_statue", "object", "Find the green Android statue.", False),
-    "G14": (83.6, "Game room", "ping_pong_table", "description", "the ping-pong table closest to the shelves", True),
-    "G15": (85.6, "Game room", "pouf", "description", "the knitted pouf in front of the shelves", False),
-    "G16": (87.6, "Game room", "floor_lamp", "description", "the floor lamp next to the wall of spoon art", False),
+    "G10": (42.62, "Hall junction", "standing_sign", "description", "the white standing sign near the glass doors", False),
+    "G11": (49.4, "Lounge", "armchair", "description",
+            "the pair of green armchairs closest to the white standing sign", True),
+    "G12": (52.4, "Lounge", "android_statue", "object", "Find the green Android statue.", False),
+    "G14": (52.83, "Game room", "ping_pong_table", "description", "the ping-pong table closest to the shelves", True),
+    "G15": (54.5, "Game room", "pouf", "description", "the knitted pouf in front of the shelves", False),
+    "G16": (56.5, "Game room", "floor_lamp", "description", "the floor lamp next to the wall of spoon art", False),
 }
 
 CHAINS = {
@@ -44,6 +44,22 @@ CHAINS = {
     "O2": ["T1", "R1", "G3", "G2", "G5", "G7", "G10", "G12", "G15"],
     "I2": ["G15", "G14", "G11", "G8", "G6", "G4", "G1", "R1", "T1"],
 }
+
+IN = 0.0254
+# Tape-measured walkable distances (inches, Nov 24), mark to mark; used in both directions.
+MEASURED_IN = {
+    ("S0", "R1"): 168 + 138,   # S0 -> TM2 door 168, TM2 door -> ALOHA 3 138 (ALOHA 3 is a 2.1 m detour off the direct path)
+    ("R1", "G1"): 180 + 113,   # ALOHA 3 -> corridor entrance 180, entrance -> floor map 113
+    ("G1", "G4"): 640 + 388,   # floor map -> corridor end 640, corridor end -> lobby plant 388 (straight ahead)
+    ("G6", "G8"): 228,         # fridge -> red-chair table
+    ("G8", "G10"): 330,        # red-chair table -> standing sign
+    ("G10", "G11"): 267,       # standing sign -> green armchairs (pair closest to the sign)
+    ("G11", "G14"): 135,       # armchairs -> ping-pong table
+    ("G11", "G8"): 267 + 330,  # via the standing sign
+}
+MEASURED = {}
+for (a, b), inches in MEASURED_IN.items():
+    MEASURED[(a, b)] = MEASURED[(b, a)] = round(inches * IN, 2)
 
 RUNS = [  # (run, session, chain, mode) -- fixed order, balanced by chain pair
     (1, "Tue", "O1", "zeroshot"), (2, "Tue", "I1", "zeroshot"), (3, "Tue", "O1", "landmark"), (4, "Tue", "I1", "landmark"),
@@ -66,11 +82,12 @@ def main():
     for chain, seq in CHAINS.items():
         for k, (start, goal) in enumerate(zip(seq, seq[1:]), 1):
             p0, p1 = MARKS[start][0], MARKS[goal][0]
-            d = round(abs(p1 - p0), 1)
+            measured = (start, goal) in MEASURED
+            d = MEASURED[(start, goal)] if measured else round(abs(p1 - p0), 1)
             _, area, cat, typ, text, amb = MARKS[goal]
             ep = {"episode_id": f"{chain}_{k}_{start}-{goal}", "chain": chain, "subtask_in_chain": k, "start": start,
                   "tasks": [{"category": cat, "type": typ, "text": text, "goals": [goal], "route_m": d,
-                             "route_m_status": "measured" if (start, goal) == ("S0", "TM2door") else "est",
+                             "route_m_status": "measured" if measured else "est",
                              "bin": bin_of(d), "ambiguous": amb, "goal_area": area}]}
             index.setdefault(chain, []).append(len(episodes))
             episodes.append(ep)

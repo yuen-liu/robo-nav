@@ -15,8 +15,8 @@
      "goals": [
       "R1"
      ],
-     "route_m": 8.2,
-     "route_m_status": "est",
+     "route_m": 7.77,
+     "route_m_status": "measured",
      "bin": "medium",
      "ambiguous": false,
      "goal_area": "Robotics lab"
@@ -36,8 +36,8 @@
      "goals": [
       "G1"
      ],
-     "route_m": 6.0,
-     "route_m_status": "est",
+     "route_m": 7.44,
+     "route_m_status": "measured",
      "bin": "medium",
      "ambiguous": false,
      "goal_area": "Corridor"
@@ -57,8 +57,8 @@
      "goals": [
       "G4"
      ],
-     "route_m": 17.6,
-     "route_m_status": "est",
+     "route_m": 26.11,
+     "route_m_status": "measured",
      "bin": "long",
      "ambiguous": true,
      "goal_area": "Lobby"
@@ -78,9 +78,9 @@
      "goals": [
       "G6"
      ],
-     "route_m": 13.0,
+     "route_m": 1.0,
      "route_m_status": "est",
-     "bin": "long",
+     "bin": "short",
      "ambiguous": false,
      "goal_area": "Microkitchen"
     }
@@ -99,8 +99,8 @@
      "goals": [
       "G8"
      ],
-     "route_m": 9.0,
-     "route_m_status": "est",
+     "route_m": 5.79,
+     "route_m_status": "measured",
      "bin": "medium",
      "ambiguous": false,
      "goal_area": "Kitchen"
@@ -120,9 +120,9 @@
      "goals": [
       "G10"
      ],
-     "route_m": 12.0,
-     "route_m_status": "est",
-     "bin": "long",
+     "route_m": 8.38,
+     "route_m_status": "measured",
+     "bin": "medium",
      "ambiguous": false,
      "goal_area": "Hall junction"
     }
@@ -137,13 +137,13 @@
     {
      "category": "armchair",
      "type": "description",
-     "text": "the pair of green armchairs closest to the glass exit doors",
+     "text": "the pair of green armchairs closest to the white standing sign",
      "goals": [
       "G11"
      ],
-     "route_m": 12.0,
-     "route_m_status": "est",
-     "bin": "long",
+     "route_m": 6.78,
+     "route_m_status": "measured",
+     "bin": "medium",
      "ambiguous": true,
      "goal_area": "Lounge"
     }
@@ -162,9 +162,9 @@
      "goals": [
       "G14"
      ],
-     "route_m": 16.0,
-     "route_m_status": "est",
-     "bin": "long",
+     "route_m": 3.43,
+     "route_m_status": "measured",
+     "bin": "short",
      "ambiguous": true,
      "goal_area": "Game room"
     }
@@ -183,7 +183,7 @@
      "goals": [
       "G16"
      ],
-     "route_m": 4.0,
+     "route_m": 3.7,
      "route_m_status": "est",
      "bin": "short",
      "ambiguous": false,
@@ -204,9 +204,9 @@
      "goals": [
       "G12"
      ],
-     "route_m": 16.0,
+     "route_m": 4.1,
      "route_m_status": "est",
-     "bin": "long",
+     "bin": "medium",
      "ambiguous": false,
      "goal_area": "Lounge"
     }
@@ -225,7 +225,7 @@
      "goals": [
       "G9"
      ],
-     "route_m": 22.0,
+     "route_m": 13.9,
      "route_m_status": "est",
      "bin": "long",
      "ambiguous": true,
@@ -246,7 +246,7 @@
      "goals": [
       "G5"
      ],
-     "route_m": 22.0,
+     "route_m": 13.1,
      "route_m_status": "est",
      "bin": "long",
      "ambiguous": false,
@@ -267,7 +267,7 @@
      "goals": [
       "G2"
      ],
-     "route_m": 13.6,
+     "route_m": 11.4,
      "route_m_status": "est",
      "bin": "long",
      "ambiguous": true,
@@ -288,7 +288,7 @@
      "goals": [
       "R1"
      ],
-     "route_m": 16.0,
+     "route_m": 18.6,
      "route_m_status": "est",
      "bin": "long",
      "ambiguous": false,
@@ -309,7 +309,7 @@
      "goals": [
       "T1"
      ],
-     "route_m": 9.0,
+     "route_m": 5.4,
      "route_m_status": "est",
      "bin": "medium",
      "ambiguous": false,
@@ -330,7 +330,7 @@
      "goals": [
       "R1"
      ],
-     "route_m": 9.0,
+     "route_m": 5.4,
      "route_m_status": "est",
      "bin": "medium",
      "ambiguous": false,
@@ -351,9 +351,9 @@
      "goals": [
       "G3"
      ],
-     "route_m": 4.0,
+     "route_m": 6.6,
      "route_m_status": "est",
-     "bin": "short",
+     "bin": "medium",
      "ambiguous": false,
      "goal_area": "Corridor"
     }
@@ -393,7 +393,7 @@
      "goals": [
       "G5"
      ],
-     "route_m": 13.6,
+     "route_m": 11.4,
      "route_m_status": "est",
      "bin": "long",
      "ambiguous": false,
@@ -414,9 +414,9 @@
      "goals": [
       "G7"
      ],
-     "route_m": 14.0,
+     "route_m": 7.8,
      "route_m_status": "est",
-     "bin": "long",
+     "bin": "medium",
      "ambiguous": true,
      "goal_area": "Kitchen"
     }
@@ -435,9 +435,9 @@
      "goals": [
       "G10"
      ],
-     "route_m": 14.0,
+     "route_m": 9.3,
      "route_m_status": "est",
-     "bin": "long",
+     "bin": "medium",
      "ambiguous": false,
      "goal_area": "Hall junction"
     }
@@ -456,9 +456,9 @@
      "goals": [
       "G12"
      ],
-     "route_m": 16.0,
+     "route_m": 9.8,
      "route_m_status": "est",
-     "bin": "long",
+     "bin": "medium",
      "ambiguous": false,
      "goal_area": "Lounge"
     }
@@ -477,9 +477,9 @@
      "goals": [
       "G15"
      ],
-     "route_m": 14.0,
+     "route_m": 2.1,
      "route_m_status": "est",
-     "bin": "long",
+     "bin": "short",
      "ambiguous": false,
      "goal_area": "Game room"
     }
@@ -498,7 +498,7 @@
      "goals": [
       "G14"
      ],
-     "route_m": 2.0,
+     "route_m": 1.7,
      "route_m_status": "est",
      "bin": "short",
      "ambiguous": true,
@@ -515,13 +515,13 @@
     {
      "category": "armchair",
      "type": "description",
-     "text": "the pair of green armchairs closest to the glass exit doors",
+     "text": "the pair of green armchairs closest to the white standing sign",
      "goals": [
       "G11"
      ],
-     "route_m": 16.0,
-     "route_m_status": "est",
-     "bin": "long",
+     "route_m": 3.43,
+     "route_m_status": "measured",
+     "bin": "short",
      "ambiguous": true,
      "goal_area": "Lounge"
     }
@@ -540,8 +540,8 @@
      "goals": [
       "G8"
      ],
-     "route_m": 24.0,
-     "route_m_status": "est",
+     "route_m": 15.16,
+     "route_m_status": "measured",
      "bin": "long",
      "ambiguous": false,
      "goal_area": "Kitchen"
@@ -561,8 +561,8 @@
      "goals": [
       "G6"
      ],
-     "route_m": 9.0,
-     "route_m_status": "est",
+     "route_m": 5.79,
+     "route_m_status": "measured",
      "bin": "medium",
      "ambiguous": false,
      "goal_area": "Microkitchen"
@@ -582,9 +582,9 @@
      "goals": [
       "G4"
      ],
-     "route_m": 13.0,
+     "route_m": 1.0,
      "route_m_status": "est",
-     "bin": "long",
+     "bin": "short",
      "ambiguous": true,
      "goal_area": "Lobby"
     }
@@ -603,8 +603,8 @@
      "goals": [
       "G1"
      ],
-     "route_m": 17.6,
-     "route_m_status": "est",
+     "route_m": 26.11,
+     "route_m_status": "measured",
      "bin": "long",
      "ambiguous": false,
      "goal_area": "Corridor"
@@ -624,8 +624,8 @@
      "goals": [
       "R1"
      ],
-     "route_m": 6.0,
-     "route_m_status": "est",
+     "route_m": 7.44,
+     "route_m_status": "measured",
      "bin": "medium",
      "ambiguous": false,
      "goal_area": "Robotics lab"
@@ -645,7 +645,7 @@
      "goals": [
       "T1"
      ],
-     "route_m": 9.0,
+     "route_m": 5.4,
      "route_m_status": "est",
      "bin": "medium",
      "ambiguous": false,
