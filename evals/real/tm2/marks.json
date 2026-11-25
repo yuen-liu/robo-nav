@@ -1,0 +1,182 @@
+{
+ "S0": {
+  "position": [
+   -10.24,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "TM2 lab",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "T1": {
+  "position": [
+   -11.0,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "TM2 lab",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "R1": {
+  "position": [
+   -2.0,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Robotics lab",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G1": {
+  "position": [
+   4.0,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Corridor",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G2": {
+  "position": [
+   14.0,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Corridor",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G3": {
+  "position": [
+   2.0,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Corridor",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G4": {
+  "position": [
+   21.6,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Lobby",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G5": {
+  "position": [
+   27.6,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Microkitchen",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G6": {
+  "position": [
+   34.6,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Microkitchen",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G7": {
+  "position": [
+   41.6,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Kitchen",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G8": {
+  "position": [
+   43.6,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Kitchen",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G9": {
+  "position": [
+   49.6,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Kitchen",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G10": {
+  "position": [
+   55.6,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Hall junction",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G11": {
+  "position": [
+   67.6,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Lounge",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G12": {
+  "position": [
+   71.6,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Lounge",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G14": {
+  "position": [
+   83.6,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Game room",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G15": {
+  "position": [
+   85.6,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Game room",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ },
+ "G16": {
+  "position": [
+   87.6,
+   0.0,
+   0.0
+  ],
+  "heading": 0.0,
+  "area": "Game room",
+  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
+ }
+}

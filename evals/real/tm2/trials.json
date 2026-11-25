@@ -1,0 +1,749 @@
+{
+ "scene": "tm2",
+ "marks": "marks.json",
+ "episodes": [
+  {
+   "episode_id": "O1_1_S0-R1",
+   "chain": "O1",
+   "subtask_in_chain": 1,
+   "start": "S0",
+   "tasks": [
+    {
+     "category": "aloha_enclosure",
+     "type": "description",
+     "text": "the black enclosure labeled ALOHA 3",
+     "goals": [
+      "R1"
+     ],
+     "route_m": 8.2,
+     "route_m_status": "est",
+     "bin": "medium",
+     "ambiguous": false,
+     "goal_area": "Robotics lab"
+    }
+   ]
+  },
+  {
+   "episode_id": "O1_2_R1-G1",
+   "chain": "O1",
+   "subtask_in_chain": 2,
+   "start": "R1",
+   "tasks": [
+    {
+     "category": "floor_map_sign",
+     "type": "object",
+     "text": "Find the floor map sign on the wall.",
+     "goals": [
+      "G1"
+     ],
+     "route_m": 6.0,
+     "route_m_status": "est",
+     "bin": "medium",
+     "ambiguous": false,
+     "goal_area": "Corridor"
+    }
+   ]
+  },
+  {
+   "episode_id": "O1_3_G1-G4",
+   "chain": "O1",
+   "subtask_in_chain": 3,
+   "start": "G1",
+   "tasks": [
+    {
+     "category": "potted_plant",
+     "type": "description",
+     "text": "the potted plant on the floor in front of the white double doors",
+     "goals": [
+      "G4"
+     ],
+     "route_m": 17.6,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": true,
+     "goal_area": "Lobby"
+    }
+   ]
+  },
+  {
+   "episode_id": "O1_4_G4-G6",
+   "chain": "O1",
+   "subtask_in_chain": 4,
+   "start": "G4",
+   "tasks": [
+    {
+     "category": "refrigerator",
+     "type": "object",
+     "text": "Find the refrigerator.",
+     "goals": [
+      "G6"
+     ],
+     "route_m": 13.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": false,
+     "goal_area": "Microkitchen"
+    }
+   ]
+  },
+  {
+   "episode_id": "O1_5_G6-G8",
+   "chain": "O1",
+   "subtask_in_chain": 5,
+   "start": "G6",
+   "tasks": [
+    {
+     "category": "dining_table",
+     "type": "object",
+     "text": "Find the dining table with red chairs.",
+     "goals": [
+      "G8"
+     ],
+     "route_m": 9.0,
+     "route_m_status": "est",
+     "bin": "medium",
+     "ambiguous": false,
+     "goal_area": "Kitchen"
+    }
+   ]
+  },
+  {
+   "episode_id": "O1_6_G8-G10",
+   "chain": "O1",
+   "subtask_in_chain": 6,
+   "start": "G8",
+   "tasks": [
+    {
+     "category": "standing_sign",
+     "type": "description",
+     "text": "the white standing sign near the glass doors",
+     "goals": [
+      "G10"
+     ],
+     "route_m": 12.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": false,
+     "goal_area": "Hall junction"
+    }
+   ]
+  },
+  {
+   "episode_id": "O1_7_G10-G11",
+   "chain": "O1",
+   "subtask_in_chain": 7,
+   "start": "G10",
+   "tasks": [
+    {
+     "category": "armchair",
+     "type": "description",
+     "text": "the pair of green armchairs closest to the glass exit doors",
+     "goals": [
+      "G11"
+     ],
+     "route_m": 12.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": true,
+     "goal_area": "Lounge"
+    }
+   ]
+  },
+  {
+   "episode_id": "O1_8_G11-G14",
+   "chain": "O1",
+   "subtask_in_chain": 8,
+   "start": "G11",
+   "tasks": [
+    {
+     "category": "ping_pong_table",
+     "type": "description",
+     "text": "the ping-pong table closest to the shelves",
+     "goals": [
+      "G14"
+     ],
+     "route_m": 16.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": true,
+     "goal_area": "Game room"
+    }
+   ]
+  },
+  {
+   "episode_id": "I1_1_G14-G16",
+   "chain": "I1",
+   "subtask_in_chain": 1,
+   "start": "G14",
+   "tasks": [
+    {
+     "category": "floor_lamp",
+     "type": "description",
+     "text": "the floor lamp next to the wall of spoon art",
+     "goals": [
+      "G16"
+     ],
+     "route_m": 4.0,
+     "route_m_status": "est",
+     "bin": "short",
+     "ambiguous": false,
+     "goal_area": "Game room"
+    }
+   ]
+  },
+  {
+   "episode_id": "I1_2_G16-G12",
+   "chain": "I1",
+   "subtask_in_chain": 2,
+   "start": "G16",
+   "tasks": [
+    {
+     "category": "android_statue",
+     "type": "object",
+     "text": "Find the green Android statue.",
+     "goals": [
+      "G12"
+     ],
+     "route_m": 16.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": false,
+     "goal_area": "Lounge"
+    }
+   ]
+  },
+  {
+   "episode_id": "I1_3_G12-G9",
+   "chain": "I1",
+   "subtask_in_chain": 3,
+   "start": "G12",
+   "tasks": [
+    {
+     "category": "plant_pot",
+     "type": "description",
+     "text": "the white round plant pot next to the black planter boxes",
+     "goals": [
+      "G9"
+     ],
+     "route_m": 22.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": true,
+     "goal_area": "Kitchen"
+    }
+   ]
+  },
+  {
+   "episode_id": "I1_4_G9-G5",
+   "chain": "I1",
+   "subtask_in_chain": 4,
+   "start": "G9",
+   "tasks": [
+    {
+     "category": "waste_counter",
+     "type": "description",
+     "text": "the white counter with round holes for waste sorting",
+     "goals": [
+      "G5"
+     ],
+     "route_m": 22.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": false,
+     "goal_area": "Microkitchen"
+    }
+   ]
+  },
+  {
+   "episode_id": "I1_5_G5-G2",
+   "chain": "I1",
+   "subtask_in_chain": 5,
+   "start": "G5",
+   "tasks": [
+    {
+     "category": "trash_can",
+     "type": "description",
+     "text": "the grey trash can next to the black door mat",
+     "goals": [
+      "G2"
+     ],
+     "route_m": 13.6,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": true,
+     "goal_area": "Corridor"
+    }
+   ]
+  },
+  {
+   "episode_id": "I1_6_G2-R1",
+   "chain": "I1",
+   "subtask_in_chain": 6,
+   "start": "G2",
+   "tasks": [
+    {
+     "category": "aloha_enclosure",
+     "type": "description",
+     "text": "the black enclosure labeled ALOHA 3",
+     "goals": [
+      "R1"
+     ],
+     "route_m": 16.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": false,
+     "goal_area": "Robotics lab"
+    }
+   ]
+  },
+  {
+   "episode_id": "I1_7_R1-T1",
+   "chain": "I1",
+   "subtask_in_chain": 7,
+   "start": "R1",
+   "tasks": [
+    {
+     "category": "treadmill",
+     "type": "object",
+     "text": "Find the treadmill.",
+     "goals": [
+      "T1"
+     ],
+     "route_m": 9.0,
+     "route_m_status": "est",
+     "bin": "medium",
+     "ambiguous": false,
+     "goal_area": "TM2 lab"
+    }
+   ]
+  },
+  {
+   "episode_id": "O2_1_T1-R1",
+   "chain": "O2",
+   "subtask_in_chain": 1,
+   "start": "T1",
+   "tasks": [
+    {
+     "category": "aloha_enclosure",
+     "type": "description",
+     "text": "the black enclosure labeled ALOHA 3",
+     "goals": [
+      "R1"
+     ],
+     "route_m": 9.0,
+     "route_m_status": "est",
+     "bin": "medium",
+     "ambiguous": false,
+     "goal_area": "Robotics lab"
+    }
+   ]
+  },
+  {
+   "episode_id": "O2_2_R1-G3",
+   "chain": "O2",
+   "subtask_in_chain": 2,
+   "start": "R1",
+   "tasks": [
+    {
+     "category": "stairwell_door",
+     "type": "object",
+     "text": "Find the stairwell exit door.",
+     "goals": [
+      "G3"
+     ],
+     "route_m": 4.0,
+     "route_m_status": "est",
+     "bin": "short",
+     "ambiguous": false,
+     "goal_area": "Corridor"
+    }
+   ]
+  },
+  {
+   "episode_id": "O2_3_G3-G2",
+   "chain": "O2",
+   "subtask_in_chain": 3,
+   "start": "G3",
+   "tasks": [
+    {
+     "category": "trash_can",
+     "type": "description",
+     "text": "the grey trash can next to the black door mat",
+     "goals": [
+      "G2"
+     ],
+     "route_m": 12.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": true,
+     "goal_area": "Corridor"
+    }
+   ]
+  },
+  {
+   "episode_id": "O2_4_G2-G5",
+   "chain": "O2",
+   "subtask_in_chain": 4,
+   "start": "G2",
+   "tasks": [
+    {
+     "category": "waste_counter",
+     "type": "description",
+     "text": "the white counter with round holes for waste sorting",
+     "goals": [
+      "G5"
+     ],
+     "route_m": 13.6,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": false,
+     "goal_area": "Microkitchen"
+    }
+   ]
+  },
+  {
+   "episode_id": "O2_5_G5-G7",
+   "chain": "O2",
+   "subtask_in_chain": 5,
+   "start": "G5",
+   "tasks": [
+    {
+     "category": "planter",
+     "type": "description",
+     "text": "the black planter box with a tall tree beside the tables with red chairs",
+     "goals": [
+      "G7"
+     ],
+     "route_m": 14.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": true,
+     "goal_area": "Kitchen"
+    }
+   ]
+  },
+  {
+   "episode_id": "O2_6_G7-G10",
+   "chain": "O2",
+   "subtask_in_chain": 6,
+   "start": "G7",
+   "tasks": [
+    {
+     "category": "standing_sign",
+     "type": "description",
+     "text": "the white standing sign near the glass doors",
+     "goals": [
+      "G10"
+     ],
+     "route_m": 14.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": false,
+     "goal_area": "Hall junction"
+    }
+   ]
+  },
+  {
+   "episode_id": "O2_7_G10-G12",
+   "chain": "O2",
+   "subtask_in_chain": 7,
+   "start": "G10",
+   "tasks": [
+    {
+     "category": "android_statue",
+     "type": "object",
+     "text": "Find the green Android statue.",
+     "goals": [
+      "G12"
+     ],
+     "route_m": 16.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": false,
+     "goal_area": "Lounge"
+    }
+   ]
+  },
+  {
+   "episode_id": "O2_8_G12-G15",
+   "chain": "O2",
+   "subtask_in_chain": 8,
+   "start": "G12",
+   "tasks": [
+    {
+     "category": "pouf",
+     "type": "description",
+     "text": "the knitted pouf in front of the shelves",
+     "goals": [
+      "G15"
+     ],
+     "route_m": 14.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": false,
+     "goal_area": "Game room"
+    }
+   ]
+  },
+  {
+   "episode_id": "I2_1_G15-G14",
+   "chain": "I2",
+   "subtask_in_chain": 1,
+   "start": "G15",
+   "tasks": [
+    {
+     "category": "ping_pong_table",
+     "type": "description",
+     "text": "the ping-pong table closest to the shelves",
+     "goals": [
+      "G14"
+     ],
+     "route_m": 2.0,
+     "route_m_status": "est",
+     "bin": "short",
+     "ambiguous": true,
+     "goal_area": "Game room"
+    }
+   ]
+  },
+  {
+   "episode_id": "I2_2_G14-G11",
+   "chain": "I2",
+   "subtask_in_chain": 2,
+   "start": "G14",
+   "tasks": [
+    {
+     "category": "armchair",
+     "type": "description",
+     "text": "the pair of green armchairs closest to the glass exit doors",
+     "goals": [
+      "G11"
+     ],
+     "route_m": 16.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": true,
+     "goal_area": "Lounge"
+    }
+   ]
+  },
+  {
+   "episode_id": "I2_3_G11-G8",
+   "chain": "I2",
+   "subtask_in_chain": 3,
+   "start": "G11",
+   "tasks": [
+    {
+     "category": "dining_table",
+     "type": "object",
+     "text": "Find the dining table with red chairs.",
+     "goals": [
+      "G8"
+     ],
+     "route_m": 24.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": false,
+     "goal_area": "Kitchen"
+    }
+   ]
+  },
+  {
+   "episode_id": "I2_4_G8-G6",
+   "chain": "I2",
+   "subtask_in_chain": 4,
+   "start": "G8",
+   "tasks": [
+    {
+     "category": "refrigerator",
+     "type": "object",
+     "text": "Find the refrigerator.",
+     "goals": [
+      "G6"
+     ],
+     "route_m": 9.0,
+     "route_m_status": "est",
+     "bin": "medium",
+     "ambiguous": false,
+     "goal_area": "Microkitchen"
+    }
+   ]
+  },
+  {
+   "episode_id": "I2_5_G6-G4",
+   "chain": "I2",
+   "subtask_in_chain": 5,
+   "start": "G6",
+   "tasks": [
+    {
+     "category": "potted_plant",
+     "type": "description",
+     "text": "the potted plant on the floor in front of the white double doors",
+     "goals": [
+      "G4"
+     ],
+     "route_m": 13.0,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": true,
+     "goal_area": "Lobby"
+    }
+   ]
+  },
+  {
+   "episode_id": "I2_6_G4-G1",
+   "chain": "I2",
+   "subtask_in_chain": 6,
+   "start": "G4",
+   "tasks": [
+    {
+     "category": "floor_map_sign",
+     "type": "object",
+     "text": "Find the floor map sign on the wall.",
+     "goals": [
+      "G1"
+     ],
+     "route_m": 17.6,
+     "route_m_status": "est",
+     "bin": "long",
+     "ambiguous": false,
+     "goal_area": "Corridor"
+    }
+   ]
+  },
+  {
+   "episode_id": "I2_7_G1-R1",
+   "chain": "I2",
+   "subtask_in_chain": 7,
+   "start": "G1",
+   "tasks": [
+    {
+     "category": "aloha_enclosure",
+     "type": "description",
+     "text": "the black enclosure labeled ALOHA 3",
+     "goals": [
+      "R1"
+     ],
+     "route_m": 6.0,
+     "route_m_status": "est",
+     "bin": "medium",
+     "ambiguous": false,
+     "goal_area": "Robotics lab"
+    }
+   ]
+  },
+  {
+   "episode_id": "I2_8_R1-T1",
+   "chain": "I2",
+   "subtask_in_chain": 8,
+   "start": "R1",
+   "tasks": [
+    {
+     "category": "treadmill",
+     "type": "object",
+     "text": "Find the treadmill.",
+     "goals": [
+      "T1"
+     ],
+     "route_m": 9.0,
+     "route_m_status": "est",
+     "bin": "medium",
+     "ambiguous": false,
+     "goal_area": "TM2 lab"
+    }
+   ]
+  }
+ ],
+ "chains": {
+  "O1": {
+   "episodes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "sequence": [
+    "S0",
+    "R1",
+    "G1",
+    "G4",
+    "G6",
+    "G8",
+    "G10",
+    "G11",
+    "G14"
+   ]
+  },
+  "I1": {
+   "episodes": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ],
+   "sequence": [
+    "G14",
+    "G16",
+    "G12",
+    "G9",
+    "G5",
+    "G2",
+    "R1",
+    "T1"
+   ]
+  },
+  "O2": {
+   "episodes": [
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22
+   ],
+   "sequence": [
+    "T1",
+    "R1",
+    "G3",
+    "G2",
+    "G5",
+    "G7",
+    "G10",
+    "G12",
+    "G15"
+   ]
+  },
+  "I2": {
+   "episodes": [
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30
+   ],
+   "sequence": [
+    "G15",
+    "G14",
+    "G11",
+    "G8",
+    "G6",
+    "G4",
+    "G1",
+    "R1",
+    "T1"
+   ]
+  }
+ }
+}

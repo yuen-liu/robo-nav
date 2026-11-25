@@ -437,6 +437,10 @@ def main():
     parser.add_argument("--budget_factor", type=float, default=None,
                         help="Per-subtask step budget = ceil(F x shortest-path time at full speed) = ceil(F x geodesic / 0.25 m/s), "
                              "instead of --subtask_steps; the env's per-step track rescores any smaller F (goal_report)")
+    parser.add_argument("--min_subtask_steps", type=int, default=0,
+                        help="With --budget_factor: floor on the per-subtask budget (0 = none)")
+    parser.add_argument("--max_subtask_steps", type=int, default=0,
+                        help="With --budget_factor: cap on the per-subtask budget (0 = none)")
     parser.add_argument("--instruction_steps", type=int, default=60, help="Policy steps per planner instruction")
     parser.add_argument("--stall_steps", type=int, default=8, help="End an instruction after this many blocked steps")
     parser.add_argument("--max_planner_calls", type=int, default=20, help="Per subtask")
@@ -525,6 +529,10 @@ def main():
                     geo = env.call("begin", {"subtask": k})["geodesic_m"]
                     if args.budget_factor:
                         args.subtask_steps = max(1, math.ceil(args.budget_factor * geo / info["lin_vel_range"][1]))
+                        if args.min_subtask_steps:
+                            args.subtask_steps = max(args.subtask_steps, args.min_subtask_steps)
+                        if args.max_subtask_steps:
+                            args.subtask_steps = min(args.subtask_steps, args.max_subtask_steps)
                     run.event("subtask", k=k, type=sub["type"], text=sub["text"], geodesic_m=round(geo, 2))
                     try:
                         if mode == "zeroshot":

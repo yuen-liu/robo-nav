@@ -858,8 +858,13 @@ class MyAgvEnv:
         self.sub = {"k": subtask, "points": pts, "field": field, "start": (x, y), "anchor": (x, y),
                     "path": 0.0, "track": []}
         geo = self._distance(x, y)
+        route_m = task.get("route_m")
+        if route_m is not None and self.grid is None:
+            # no occupancy grid (e.g. --no_lidar): the straight line between marks says nothing about the
+            # walkable route, so the manifest's tape-measured route length sets the budget (and SPL) instead.
+            geo = float(route_m)
         self.sub["geo"] = geo
-        self.log("begin", goals=task["goals"], geodesic_m=geo, pose=self.pose())
+        self.log("begin", goals=task["goals"], geodesic_m=geo, route_m=route_m, pose=self.pose())
         return {"geodesic_m": geo}
 
     def score(self, subtask: int) -> dict:

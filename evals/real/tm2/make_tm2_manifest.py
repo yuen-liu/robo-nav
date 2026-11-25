@@ -1,0 +1,105 @@
+"""Writes evals/real/tm2/{marks.json, trials.json, trial_sheet.csv} for the TM2 myAGV chain experiment.
+
+Route coordinate p (m) runs along the route, corridor entrance = 0. Measured so far: S0 -> TM2 door 4.27,
+TM2 door -> corridor entrance 5.97, corridor 19.56. Everything else is a video estimate; route_m values are
+|p_start - p_goal| until replaced by tape-measured numbers (route_m_status says which).
+"""
+import csv
+import json
+import os
+import sys
+
+OUT = sys.argv[1]
+
+# name: (p, area, category, type, text, ambiguous)
+MARKS = {
+    "S0": (-10.24, "TM2 lab", None, None, None, False),
+    "T1": (-11.0, "TM2 lab", "treadmill", "object", "Find the treadmill.", False),
+    "R1": (-2.0, "Robotics lab", "aloha_enclosure", "description", "the black enclosure labeled ALOHA 3", False),
+    "G1": (4.0, "Corridor", "floor_map_sign", "object", "Find the floor map sign on the wall.", False),
+    "G2": (14.0, "Corridor", "trash_can", "description", "the grey trash can next to the black door mat", True),
+    "G3": (2.0, "Corridor", "stairwell_door", "object", "Find the stairwell exit door.", False),
+    "G4": (21.6, "Lobby", "potted_plant", "description",
+           "the potted plant on the floor in front of the white double doors", True),
+    "G5": (27.6, "Microkitchen", "waste_counter", "description",
+           "the white counter with round holes for waste sorting", False),
+    "G6": (34.6, "Microkitchen", "refrigerator", "object", "Find the refrigerator.", False),
+    "G7": (41.6, "Kitchen", "planter", "description",
+           "the black planter box with a tall tree beside the tables with red chairs", True),
+    "G8": (43.6, "Kitchen", "dining_table", "object", "Find the dining table with red chairs.", False),
+    "G9": (49.6, "Kitchen", "plant_pot", "description",
+           "the white round plant pot next to the black planter boxes", True),
+    "G10": (55.6, "Hall junction", "standing_sign", "description", "the white standing sign near the glass doors", False),
+    "G11": (67.6, "Lounge", "armchair", "description",
+            "the pair of green armchairs closest to the glass exit doors", True),
+    "G12": (71.6, "Lounge", "android_statue", "object", "Find the green Android statue.", False),
+    "G14": (83.6, "Game room", "ping_pong_table", "description", "the ping-pong table closest to the shelves", True),
+    "G15": (85.6, "Game room", "pouf", "description", "the knitted pouf in front of the shelves", False),
+    "G16": (87.6, "Game room", "floor_lamp", "description", "the floor lamp next to the wall of spoon art", False),
+}
+
+CHAINS = {
+    "O1": ["S0", "R1", "G1", "G4", "G6", "G8", "G10", "G11", "G14"],
+    "I1": ["G14", "G16", "G12", "G9", "G5", "G2", "R1", "T1"],
+    "O2": ["T1", "R1", "G3", "G2", "G5", "G7", "G10", "G12", "G15"],
+    "I2": ["G15", "G14", "G11", "G8", "G6", "G4", "G1", "R1", "T1"],
+}
+
+RUNS = [  # (run, session, chain, mode) -- fixed order, balanced by chain pair
+    (1, "Tue", "O1", "zeroshot"), (2, "Tue", "I1", "zeroshot"), (3, "Tue", "O1", "landmark"), (4, "Tue", "I1", "landmark"),
+    (5, "Wed", "O2", "landmark"), (6, "Wed", "I2", "landmark"), (7, "Wed", "O2", "zeroshot"), (8, "Wed", "I2", "zeroshot"),
+    (9, "Thu", "O1", "vlm_map"), (10, "Thu", "I1", "vlm_map"), (11, "Thu", "O2", "vlm_map"), (12, "Thu", "I2", "vlm_map"),
+    (13, "Fri/Sat", "O1", "vlm"), (14, "Fri/Sat", "I1", "vlm"), (15, "Fri/Sat", "O2", "vlm"), (16, "Fri/Sat", "I2", "vlm"),
+]
+
+
+def bin_of(d):
+    return "short" if d <= 4.0 else ("medium" if d <= 10.0 else "long")
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    marks = {n: {"position": [p, 0.0, 0.0], "heading": 0.0, "area": a,
+                 "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"}
+             for n, (p, a, *_rest) in MARKS.items()}
+    episodes, index = [], {}
+    for chain, seq in CHAINS.items():
+        for k, (start, goal) in enumerate(zip(seq, seq[1:]), 1):
+            p0, p1 = MARKS[start][0], MARKS[goal][0]
+            d = round(abs(p1 - p0), 1)
+            _, area, cat, typ, text, amb = MARKS[goal]
+            ep = {"episode_id": f"{chain}_{k}_{start}-{goal}", "chain": chain, "subtask_in_chain": k, "start": start,
+                  "tasks": [{"category": cat, "type": typ, "text": text, "goals": [goal], "route_m": d,
+                             "route_m_status": "measured" if (start, goal) == ("S0", "TM2door") else "est",
+                             "bin": bin_of(d), "ambiguous": amb, "goal_area": area}]}
+            index.setdefault(chain, []).append(len(episodes))
+            episodes.append(ep)
+    trials = {"scene": "tm2", "marks": "marks.json", "episodes": episodes,
+              "chains": {c: {"episodes": idx, "sequence": CHAINS[c]} for c, idx in index.items()}}
+    with open(os.path.join(OUT, "marks.json"), "w") as f:
+        json.dump(marks, f, indent=1)
+    with open(os.path.join(OUT, "trials.json"), "w") as f:
+        json.dump(trials, f, indent=1)
+    cols = ["run", "session", "chain", "mode", "episode", "subtask_in_chain", "episode_id", "start_mark", "goal_mark",
+            "goal_text", "goal_type", "ambiguous", "route_m", "route_m_status", "bin",
+            "ended(stop|give_up|timeout|intervention|void)", "laser_m", "goal_in_view(y/n)", "success_0_5m",
+            "success_1m", "success_1_5m", "steps", "wall_min", "planner_calls", "interventions", "wrong_turns",
+            "people_present", "notes"]
+    with open(os.path.join(OUT, "trial_sheet.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(cols)
+        for run, session, chain, mode in RUNS:
+            for e in index[chain]:
+                ep = episodes[e]
+                t = ep["tasks"][0]
+                w.writerow([run, session, chain, mode, e, ep["subtask_in_chain"], ep["episode_id"], ep["start"],
+                            t["goals"][0], t["text"], t["type"], "y" if t["ambiguous"] else "n", t["route_m"],
+                            t["route_m_status"], t["bin"]] + [""] * (len(cols) - 15))
+    for c, idx in index.items():
+        bins = [episodes[i]["tasks"][0]["bin"] for i in idx]
+        print(c, "episodes", " ".join(map(str, idx)), "|", {b: bins.count(b) for b in ("short", "medium", "long")})
+    print("total subtasks per mode:", len(episodes))
+
+
+if __name__ == "__main__":
+    main()
