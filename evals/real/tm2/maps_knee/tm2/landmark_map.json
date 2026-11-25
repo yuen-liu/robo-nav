@@ -1,0 +1,645 @@
+{
+ "landmarks": [
+  {
+   "name": "mannequin head box",
+   "description": "Black open-front box containing a black mannequin head, with a monitor on top and a black panel with a white vertical stripe to its right.",
+   "seen_at": [
+    0,
+    1,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "blue equipment rack",
+   "description": "Blue metal electronic rack on the geometric patterned carpet to the left of the mannequin head box, with a smaller white and blue unit in front of it.",
+   "seen_at": [
+    1,
+    2,
+    5,
+    6
+   ]
+  },
+  {
+   "name": "gray rolling chairs",
+   "description": "Two gray upholstered rolling chairs with black frames on the geometric patterned carpet.",
+   "seen_at": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  {
+   "name": "cardboard box on red tape",
+   "description": "Brown cardboard shipping box sitting on a red tape outline on the geometric patterned carpet.",
+   "seen_at": [
+    0,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "name": "black two-door cabinet",
+   "description": "Black metal cabinet with two doors and a bottle and black fixture on top, near a computer monitor.",
+   "seen_at": [
+    0,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "first doorway with white door",
+   "description": "Doorway between the geometric patterned carpet and the polished concrete floor, with a white door propped open to the right by a wedge.",
+   "seen_at": [
+    0,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "name": "ALOHA rig table",
+   "description": "Height-adjustable table with metal frame, wooden top, robotic arms, overhead frame labeled 'ALOHA 2', and black PC tower underneath.",
+   "seen_at": [
+    10,
+    13,
+    14,
+    15,
+    20,
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "name": "rolling wood-top cart",
+   "description": "Small black metal cart on casters with a thick butcher-block top and a computer monitor.",
+   "seen_at": [
+    11,
+    13,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "name": "wooden workbench",
+   "description": "Larger black metal table with a thick wooden top on casters, holding a cardboard box on its lower shelf.",
+   "seen_at": [
+    16,
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "name": "large black enclosures",
+   "description": "Row of tall black booth-like enclosures with glass doors on the concrete floor; the rightmost one has a white pegboard panel and blue robotic arm.",
+   "seen_at": [
+    12,
+    13,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "name": "double doorway with sticker door",
+   "description": "Wide doorway with the left white door open inward and the right white door closed and covered in small red-and-white stickers.",
+   "seen_at": [
+    22,
+    24,
+    26,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ]
+  },
+  {
+   "name": "tan door with vertical window",
+   "description": "Closed tan door with a black push bar and narrow vertical window, located across from the double doorway with sticker door.",
+   "seen_at": [
+    23,
+    26,
+    28,
+    30,
+    32,
+    34,
+    35,
+    36,
+    37
+   ]
+  },
+  {
+   "name": "red fire alarm pull station",
+   "description": "Small red rectangular fire alarm pull box mounted on the cream wall to the right of the tan door with vertical window, next to a white switch plate.",
+   "seen_at": [
+    27,
+    29,
+    31,
+    33,
+    34,
+    35
+   ]
+  },
+  {
+   "name": "first aid and AED cabinets",
+   "description": "Two white wall-mounted boxes (a Cintas first aid cabinet and an AED cabinet) on a cream wall below accessibility plaques.",
+   "seen_at": [
+    35,
+    36,
+    37,
+    38,
+    39
+   ]
+  },
+  {
+   "name": "gray rolling trash bin",
+   "description": "Large gray plastic Brute-style trash container with a clear plastic liner, sitting on the concrete floor.",
+   "seen_at": [
+    39,
+    40,
+    41,
+    42,
+    43
+   ]
+  },
+  {
+   "name": "left side passage opening",
+   "description": "Floor-to-ceiling opening in the left cream wall with black baseboard wrapping the corners.",
+   "seen_at": [
+    41,
+    44,
+    46,
+    48,
+    50,
+    51
+   ]
+  },
+  {
+   "name": "black landfill bin",
+   "description": "Tall rectangular black plastic trash can with a white liner bag and a 'LANDFILL' sticker on the front, placed against the right-hand cream wall.",
+   "seen_at": [
+    41,
+    44,
+    47,
+    50,
+    52,
+    54,
+    55,
+    56,
+    57
+   ]
+  },
+  {
+   "name": "cream double doors with black hinges",
+   "description": "Pair of flush cream-painted doors set into the right wall with black hinges, a black lever handle, and a black card reader to the right.",
+   "seen_at": [
+    43,
+    47,
+    50,
+    53,
+    55,
+    56,
+    58,
+    60,
+    62
+   ]
+  },
+  {
+   "name": "propped-open exit door with gray bin",
+   "description": "Tan door with a narrow vertical window and black push bar under a green-lettered EXIT sign, held open on the left by a slim gray trash can with a liner.",
+   "seen_at": [
+    42,
+    46,
+    50,
+    54,
+    58,
+    61,
+    64,
+    66,
+    68
+   ]
+  },
+  {
+   "name": "double doors with red circle sign",
+   "description": "Pair of light-colored doors at the far end of the polished concrete floor, each with a narrow vertical window and a round red sign on the right door, under a green EXIT sign.",
+   "seen_at": [
+    58,
+    64,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78
+   ]
+  },
+  {
+   "name": "black double doors",
+   "description": "Recessed pair of dark black doors set into the right-hand cream wall with white baseboard.",
+   "seen_at": [
+    70,
+    71,
+    72,
+    73,
+    74
+   ]
+  },
+  {
+   "name": "pine tree decoration",
+   "description": "Small artificial pine tree with a green fabric wrap and a brown border base, sitting against the left white wall near a colorful wall sculpture.",
+   "seen_at": [
+    70,
+    72,
+    74,
+    76,
+    77
+   ]
+  },
+  {
+   "name": "potted plant by patterned wall",
+   "description": "Green leafy plant in a low dark round pot sitting on the concrete floor at the base of a pillar with dark eight-pointed star wall patterns and vertical wooden slats to its right, next to a low white ribbed bowl planter.",
+   "seen_at": [
+    61,
+    66,
+    70,
+    73,
+    76,
+    78,
+    79,
+    80,
+    111,
+    113,
+    115,
+    116
+   ]
+  },
+  {
+   "name": "patterned breeze-block partition",
+   "description": "White screen wall made of square blocks with geometric square cutout patterns, bordered on the left by vertical wooden slats and set between dark-framed glass doorways.",
+   "seen_at": [
+    71,
+    74,
+    77,
+    79,
+    80,
+    81,
+    82,
+    83,
+    108,
+    109,
+    110,
+    112,
+    114,
+    119,
+    120,
+    121,
+    122
+   ]
+  },
+  {
+   "name": "white counter with colorful cabinets",
+   "description": "Long island counter with a white marble-look waterfall end and a row of front cabinets and drawers in bright blue, light wood, white, yellow, and mint green.",
+   "seen_at": [
+    74,
+    77,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    86,
+    88,
+    90,
+    92,
+    94
+   ]
+  },
+  {
+   "name": "right counter with refrigerators and colorful cabinets",
+   "description": "Long built-in counter along the right side of the aisle with light wood, orange, grey, mint-green, and blue cabinet doors, a black ice/water dispenser, and a glass-door refrigerator.",
+   "seen_at": [
+    83,
+    84,
+    85,
+    87,
+    89,
+    91,
+    93,
+    95
+   ]
+  },
+  {
+   "name": "black floor mat",
+   "description": "Rectangular black anti-fatigue floor mat lying on the polished concrete floor in front of the wood and blue cabinets on the right side of the aisle.",
+   "seen_at": [
+    84,
+    86,
+    88,
+    90,
+    92,
+    94,
+    95
+   ]
+  },
+  {
+   "name": "stainless steel rolling refrigerator and white appliance",
+   "description": "Tall stainless steel commercial reach-in refrigerator on casters with a louvered lower grill and a lighted glass door, next to a rounded white floor-standing unit at the end of the right counter.",
+   "seen_at": [
+    84,
+    87,
+    90,
+    93,
+    95,
+    97,
+    99
+   ]
+  },
+  {
+   "name": "left dark planter box and round gray tree pot",
+   "description": "Long rectangular dark brown planter box filled with green leafy plants, with a round dark-gray pot holding a multi-trunk tree at its end next to a wooden post.",
+   "seen_at": [
+    85,
+    90,
+    95,
+    98,
+    100,
+    102,
+    104,
+    105,
+    106,
+    107,
+    108,
+    110,
+    124,
+    126,
+    128
+   ]
+  },
+  {
+   "name": "right dark planter box and round gray tree pot",
+   "description": "Rectangular dark brown planter box filled with green plants on the right side of the walkway, with a round dark-gray pot holding a tree at its left corner.",
+   "seen_at": [
+    97,
+    99,
+    101,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "name": "long wooden table with cylindrical bases",
+   "description": "Long high-top wooden table supported by large tan cylindrical drum bases, surrounded by orange and gray chairs with wooden legs.",
+   "seen_at": [
+    98,
+    100,
+    102,
+    103,
+    104,
+    105
+   ]
+  },
+  {
+   "name": "white ribbed cylindrical planter",
+   "description": "Round white ribbed pot containing tall green leafy plants, sitting at the end of the left dark brown planter box nearest the patterned breeze-block partition.",
+   "seen_at": [
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112
+   ]
+  },
+  {
+   "name": "black-framed glass door",
+   "description": "Door with a black frame and two large clear glass panels between the star-patterned pillar and the patterned breeze-block partition.",
+   "seen_at": [
+    108,
+    109,
+    110,
+    112,
+    114,
+    116,
+    117,
+    118,
+    119
+   ]
+  },
+  {
+   "name": "sign stand with black base",
+   "description": "White angled floor-standing sign holder with a rectangular black base, positioned on the concrete floor at the left end of the patterned breeze-block partition.",
+   "seen_at": [
+    108,
+    110,
+    112,
+    114,
+    116,
+    118,
+    119,
+    120
+   ]
+  },
+  {
+   "name": "row of green armchairs",
+   "description": "Row of four dark-green upholstered lounge armchairs with curved light-wood armrests and base runners, facing the ping-pong tables along the edge of the concrete floor.",
+   "seen_at": [
+    121,
+    123,
+    125,
+    127,
+    129,
+    131,
+    133,
+    134,
+    135
+   ]
+  },
+  {
+   "name": "green Android figure with headset",
+   "description": "Large human-sized bright green Android mascot statue wearing a black VR headset, standing near potted plants and dark glass double doors at the far end of the concrete walkway.",
+   "seen_at": [
+    122,
+    124,
+    126,
+    128,
+    130,
+    132
+   ]
+  },
+  {
+   "name": "ping-pong tables on dark floor",
+   "description": "Two black rolling ping-pong tables with nets sitting on a dark brown floor area in front of a wall with vertical green and dark-teal acoustic slats.",
+   "seen_at": [
+    125,
+    128,
+    131,
+    133,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142
+   ]
+  },
+  {
+   "name": "yellow round lounge chair and orange floor lamp",
+   "description": "Round yellow-and-white bowl-shaped lounge chair with a small wire side table and a tall orange-shaded floor lamp in the corner to the left of the ping-pong tables.",
+   "seen_at": [
+    134,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143
+   ]
+  },
+  {
+   "name": "wood-slat shelving wall with dark blue niches",
+   "description": "Wall along the left side of the dark-floored area with vertical light-wood panels below and square recessed shelving niches with dark blue back panels holding small potted plants.",
+   "seen_at": [
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "from": "mannequin head box",
+   "to": "first doorway with white door",
+   "how": "Turn right so the mannequin head box is on your left and walk forward across the geometric patterned carpet past the cardboard box on red tape and the black two-door cabinet on your right to the first doorway with white door."
+  },
+  {
+   "from": "first doorway with white door",
+   "to": "ALOHA rig table",
+   "how": "Pass straight through the first doorway with white door onto the polished concrete floor, keeping the propped-open white door on your right; the ALOHA rig table is directly ahead with the rolling wood-top cart and wooden workbench to its left."
+  },
+  {
+   "from": "ALOHA rig table",
+   "to": "double doorway with sticker door",
+   "how": "From in front of the ALOHA rig table and rolling wood-top cart, turn right and walk straight across the concrete floor with the ALOHA rig table and the large black enclosures on your left to reach the double doorway with sticker door ahead."
+  },
+  {
+   "from": "double doorway with sticker door",
+   "to": "tan door with vertical window",
+   "how": "Pass straight through the open left side of the double doorway with sticker door to reach the tan door with vertical window directly ahead, with the red fire alarm pull station on the wall to its right."
+  },
+  {
+   "from": "tan door with vertical window",
+   "to": "gray rolling trash bin",
+   "how": "Just in front of the tan door with vertical window, turn 90 degrees left around the wall corner on your right while the first aid and AED cabinets pass on your right, coming alongside the gray rolling trash bin on your left."
+  },
+  {
+   "from": "gray rolling trash bin",
+   "to": "black landfill bin",
+   "how": "With the gray rolling trash bin on your left, walk straight ahead on the polished concrete floor between the cream walls with black baseboards, passing the left side passage opening on your left to reach the black landfill bin against the right wall."
+  },
+  {
+   "from": "black landfill bin",
+   "to": "propped-open exit door with gray bin",
+   "how": "Continue straight past the black landfill bin and the cream double doors with black hinges on your right to reach the propped-open exit door with gray bin directly ahead."
+  },
+  {
+   "from": "propped-open exit door with gray bin",
+   "to": "potted plant by patterned wall",
+   "how": "Go straight through the doorway past the propped-open exit door with gray bin on your left, then continue forward on the polished concrete floor past the black double doors on your right while the pine tree decoration and double doors with red circle sign stay ahead on your left, approaching the potted plant by patterned wall ahead on the right."
+  },
+  {
+   "from": "potted plant by patterned wall",
+   "to": "white counter with colorful cabinets",
+   "how": "From the potted plant by patterned wall, curve right in front of the patterned breeze-block partition to round the white marble-look waterfall end of the white counter with colorful cabinets."
+  },
+  {
+   "from": "white counter with colorful cabinets",
+   "to": "left dark planter box and round gray tree pot",
+   "how": "Turn right around the waterfall end of the white counter with colorful cabinets and walk straight down the aisle with the white counter with colorful cabinets on your left and the right counter with refrigerators and colorful cabinets, black floor mat, and stainless steel rolling refrigerator and white appliance on your right, emerging in front of the left dark planter box and round gray tree pot."
+  },
+  {
+   "from": "left dark planter box and round gray tree pot",
+   "to": "white ribbed cylindrical planter",
+   "how": "Before passing between the left dark planter box and round gray tree pot and the right dark planter box and round gray tree pot (with the long wooden table with cylindrical bases behind it), turn 90 degrees left and walk along the side of the left dark planter box on your right to the white ribbed cylindrical planter at its far end."
+  },
+  {
+   "from": "white ribbed cylindrical planter",
+   "to": "black-framed glass door",
+   "how": "Pass the white ribbed cylindrical planter on your right and curve left across the concrete floor toward the black-framed glass door and sign stand with black base, with the potted plant by patterned wall on your left."
+  },
+  {
+   "from": "black-framed glass door",
+   "to": "row of green armchairs",
+   "how": "Just before the black-framed glass door and sign stand with black base, turn 90 degrees right and walk straight with the patterned breeze-block partition on your left and the left dark planter box and round gray tree pot on your right toward the row of green armchairs and the green Android figure with headset ahead."
+  },
+  {
+   "from": "row of green armchairs",
+   "to": "ping-pong tables on dark floor",
+   "how": "Just before reaching the first chair in the row of green armchairs, turn 90 degrees left and step off the polished concrete floor onto the dark brown floor in front of the ping-pong tables on dark floor."
+  },
+  {
+   "from": "ping-pong tables on dark floor",
+   "to": "yellow round lounge chair and orange floor lamp",
+   "how": "Walk straight across the dark brown floor along the left side of the nearer table of the ping-pong tables on dark floor on your right and the wood-slat shelving wall with dark blue niches on your left to reach the yellow round lounge chair and orange floor lamp ahead."
+  }
+ ],
+ "walk_summary": [
+  "Start on the geometric patterned carpet facing the mannequin head box and blue equipment rack, pan left toward the gray rolling chairs, then turn right and walk past the cardboard box on red tape and black two-door cabinet through the first doorway with white door.",
+  "Enter the polished concrete floor in front of the ALOHA rig table, pan left toward the rolling wood-top cart and wooden workbench, then turn right and walk past the ALOHA rig table and large black enclosures on the left through the double doorway with sticker door.",
+  "In front of the tan door with vertical window and red fire alarm pull station, turn 90 degrees left past the first aid and AED cabinets on the right and the gray rolling trash bin on the left.",
+  "Walk straight along the cream-walled concrete passage past the left side passage opening on the left and the black landfill bin and cream double doors with black hinges on the right, then pass through the propped-open exit door with gray bin.",
+  "Continue straight past the black double doors on the right while the pine tree decoration and double doors with red circle sign are ahead to the left, approaching the potted plant by patterned wall and the patterned breeze-block partition.",
+  "Curve right around the waterfall end of the white counter with colorful cabinets and walk straight between the white counter with colorful cabinets on the left and the right counter with refrigerators and colorful cabinets, black floor mat, and stainless steel rolling refrigerator and white appliance on the right.",
+  "Approach the gap between the left dark planter box and round gray tree pot and the right dark planter box and round gray tree pot (with the long wooden table with cylindrical bases beyond), then stop and turn 90 degrees left.",
+  "Walk past the left dark planter box and round gray tree pot and the white ribbed cylindrical planter on the right, curving left past the potted plant by patterned wall on the left toward the black-framed glass door and sign stand with black base.",
+  "Turn 90 degrees right in front of the black-framed glass door and walk past the patterned breeze-block partition on the left and the left dark planter box and round gray tree pot on the right toward the row of green armchairs and the green Android figure with headset.",
+  "Just before the row of green armchairs, turn left onto the dark brown floor and walk between the ping-pong tables on dark floor on the right and the wood-slat shelving wall with dark blue niches on the left to the yellow round lounge chair and orange floor lamp."
+ ],
+ "source": {
+  "video": "/usr/local/google/home/bridgetliu/.gemini/jetski/brain/04a16d4a-d6f8-499a-949a-30fe61736dfb/scratch/knee.mp4",
+  "frames": null,
+  "n_keyframes": 144,
+  "camera": "about 33 cm above the floor, carried by a person walking"
+ }
+}

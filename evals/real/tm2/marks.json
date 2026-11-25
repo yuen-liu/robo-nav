@@ -1,24 +1,4 @@
 {
- "S0": {
-  "position": [
-   -10.24,
-   0.0,
-   0.0
-  ],
-  "heading": 0.0,
-  "area": "TM2 lab",
-  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
- },
- "T1": {
-  "position": [
-   -10.0,
-   0.0,
-   0.0
-  ],
-  "heading": 0.0,
-  "area": "TM2 lab",
-  "note": "route coordinate p along x (corridor entrance = 0); --no_lidar: tape mark is the truth"
- },
  "R1": {
   "position": [
    -4.57,

@@ -1,0 +1,814 @@
+[
+ {
+  "segments": [
+   {
+    "start": 0,
+    "end": 5,
+    "motion": "panning left in place",
+    "landmarks": [
+     {
+      "name": "doorway with white door",
+      "where": "ahead right"
+     },
+     {
+      "name": "black metal cabinet",
+      "where": "right"
+     },
+     {
+      "name": "box with mannequin head and monitor",
+      "where": "ahead left"
+     },
+     {
+      "name": "light wood standing desk",
+      "where": "left"
+     },
+     {
+      "name": "two grey mesh chairs",
+      "where": "left"
+     }
+    ],
+    "note": "Starts in a carpeted area with geometric yellow lines, pans left toward a standing desk with two chairs."
+   },
+   {
+    "start": 5,
+    "end": 10,
+    "motion": "panning right in place",
+    "landmarks": [
+     {
+      "name": "light wood standing desk",
+      "where": "left"
+     },
+     {
+      "name": "two grey mesh chairs",
+      "where": "left"
+     },
+     {
+      "name": "box with mannequin head and monitor",
+      "where": "ahead"
+     },
+     {
+      "name": "doorway with white door",
+      "where": "ahead"
+     },
+     {
+      "name": "black metal cabinet",
+      "where": "right"
+     }
+    ],
+    "note": "Pans back right to face the open doorway."
+   },
+   {
+    "start": 10,
+    "end": 17,
+    "motion": "forward through doorway",
+    "landmarks": [
+     {
+      "name": "box with mannequin head and monitor",
+      "where": "passing on the left"
+     },
+     {
+      "name": "black metal cabinet",
+      "where": "passing on the right"
+     },
+     {
+      "name": "doorway with white door",
+      "where": "passing through"
+     },
+     {
+      "name": "ALOHA 2 robot table",
+      "where": "ahead"
+     },
+     {
+      "name": "rolling wood-top cart with monitor",
+      "where": "ahead left"
+     }
+    ],
+    "note": "Walks forward off the geometric carpet through the doorway onto a polished concrete floor, following two black floor cable covers."
+   },
+   {
+    "start": 17,
+    "end": 23,
+    "motion": "forward and slight right",
+    "landmarks": [
+     {
+      "name": "rolling wood-top cart with monitor",
+      "where": "left"
+     },
+     {
+      "name": "ALOHA 2 robot table",
+      "where": "ahead"
+     },
+     {
+      "name": "row of tall black enclosures",
+      "where": "ahead right"
+     }
+    ],
+    "note": "Enters the concrete-floored area, approaching the robot workstation."
+   },
+   {
+    "start": 23,
+    "end": 29,
+    "motion": "turning left and tilting down",
+    "landmarks": [
+     {
+      "name": "ALOHA 2 robot table",
+      "where": "right"
+     },
+     {
+      "name": "rolling wood-top cart with monitor",
+      "where": "ahead"
+     },
+     {
+      "name": "wood-top workbench on wheels",
+      "where": "left"
+     }
+    ],
+    "note": "Turns slightly left and looks down at the two black cable covers on the concrete floor leading to the rolling cart."
+   }
+  ],
+  "new_landmarks": [
+   {
+    "name": "doorway with white door",
+    "description": "Open doorway in a white wall with a white door propped open to the right; black floor cable covers run through the threshold between geometric carpet and polished concrete."
+   },
+   {
+    "name": "black metal cabinet",
+    "description": "Low black metal double-door cabinet against the white wall to the right of the doorway, with a black mechanical fixture and cardboard box on top."
+   },
+   {
+    "name": "box with mannequin head and monitor",
+    "description": "Open black equipment case on the floor holding a black mannequin head, with a computer monitor sitting on top and blue network racks to its left."
+   },
+   {
+    "name": "light wood standing desk",
+    "description": "Light wood adjustable standing desk with black legs against the left wall, holding two monitors."
+   },
+   {
+    "name": "two grey mesh chairs",
+    "description": "Pair of grey mesh rolling chairs with black frames in front of the light wood standing desk."
+   },
+   {
+    "name": "ALOHA 2 robot table",
+    "description": "Light wood table with grey metal legs and an overhead frame labeled 'ALOHA 2', holding black robotic arms, a yellow emergency stop button, and a black PC tower underneath."
+   },
+   {
+    "name": "rolling wood-top cart with monitor",
+    "description": "Small thick butcher-block top cart with dark grey metal legs on blue casters, holding a monitor and keyboard immediately left of the ALOHA 2 robot table."
+   },
+   {
+    "name": "row of tall black enclosures",
+    "description": "Row of tall dark grey/black booth-like enclosures with glass doors and status light towers on top, lined up along the right side."
+   },
+   {
+    "name": "wood-top workbench on wheels",
+    "description": "Butcher-block top workbench with black metal legs on casters, just inside the doorway on the left."
+   }
+  ],
+  "frames": [
+   0,
+   29
+  ]
+ },
+ {
+  "segments": [
+   {
+    "start": 27,
+    "end": 34,
+    "motion": "turning right while moving toward an open double doorway",
+    "landmarks": [
+     {
+      "name": "rolling wood-top cart with monitor",
+      "where": "passing on the left"
+     },
+     {
+      "name": "ALOHA 2 robot table",
+      "where": "passing on the left"
+     },
+     {
+      "name": "row of tall black enclosures",
+      "where": "passing on the left"
+     },
+     {
+      "name": "double doorway with trophy stickers",
+      "where": "ahead"
+     }
+    ],
+    "note": "Pan right past the robot tables and black enclosures to face the exit double doors with trophy stickers on the right leaf."
+   },
+   {
+    "start": 35,
+    "end": 40,
+    "motion": "forward through the double doorway",
+    "landmarks": [
+     {
+      "name": "double doorway with trophy stickers",
+      "where": "passing through"
+     },
+     {
+      "name": "door with push bar and narrow window",
+      "where": "ahead"
+     },
+     {
+      "name": "Cintas first aid cabinet",
+      "where": "ahead to the left"
+     },
+     {
+      "name": "Floor 1 map sign",
+      "where": "ahead on the left"
+     }
+    ],
+    "note": "Walk straight out through the open left leaf of the double doorway toward a closed door with a push bar."
+   },
+   {
+    "start": 41,
+    "end": 47,
+    "motion": "turning left around a wall corner",
+    "landmarks": [
+     {
+      "name": "door with push bar and narrow window",
+      "where": "passing on the right"
+     },
+     {
+      "name": "Cintas first aid cabinet",
+      "where": "passing on the right"
+     },
+     {
+      "name": "Floor 1 map sign",
+      "where": "passing on the right"
+     },
+     {
+      "name": "tall black trash can",
+      "where": "ahead on the right"
+     },
+     {
+      "name": "propped door with grey trash can",
+      "where": "far ahead"
+     }
+    ],
+    "note": "Turn left at the wall corner with the Floor 1 map sign instead of taking the passage to the right with the first aid cabinet."
+   },
+   {
+    "start": 48,
+    "end": 56,
+    "motion": "forward along a white-walled passage",
+    "landmarks": [
+     {
+      "name": "Floor 1 map sign",
+      "where": "passing on the right"
+     },
+     {
+      "name": "tall black trash can",
+      "where": "passing on the right"
+     },
+     {
+      "name": "left side opening",
+      "where": "passing on the left"
+     },
+     {
+      "name": "flush white double doors",
+      "where": "passing on the right"
+     },
+     {
+      "name": "propped door with grey trash can",
+      "where": "ahead"
+     }
+    ],
+    "note": "Walk straight toward the propped-open door at the far end, passing a black trash can and flush double doors on the right and a wide opening on the left."
+   }
+  ],
+  "new_landmarks": [
+   {
+    "name": "double doorway with trophy stickers",
+    "description": "White double-door opening; the left door is swung open into the space and the right door is fixed with cluster of small bronze trophy stickers on it."
+   },
+   {
+    "name": "door with push bar and narrow window",
+    "description": "Closed off-white door with a black horizontal panic bar and a tall narrow vertical glass window on the right side, directly opposite the trophy-sticker doorway."
+   },
+   {
+    "name": "Cintas first aid cabinet",
+    "description": "White wall-mounted Cintas first aid box next to a restroom sign and AED cabinet along a passage to the right."
+   },
+   {
+    "name": "Floor 1 map sign",
+    "description": "Black-headed 'FLOOR 1' schematic map and a blue framed diagram mounted side-by-side on a white wall corner."
+   },
+   {
+    "name": "tall black trash can",
+    "description": "Tall rectangular black plastic trash can with a white liner, sitting against the right white wall under an EXIT sign."
+   },
+   {
+    "name": "left side opening",
+    "description": "Wide open passage branching off to the left with a wall-mounted thermostat/sensor just before the corner."
+   },
+   {
+    "name": "flush white double doors",
+    "description": "Pair of off-white doors with black hinges and a black card reader on the wall to the right, just past the tall black trash can."
+   },
+   {
+    "name": "propped door with grey trash can",
+    "description": "Doorway at the end of the passage with a lighted EXIT sign above; its left door with a push bar and narrow window is propped open by a grey trash can."
+   }
+  ],
+  "frames": [
+   27,
+   56
+  ]
+ },
+ {
+  "segments": [
+   {
+    "start": 54,
+    "end": 65,
+    "motion": "forward through a doorway",
+    "landmarks": [
+     {
+      "name": "tall black trash can",
+      "where": "passing on the right"
+     },
+     {
+      "name": "flush white double doors",
+      "where": "passing on the right"
+     },
+     {
+      "name": "propped door with grey trash can",
+      "where": "ahead, then passing on the left"
+     },
+     {
+      "name": "double doors with red octagon sign",
+      "where": "ahead in the distance"
+     }
+    ],
+    "note": "Walk straight down the white-walled passage with grey concrete floor, passing the tall black trash can and flush white double doors on the right, and go through the propped door with the grey trash can on the left."
+   },
+   {
+    "start": 66,
+    "end": 73,
+    "motion": "forward",
+    "landmarks": [
+     {
+      "name": "wall art 'I'M FEELING LUCKY'",
+      "where": "passing on the left"
+     },
+     {
+      "name": "green dinosaur among pine trees",
+      "where": "ahead on the left at the corner"
+     },
+     {
+      "name": "double doors with red octagon sign",
+      "where": "ahead"
+     },
+     {
+      "name": "low bowl planter by column",
+      "where": "ahead to the right"
+     },
+     {
+      "name": "patterned breeze-block wall",
+      "where": "ahead on the right"
+     },
+     {
+      "name": "long counter with blue and wood cabinets",
+      "where": "emerging on the right"
+     }
+    ],
+    "note": "Continue straight into a high-ceilinged open area; pass the 3D wall art on the left wall while approaching the green dinosaur at the left corner and the breeze-block wall on the right."
+   },
+   {
+    "start": 74,
+    "end": 83,
+    "motion": "curving right",
+    "landmarks": [
+     {
+      "name": "double doors with red octagon sign",
+      "where": "passing on the left"
+     },
+     {
+      "name": "low bowl planter by column",
+      "where": "on the left"
+     },
+     {
+      "name": "elevator doors",
+      "where": "on the left behind the column"
+     },
+     {
+      "name": "patterned breeze-block wall",
+      "where": "ahead and to the left"
+     },
+     {
+      "name": "long counter with blue and wood cabinets",
+      "where": "ahead on the right"
+     }
+    ],
+    "note": "Turn right to walk alongside the white marble-top counter with blue, wood, and yellow cabinet fronts, with the patterned breeze-block wall to the left."
+   }
+  ],
+  "new_landmarks": [
+   {
+    "name": "double doors with red octagon sign",
+    "description": "Pair of off-white doors at the far end under a green EXIT sign, each with a narrow vertical window and a red octagonal sign on the right door."
+   },
+   {
+    "name": "wall art 'I'M FEELING LUCKY'",
+    "description": " colorful 3D metal wall sculpture on the left white wall spelling 'I'M FEELING LUCKY' on orange, blue, yellow, and white shapes."
+   },
+   {
+    "name": "green dinosaur among pine trees",
+    "description": "Large green inflatable or sculpted dinosaur figure surrounded by small artificial pine trees and a low brown border at the end of the left wall."
+   },
+   {
+    "name": "low bowl planter by column",
+    "description": "Dark round low bowl planter filled with green leafy plants sitting on the concrete floor at the base of a square white column next to vertical wood slats."
+   },
+   {
+    "name": "patterned breeze-block wall",
+    "description": "White decorative screen wall made of square geometric cutout blocks, bordered on the left by vertical wood slats."
+   },
+   {
+    "name": "long counter with blue and wood cabinets",
+    "description": "Long island counter with a white speckled waterfall countertop, circular trash/compost chutes on top decorated with small pumpkins, cereal dispensers, and colorful blue, light wood, grey, and yellow cabinet doors/drawers on the front."
+   },
+   {
+    "name": "elevator doors",
+    "description": "Brushed stainless steel double elevator doors set into a textured pinkish-tan wall with dark star motifs, behind the low bowl planter and column."
+   }
+  ],
+  "frames": [
+   54,
+   83
+  ]
+ },
+ {
+  "segments": [
+   {
+    "start": 81,
+    "end": 88,
+    "motion": "walking forward while turning left around the end of the counter",
+    "landmarks": [
+     {
+      "name": "long counter with blue and wood cabinets",
+      "where": "on the right, rounding its near end"
+     },
+     {
+      "name": "patterned breeze-block wall",
+      "where": "ahead and to the right"
+     },
+     {
+      "name": "low bowl planter by column",
+      "where": "coming into view on the left"
+     },
+     {
+      "name": "elevator doors",
+      "where": "in the background behind the wood slats"
+     },
+     {
+      "name": "double doors with red octagon sign",
+      "where": "far left in the background"
+     }
+    ],
+    "note": "Round the end of the counter with the small pumpkins, turning left to face the gap between the counter and the patterned breeze-block wall."
+   },
+   {
+    "start": 89,
+    "end": 98,
+    "motion": "turning right and walking forward between the breeze-block wall and the counter",
+    "landmarks": [
+     {
+      "name": "patterned breeze-block wall",
+      "where": "passing on the left"
+     },
+     {
+      "name": "orange wire-base planter",
+      "where": "at the far end of the breeze-block wall on the left"
+     },
+     {
+      "name": "long counter with blue and wood cabinets",
+      "where": "passing on the right (teal-tiled back side)"
+     },
+     {
+      "name": "tablet stand at counter end",
+      "where": "ahead on the right at the far end of the counter"
+     },
+     {
+      "name": "dark brown rectangular planter boxes",
+      "where": "ahead across the walkway"
+     }
+    ],
+    "note": "Turn right into the aisle between the patterned breeze-block wall on the left and the teal-tiled side of the island counter on the right, walking toward the dark brown planter boxes."
+   },
+   {
+    "start": 99,
+    "end": 108,
+    "motion": "turning right past the end of the counter",
+    "landmarks": [
+     {
+      "name": "dark brown rectangular planter boxes",
+      "where": "passing on the left"
+     },
+     {
+      "name": "tablet stand at counter end",
+      "where": "passing on the right"
+     },
+     {
+      "name": "wood dining table under orange lantern cluster",
+      "where": "ahead and to the left"
+     },
+     {
+      "name": "passageway in floral-patterned wall",
+      "where": "coming into view ahead"
+     },
+     {
+      "name": "glass-door beverage fridge and water dispenser",
+      "where": "ahead on the right"
+     }
+    ],
+    "note": "At the end of the counter, turn right toward the glass-door refrigerator, with the dark brown planters and lantern-lit wooden table to the left."
+   },
+   {
+    "start": 109,
+    "end": 110,
+    "motion": "turning left to face the passageway in the patterned wall",
+    "landmarks": [
+     {
+      "name": "glass-door beverage fridge and water dispenser",
+      "where": "on the right"
+     },
+     {
+      "name": "passageway in floral-patterned wall",
+      "where": "ahead"
+     },
+     {
+      "name": "wood dining table under orange lantern cluster",
+      "where": "on the left"
+     }
+    ],
+    "note": "Turn slightly left to line up with the open passageway in the dark floral-and-orange patterned wall."
+   }
+  ],
+  "new_landmarks": [
+   {
+    "name": "orange wire-base planter",
+    "description": "Small potted green plant sitting on a round orange wire-frame stand at the right end of the patterned breeze-block wall, next to vertical wood slats."
+   },
+   {
+    "name": "tablet stand at counter end",
+    "description": "Black floor-standing pedestal holding a glowing blue tablet screen at the far end of the teal-tiled side of the long island counter."
+   },
+   {
+    "name": "dark brown rectangular planter boxes",
+    "description": "Pair of large dark brown rectangular planter boxes filled with tall green indoor plants, flanked by a white cylindrical pot on the left and a dark grey cylindrical pot on the right under a wooden pergola frame."
+   },
+   {
+    "name": "wood dining table under orange lantern cluster",
+    "description": "Long light-wood table surrounded by mismatched colored chairs (orange, dark grey, white) beneath a large cluster of glowing orange ribbed paper lanterns."
+   },
+   {
+    "name": "passageway in floral-patterned wall",
+    "description": "Open rectangular doorway without a door set into a dark grey wall covered in a small floral pattern with bright orange geometric accents; two framed pictures hang on the light-colored wall inside to the left."
+   },
+   {
+    "name": "glass-door beverage fridge and water dispenser",
+    "description": "Tall stainless-steel True glass-door refrigerator brightly lit inside with rows of drinks, set into a wood-trimmed alcove next to a white touchscreen water dispenser on its right."
+   }
+  ],
+  "frames": [
+   81,
+   110
+  ]
+ },
+ {
+  "segments": [
+   {
+    "start": 108,
+    "end": 117,
+    "motion": "turning left in place",
+    "landmarks": [
+     {
+      "name": "glass-door beverage fridge and water dispenser",
+      "where": "ahead then passing on the right"
+     },
+     {
+      "name": "passageway in floral-patterned wall",
+      "where": "left then passing on the right"
+     },
+     {
+      "name": "wood dining table under orange lantern cluster",
+      "where": "passing from left to right"
+     },
+     {
+      "name": "dark brown rectangular planter boxes",
+      "where": "passing from left to right"
+     },
+     {
+      "name": "four green armchairs",
+      "where": "appearing on the left then passing to the right"
+     },
+     {
+      "name": "white geometric breeze-block wall",
+      "where": "appearing on the left then ahead"
+     },
+     {
+      "name": "freestanding sign stand",
+      "where": "ahead on the left"
+     }
+    ],
+    "note": "Panning left past the beverage fridge, lantern-lit dining table, and dark brown planters until facing the white geometric breeze-block wall."
+   },
+   {
+    "start": 118,
+    "end": 124,
+    "motion": "forward",
+    "landmarks": [
+     {
+      "name": "freestanding sign stand",
+      "where": "ahead"
+     },
+     {
+      "name": "white geometric breeze-block wall",
+      "where": "ahead on the right"
+     },
+     {
+      "name": "black-framed glass door with sandbag",
+      "where": "ahead in the distance on the left"
+     }
+    ],
+    "note": "Walking straight toward the freestanding sign stand at the corner of the white geometric breeze-block wall."
+   },
+   {
+    "start": 125,
+    "end": 129,
+    "motion": "turning right",
+    "landmarks": [
+     {
+      "name": "freestanding sign stand",
+      "where": "passing on the left"
+     },
+     {
+      "name": "white geometric breeze-block wall",
+      "where": "on the left"
+     },
+     {
+      "name": "four green armchairs",
+      "where": "ahead on the left"
+     },
+     {
+      "name": "green Android figure with headset",
+      "where": "ahead in the distance"
+     },
+     {
+      "name": "Express Cafe archways",
+      "where": "ahead on the right"
+     },
+     {
+      "name": "dark brown rectangular planter boxes",
+      "where": "on the right"
+     }
+    ],
+    "note": "Rounding the corner at the sign stand and turning right to face toward the green Android figure."
+   },
+   {
+    "start": 130,
+    "end": 135,
+    "motion": "forward",
+    "landmarks": [
+     {
+      "name": "four green armchairs",
+      "where": "on the left"
+     },
+     {
+      "name": "ping-pong tables and paddle wall art",
+      "where": "on the left beyond the armchairs"
+     },
+     {
+      "name": "green Android figure with headset",
+      "where": "ahead"
+     },
+     {
+      "name": "Express Cafe archways",
+      "where": "passing on the right"
+     },
+     {
+      "name": "dark brown rectangular planter boxes",
+      "where": "passing on the right"
+     }
+    ],
+    "note": "Walking forward between the green armchairs on the left and the dark brown planters and Express Cafe arches on the right."
+   },
+   {
+    "start": 136,
+    "end": 137,
+    "motion": "turning left",
+    "landmarks": [
+     {
+      "name": "four green armchairs",
+      "where": "in the foreground"
+     },
+     {
+      "name": "ping-pong tables and paddle wall art",
+      "where": "ahead"
+     }
+    ],
+    "note": "Turning left at the green armchairs to look across them toward the ping-pong tables and green curtains."
+   }
+  ],
+  "new_landmarks": [
+   {
+    "name": "white geometric breeze-block wall",
+    "description": "Large white decorative wall inset made of square cutout blocks, with a black-framed glass door immediately to its right."
+   },
+   {
+    "name": "freestanding sign stand",
+    "description": "White metal floor stand with a black square base at a wall corner, holding a sign reading 'XR LOGISTICS HARDWARE PICKUP' with a left-pointing blue arrow."
+   },
+   {
+    "name": "black-framed glass door with sandbag",
+    "description": "Black-framed glass door and sidelight at the end of a short passage to the left of the sign stand, with a tan bag resting on the floor against the glass."
+   },
+   {
+    "name": "four green armchairs",
+    "description": "Row of four dark green upholstered armchairs with curved light-wood armrests and a small round wood side table between the pairs, under open black-framed overhead garage-style glass doors."
+   },
+   {
+    "name": "green Android figure with headset",
+    "description": "Large bright green Android robot statue wearing a black VR/AR headset, standing near black-framed glass double doors with an EXIT sign and flanked by potted plants."
+   },
+   {
+    "name": "Express Cafe archways",
+    "description": "Pair of tall black arches on the right behind the dark brown planters, with white vertical lettering reading 'EXPRESS CAFE @ TM4'."
+   },
+   {
+    "name": "ping-pong tables and paddle wall art",
+    "description": "Two black ping-pong tables on a wood-toned floor in front of green vertical-striped curtains and a white wall decorated with mounted table-tennis paddles."
+   }
+  ],
+  "frames": [
+   108,
+   137
+  ]
+ },
+ {
+  "segments": [
+   {
+    "start": 135,
+    "end": 140,
+    "motion": "turning left while entering through the open garage-style doorway",
+    "landmarks": [
+     {
+      "name": "green Android figure with headset",
+      "where": "ahead on the right at the start, then out of view to the right"
+     },
+     {
+      "name": "four green armchairs",
+      "where": "passing on the left and below as camera turns left"
+     },
+     {
+      "name": "ping-pong tables and paddle wall art",
+      "where": "on the left, coming directly ahead"
+     },
+     {
+      "name": "yellow swivel chair and orange floor lamp",
+      "where": "ahead in the far left corner"
+     },
+     {
+      "name": "built-in wood shelving wall with blue backing",
+      "where": "appearing on the left"
+     }
+    ],
+    "note": "Turn left 90 degrees just before the middle column between the two pairs of green armchairs to enter the wood-floored area with ping-pong tables."
+   },
+   {
+    "start": 140,
+    "end": 146,
+    "motion": "forward and slightly left along the left side of the nearest ping-pong table",
+    "landmarks": [
+     {
+      "name": "ping-pong tables and paddle wall art",
+      "where": "ahead and passing on the right"
+     },
+     {
+      "name": "built-in wood shelving wall with blue backing",
+      "where": "passing on the left"
+     },
+     {
+      "name": "yellow swivel chair and orange floor lamp",
+      "where": "ahead in the corner"
+     }
+    ],
+    "note": "Walk straight toward the yellow round chair and orange floor lamp in the corner, keeping the built-in shelving on the left and the black ping-pong table on the right."
+   }
+  ],
+  "new_landmarks": [
+   {
+    "name": "yellow swivel chair and orange floor lamp",
+    "description": "Round yellow-and-white upholstered swivel lounge chair on a metal disc base with a small round side table in front of it, next to a tall bright orange tiered floor lamp in the corner by the green striped curtains."
+   },
+   {
+    "name": "built-in wood shelving wall with blue backing",
+    "description": "Full-height light-wood built-in shelving unit with vertical fluted lower cabinet panels and dark blue back panels in the cubbies, holding small potted plants and decorative objects."
+   }
+  ],
+  "frames": [
+   135,
+   146
+  ]
+ }
+]

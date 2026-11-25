@@ -3,30 +3,9 @@
  "marks": "marks.json",
  "episodes": [
   {
-   "episode_id": "O1_1_S0-R1",
+   "episode_id": "O1_1_R1-G1",
    "chain": "O1",
    "subtask_in_chain": 1,
-   "start": "S0",
-   "tasks": [
-    {
-     "category": "aloha_enclosure",
-     "type": "description",
-     "text": "the black enclosure labeled ALOHA 3",
-     "goals": [
-      "R1"
-     ],
-     "route_m": 7.77,
-     "route_m_status": "measured",
-     "bin": "medium",
-     "ambiguous": false,
-     "goal_area": "Robotics lab"
-    }
-   ]
-  },
-  {
-   "episode_id": "O1_2_R1-G1",
-   "chain": "O1",
-   "subtask_in_chain": 2,
    "start": "R1",
    "tasks": [
     {
@@ -45,9 +24,9 @@
    ]
   },
   {
-   "episode_id": "O1_3_G1-G4",
+   "episode_id": "O1_2_G1-G4",
    "chain": "O1",
-   "subtask_in_chain": 3,
+   "subtask_in_chain": 2,
    "start": "G1",
    "tasks": [
     {
@@ -66,51 +45,51 @@
    ]
   },
   {
-   "episode_id": "O1_4_G4-G6",
+   "episode_id": "O1_3_G4-G6",
    "chain": "O1",
-   "subtask_in_chain": 4,
+   "subtask_in_chain": 3,
    "start": "G4",
    "tasks": [
     {
      "category": "refrigerator",
-     "type": "object",
-     "text": "Find the refrigerator.",
+     "type": "description",
+     "text": "the tall glass-door refrigerator next to the white water dispenser",
      "goals": [
       "G6"
      ],
      "route_m": 11.18,
      "route_m_status": "measured",
      "bin": "long",
-     "ambiguous": false,
+     "ambiguous": true,
      "goal_area": "Microkitchen"
     }
    ]
   },
   {
-   "episode_id": "O1_5_G6-G8",
+   "episode_id": "O1_4_G6-G8",
    "chain": "O1",
-   "subtask_in_chain": 5,
+   "subtask_in_chain": 4,
    "start": "G6",
    "tasks": [
     {
      "category": "dining_table",
-     "type": "object",
-     "text": "Find the dining table with red chairs.",
+     "type": "description",
+     "text": "the long wood dining table under the orange paper lanterns",
      "goals": [
       "G8"
      ],
      "route_m": 5.79,
      "route_m_status": "measured",
      "bin": "medium",
-     "ambiguous": false,
+     "ambiguous": true,
      "goal_area": "Kitchen"
     }
    ]
   },
   {
-   "episode_id": "O1_6_G8-G10",
+   "episode_id": "O1_5_G8-G10",
    "chain": "O1",
-   "subtask_in_chain": 6,
+   "subtask_in_chain": 5,
    "start": "G8",
    "tasks": [
     {
@@ -129,9 +108,9 @@
    ]
   },
   {
-   "episode_id": "O1_7_G10-G11",
+   "episode_id": "O1_6_G10-G11",
    "chain": "O1",
-   "subtask_in_chain": 7,
+   "subtask_in_chain": 6,
    "start": "G10",
    "tasks": [
     {
@@ -150,9 +129,9 @@
    ]
   },
   {
-   "episode_id": "O1_8_G11-G14",
+   "episode_id": "O1_7_G11-G14",
    "chain": "O1",
-   "subtask_in_chain": 8,
+   "subtask_in_chain": 7,
    "start": "G11",
    "tasks": [
     {
@@ -179,7 +158,7 @@
     {
      "category": "floor_lamp",
      "type": "description",
-     "text": "the floor lamp next to the ping-pong table",
+     "text": "the orange floor lamp next to the yellow round chair",
      "goals": [
       "G16"
      ],
@@ -221,7 +200,7 @@
     {
      "category": "plant_pot",
      "type": "description",
-     "text": "the white round plant pot next to the black planter boxes",
+     "text": "the white round plant pot next to the dark brown planter boxes",
      "goals": [
       "G9"
      ],
@@ -263,7 +242,7 @@
     {
      "category": "trash_can",
      "type": "description",
-     "text": "the grey trash can next to the black door mat",
+     "text": "the slim grey trash can propping open the door at the end of the corridor",
      "goals": [
       "G2"
      ],
@@ -282,66 +261,24 @@
    "start": "G2",
    "tasks": [
     {
-     "category": "aloha_enclosure",
+     "category": "aloha_table",
      "type": "description",
-     "text": "the black enclosure labeled ALOHA 3",
+     "text": "the robot table with an overhead frame labeled ALOHA 3",
      "goals": [
       "R1"
      ],
      "route_m": 23.8,
      "route_m_status": "measured",
      "bin": "long",
-     "ambiguous": false,
+     "ambiguous": true,
      "goal_area": "Robotics lab"
     }
    ]
   },
   {
-   "episode_id": "I1_7_R1-T1",
-   "chain": "I1",
-   "subtask_in_chain": 7,
-   "start": "R1",
-   "tasks": [
-    {
-     "category": "office_chair",
-     "type": "description",
-     "text": "the black office chair in front of the desk with the monitor",
-     "goals": [
-      "T1"
-     ],
-     "route_m": 6.35,
-     "route_m_status": "measured",
-     "bin": "medium",
-     "ambiguous": true,
-     "goal_area": "TM2 lab"
-    }
-   ]
-  },
-  {
-   "episode_id": "O2_1_T1-R1",
+   "episode_id": "O2_1_R1-G3",
    "chain": "O2",
    "subtask_in_chain": 1,
-   "start": "T1",
-   "tasks": [
-    {
-     "category": "aloha_enclosure",
-     "type": "description",
-     "text": "the black enclosure labeled ALOHA 3",
-     "goals": [
-      "R1"
-     ],
-     "route_m": 6.35,
-     "route_m_status": "measured",
-     "bin": "medium",
-     "ambiguous": false,
-     "goal_area": "Robotics lab"
-    }
-   ]
-  },
-  {
-   "episode_id": "O2_2_R1-G3",
-   "chain": "O2",
-   "subtask_in_chain": 2,
    "start": "R1",
    "tasks": [
     {
@@ -360,15 +297,15 @@
    ]
   },
   {
-   "episode_id": "O2_3_G3-G2",
+   "episode_id": "O2_2_G3-G2",
    "chain": "O2",
-   "subtask_in_chain": 3,
+   "subtask_in_chain": 2,
    "start": "G3",
    "tasks": [
     {
      "category": "trash_can",
      "type": "description",
-     "text": "the grey trash can next to the black door mat",
+     "text": "the slim grey trash can propping open the door at the end of the corridor",
      "goals": [
       "G2"
      ],
@@ -381,9 +318,9 @@
    ]
   },
   {
-   "episode_id": "O2_4_G2-G5",
+   "episode_id": "O2_3_G2-G5",
    "chain": "O2",
-   "subtask_in_chain": 4,
+   "subtask_in_chain": 3,
    "start": "G2",
    "tasks": [
     {
@@ -402,15 +339,15 @@
    ]
   },
   {
-   "episode_id": "O2_5_G5-G7",
+   "episode_id": "O2_4_G5-G7",
    "chain": "O2",
-   "subtask_in_chain": 5,
+   "subtask_in_chain": 4,
    "start": "G5",
    "tasks": [
     {
      "category": "planter",
      "type": "description",
-     "text": "the black planter box with a tall tree beside the tables with red chairs",
+     "text": "the dark brown planter box with a tall tree next to the long wood dining table",
      "goals": [
       "G7"
      ],
@@ -423,9 +360,9 @@
    ]
   },
   {
-   "episode_id": "O2_6_G7-G10",
+   "episode_id": "O2_5_G7-G10",
    "chain": "O2",
-   "subtask_in_chain": 6,
+   "subtask_in_chain": 5,
    "start": "G7",
    "tasks": [
     {
@@ -444,9 +381,9 @@
    ]
   },
   {
-   "episode_id": "O2_7_G10-G12",
+   "episode_id": "O2_6_G10-G12",
    "chain": "O2",
-   "subtask_in_chain": 7,
+   "subtask_in_chain": 6,
    "start": "G10",
    "tasks": [
     {
@@ -465,9 +402,9 @@
    ]
   },
   {
-   "episode_id": "O2_8_G12-G15",
+   "episode_id": "O2_7_G12-G15",
    "chain": "O2",
-   "subtask_in_chain": 8,
+   "subtask_in_chain": 7,
    "start": "G12",
    "tasks": [
     {
@@ -535,15 +472,15 @@
    "tasks": [
     {
      "category": "dining_table",
-     "type": "object",
-     "text": "Find the dining table with red chairs.",
+     "type": "description",
+     "text": "the long wood dining table under the orange paper lanterns",
      "goals": [
       "G8"
      ],
      "route_m": 15.16,
      "route_m_status": "measured",
      "bin": "long",
-     "ambiguous": false,
+     "ambiguous": true,
      "goal_area": "Kitchen"
     }
    ]
@@ -556,15 +493,15 @@
    "tasks": [
     {
      "category": "refrigerator",
-     "type": "object",
-     "text": "Find the refrigerator.",
+     "type": "description",
+     "text": "the tall glass-door refrigerator next to the white water dispenser",
      "goals": [
       "G6"
      ],
      "route_m": 5.79,
      "route_m_status": "measured",
      "bin": "medium",
-     "ambiguous": false,
+     "ambiguous": true,
      "goal_area": "Microkitchen"
     }
    ]
@@ -618,38 +555,17 @@
    "start": "G1",
    "tasks": [
     {
-     "category": "aloha_enclosure",
+     "category": "aloha_table",
      "type": "description",
-     "text": "the black enclosure labeled ALOHA 3",
+     "text": "the robot table with an overhead frame labeled ALOHA 3",
      "goals": [
       "R1"
      ],
      "route_m": 7.44,
      "route_m_status": "measured",
      "bin": "medium",
-     "ambiguous": false,
-     "goal_area": "Robotics lab"
-    }
-   ]
-  },
-  {
-   "episode_id": "I2_8_R1-T1",
-   "chain": "I2",
-   "subtask_in_chain": 8,
-   "start": "R1",
-   "tasks": [
-    {
-     "category": "office_chair",
-     "type": "description",
-     "text": "the black office chair in front of the desk with the monitor",
-     "goals": [
-      "T1"
-     ],
-     "route_m": 6.35,
-     "route_m_status": "measured",
-     "bin": "medium",
      "ambiguous": true,
-     "goal_area": "TM2 lab"
+     "goal_area": "Robotics lab"
     }
    ]
   }
@@ -663,11 +579,9 @@
     3,
     4,
     5,
-    6,
-    7
+    6
    ],
    "sequence": [
-    "S0",
     "R1",
     "G1",
     "G4",
@@ -680,13 +594,12 @@
   },
   "I1": {
    "episodes": [
+    7,
     8,
     9,
     10,
     11,
-    12,
-    13,
-    14
+    12
    ],
    "sequence": [
     "G14",
@@ -695,23 +608,20 @@
     "G9",
     "G5",
     "G2",
-    "R1",
-    "T1"
+    "R1"
    ]
   },
   "O2": {
    "episodes": [
+    13,
+    14,
     15,
     16,
     17,
     18,
-    19,
-    20,
-    21,
-    22
+    19
    ],
    "sequence": [
-    "T1",
     "R1",
     "G3",
     "G2",
@@ -724,14 +634,13 @@
   },
   "I2": {
    "episodes": [
+    20,
+    21,
+    22,
     23,
     24,
     25,
-    26,
-    27,
-    28,
-    29,
-    30
+    26
    ],
    "sequence": [
     "G15",
@@ -741,8 +650,7 @@
     "G6",
     "G4",
     "G1",
-    "R1",
-    "T1"
+    "R1"
    ]
   }
  }

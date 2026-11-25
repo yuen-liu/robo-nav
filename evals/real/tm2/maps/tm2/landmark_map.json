@@ -1,0 +1,794 @@
+{
+ "landmarks": [
+  {
+   "name": "light wood standing desk",
+   "description": "Light wood adjustable standing desk with black legs against a white wall, holding two monitors.",
+   "seen_at": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "name": "two grey mesh chairs",
+   "description": "Pair of grey mesh rolling chairs with black frames in front of the light wood standing desk on carpet with geometric yellow lines.",
+   "seen_at": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "name": "box with mannequin head and monitor",
+   "description": "Open black equipment case on the floor holding a black mannequin head, with a computer monitor sitting on top and blue network racks to its left.",
+   "seen_at": [
+    0,
+    1,
+    8,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "black metal cabinet",
+   "description": "Low black metal double-door cabinet against the white wall to the right of the doorway, with a black mechanical fixture and cardboard box on top.",
+   "seen_at": [
+    0,
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "name": "doorway with white door",
+   "description": "Open doorway in a white wall with a white door propped open to the right; two black floor cable covers run through the threshold between geometric-patterned carpet and polished concrete.",
+   "seen_at": [
+    0,
+    1,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "name": "wood-top workbench on wheels",
+   "description": "Butcher-block top workbench with black metal legs on casters, positioned just inside the concrete-floored area on the left.",
+   "seen_at": [
+    14,
+    15,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "name": "rolling wood-top cart with monitor",
+   "description": "Small thick butcher-block top cart with dark grey metal legs on blue casters, holding a monitor and keyboard immediately left of the ALOHA 2 robot table.",
+   "seen_at": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "name": "ALOHA 2 robot table",
+   "description": "Light wood table with grey metal legs and an overhead frame labeled 'ALOHA 2', holding black robotic arms, a yellow emergency stop button, and a black PC tower underneath.",
+   "seen_at": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    28,
+    29,
+    30
+   ]
+  },
+  {
+   "name": "row of tall black enclosures",
+   "description": "Row of tall dark grey/black booth-like enclosures with glass doors and status light towers on top, lined up along the right side of the concrete floor.",
+   "seen_at": [
+    17,
+    18,
+    19,
+    20,
+    21,
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "name": "double doorway with trophy stickers",
+   "description": "White double-door opening; the left door is swung open and the fixed right door has a cluster of small bronze trophy stickers on it.",
+   "seen_at": [
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37
+   ]
+  },
+  {
+   "name": "door with push bar and narrow window",
+   "description": "Closed off-white door with a black horizontal panic bar and a tall narrow vertical glass window on the right side, directly opposite the trophy-sticker double doorway.",
+   "seen_at": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+   ]
+  },
+  {
+   "name": "Cintas first aid cabinet",
+   "description": "White wall-mounted Cintas first aid box next to a restroom sign and AED cabinet along a side passage.",
+   "seen_at": [
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42
+   ]
+  },
+  {
+   "name": "Floor 1 map sign",
+   "description": "Black-headed 'FLOOR 1' schematic map and a blue framed diagram mounted side-by-side on a white wall corner.",
+   "seen_at": [
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48
+   ]
+  },
+  {
+   "name": "tall black trash can",
+   "description": "Tall rectangular black plastic trash can with a white liner, sitting against the right white wall under an EXIT sign.",
+   "seen_at": [
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56
+   ]
+  },
+  {
+   "name": "left side opening",
+   "description": "Wide open passage branching off to the left with a wall-mounted thermostat/sensor just before the corner.",
+   "seen_at": [
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53
+   ]
+  },
+  {
+   "name": "flush white double doors",
+   "description": "Pair of off-white doors with black hinges and a black card reader on the wall to the right, just past the tall black trash can.",
+   "seen_at": [
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+   ]
+  },
+  {
+   "name": "propped door with grey trash can",
+   "description": "Doorway at the end of the white-walled passage with a lighted EXIT sign above; its left door with a push bar and narrow window is propped open by a grey trash can.",
+   "seen_at": [
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64
+   ]
+  },
+  {
+   "name": "wall art 'I'M FEELING LUCKY'",
+   "description": "Colorful 3D metal wall sculpture on the left white wall spelling 'I'M FEELING LUCKY' on orange, blue, yellow, and white shapes.",
+   "seen_at": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70
+   ]
+  },
+  {
+   "name": "green dinosaur among pine trees",
+   "description": "Large green dinosaur figure surrounded by small artificial pine trees and a low brown border at the far end of the left white wall.",
+   "seen_at": [
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73
+   ]
+  },
+  {
+   "name": "double doors with red octagon sign",
+   "description": "Pair of off-white doors under a green EXIT sign, each with a narrow vertical window and a red octagonal sign on the right door.",
+   "seen_at": [
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    86,
+    87,
+    88
+   ]
+  },
+  {
+   "name": "low bowl planter by column",
+   "description": "Dark round low bowl planter filled with green leafy plants sitting on the concrete floor at the base of a square white column next to vertical wood slats.",
+   "seen_at": [
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    84,
+    85,
+    86,
+    87,
+    88
+   ]
+  },
+  {
+   "name": "elevator doors",
+   "description": "Brushed stainless steel double elevator doors set into a textured pinkish-tan wall with dark star motifs, behind the low bowl planter and vertical wood slats.",
+   "seen_at": [
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    84,
+    85,
+    86,
+    87,
+    88
+   ]
+  },
+  {
+   "name": "patterned breeze-block wall",
+   "description": "White decorative screen wall made of square geometric cutout blocks, bordered on both ends by vertical wood slats.",
+   "seen_at": [
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95
+   ]
+  },
+  {
+   "name": "long counter with blue and wood cabinets",
+   "description": "Long island counter with a white speckled waterfall countertop, circular trash/compost chutes on top decorated with small pumpkins, cereal dispensers, colorful blue, light wood, grey, and yellow cabinets on one side, and teal tiles on the opposite side.",
+   "seen_at": [
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98
+   ]
+  },
+  {
+   "name": "orange wire-base planter",
+   "description": "Small potted green plant sitting on a round orange wire-frame stand at the right end of the patterned breeze-block wall, next to vertical wood slats.",
+   "seen_at": [
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98
+   ]
+  },
+  {
+   "name": "tablet stand at counter end",
+   "description": "Black floor-standing pedestal holding a glowing blue tablet screen at the far end of the teal-tiled side of the long island counter.",
+   "seen_at": [
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101
+   ]
+  },
+  {
+   "name": "dark brown rectangular planter boxes",
+   "description": "Pair of large dark brown rectangular planter boxes filled with tall green indoor plants, flanked by a white cylindrical pot and a dark grey cylindrical pot under a wooden pergola frame.",
+   "seen_at": [
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    112,
+    113,
+    114,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133
+   ]
+  },
+  {
+   "name": "wood dining table under orange lantern cluster",
+   "description": "Long light-wood table surrounded by mismatched colored chairs (orange, dark grey, white) beneath a large cluster of glowing orange ribbed paper lanterns.",
+   "seen_at": [
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    109,
+    110,
+    111,
+    112,
+    113
+   ]
+  },
+  {
+   "name": "glass-door beverage fridge and water dispenser",
+   "description": "Tall stainless-steel True glass-door refrigerator brightly lit inside with rows of drinks, set into a wood-trimmed alcove next to a white touchscreen water dispenser on its right.",
+   "seen_at": [
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+   ]
+  },
+  {
+   "name": "passageway in floral-patterned wall",
+   "description": "Open rectangular doorway without a door set into a dark grey wall covered in a small floral pattern with bright orange geometric accents; two framed pictures hang on the light-colored wall inside.",
+   "seen_at": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111
+   ]
+  },
+  {
+   "name": "white geometric breeze-block wall",
+   "description": "Large white decorative wall inset made of square cutout blocks, with a black-framed glass door immediately to its right.",
+   "seen_at": [
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126
+   ]
+  },
+  {
+   "name": "freestanding sign stand",
+   "description": "White metal floor stand with a black square base at a wall corner, holding a sign reading 'XR LOGISTICS HARDWARE PICKUP' with a left-pointing blue arrow.",
+   "seen_at": [
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125
+   ]
+  },
+  {
+   "name": "black-framed glass door with sandbag",
+   "description": "Black-framed glass door and sidelight at the end of a short passage to the left of the freestanding sign stand, with a tan sandbag resting on the floor against the glass.",
+   "seen_at": [
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124
+   ]
+  },
+  {
+   "name": "Express Cafe archways",
+   "description": "Pair of tall black arches behind the dark brown planters, with white vertical lettering reading 'EXPRESS CAFE @ TM4'.",
+   "seen_at": [
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133
+   ]
+  },
+  {
+   "name": "four green armchairs",
+   "description": "Row of four dark green upholstered armchairs with curved light-wood armrests and a small round wood side table between the pairs, sitting under open black-framed overhead garage-style glass doors.",
+   "seen_at": [
+    113,
+    114,
+    115,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139
+   ]
+  },
+  {
+   "name": "green Android figure with headset",
+   "description": "Large bright green Android robot statue wearing a black VR/AR headset, standing near black-framed glass double doors with an EXIT sign and flanked by potted plants.",
+   "seen_at": [
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135
+   ]
+  },
+  {
+   "name": "ping-pong tables and paddle wall art",
+   "description": "Two black ping-pong tables on a wood-toned floor in front of green vertical-striped curtains and a white wall decorated with mounted table-tennis paddles.",
+   "seen_at": [
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146
+   ]
+  },
+  {
+   "name": "built-in wood shelving wall with blue backing",
+   "description": "Full-height light-wood built-in shelving unit with vertical fluted lower cabinet panels and dark blue back panels in the cubbies, holding small potted plants and decorative objects.",
+   "seen_at": [
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146
+   ]
+  },
+  {
+   "name": "yellow swivel chair and orange floor lamp",
+   "description": "Round yellow-and-white upholstered swivel lounge chair on a metal disc base with a small round side table in front of it, next to a tall bright orange tiered floor lamp in the corner by the green striped curtains.",
+   "seen_at": [
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    146
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "from": "light wood standing desk",
+   "to": "doorway with white door",
+   "how": "With the light wood standing desk and two grey mesh chairs on your left, pan right to face the open doorway with the box with mannequin head and monitor on its left and the black metal cabinet on its right."
+  },
+  {
+   "from": "doorway with white door",
+   "to": "ALOHA 2 robot table",
+   "how": "Walk straight through the doorway off the geometric-patterned carpet onto the polished concrete floor, following the two black floor cable covers to the ALOHA 2 robot table and rolling wood-top cart with monitor."
+  },
+  {
+   "from": "ALOHA 2 robot table",
+   "to": "double doorway with trophy stickers",
+   "how": "Turn right in front of the rolling wood-top cart and ALOHA 2 robot table, then walk forward with the robot table and row of tall black enclosures on your left toward the open double doorway with trophy stickers."
+  },
+  {
+   "from": "double doorway with trophy stickers",
+   "to": "Floor 1 map sign",
+   "how": "Walk straight through the open left leaf of the double doorway toward the door with push bar and narrow window, where the Floor 1 map sign is mounted on the white wall corner ahead on your left."
+  },
+  {
+   "from": "Floor 1 map sign",
+   "to": "propped door with grey trash can",
+   "how": "Turn left around the wall corner with the Floor 1 map sign (leaving the Cintas first aid cabinet behind on your right) and walk straight along the white-walled passage, passing the tall black trash can and flush white double doors on your right and the left side opening on your left."
+  },
+  {
+   "from": "propped door with grey trash can",
+   "to": "long counter with blue and wood cabinets",
+   "how": "Go straight through the propped door with the grey trash can on your left, pass the 'I'M FEELING LUCKY' wall art on the left white wall toward the green dinosaur among pine trees and the double doors with red octagon sign, then curve right in front of the low bowl planter by the column and the patterned breeze-block wall to reach the long counter with blue and wood cabinets."
+  },
+  {
+   "from": "long counter with blue and wood cabinets",
+   "to": "tablet stand at counter end",
+   "how": "Walk around the pumpkin-decorated end of the counter on your right, turn left to face the patterned breeze-block wall, then turn right into the aisle between the patterned breeze-block wall (and orange wire-base planter) on your left and the teal-tiled side of the counter on your right to reach the tablet stand at the far end of the counter."
+  },
+  {
+   "from": "tablet stand at counter end",
+   "to": "passageway in floral-patterned wall",
+   "how": "Pass the tablet stand on your right and turn right before the dark brown rectangular planter boxes, walking with the wood dining table under the orange lantern cluster on your left toward the glass-door beverage fridge and water dispenser, where the passageway in the floral-patterned wall is just to the left of the fridge."
+  },
+  {
+   "from": "passageway in floral-patterned wall",
+   "to": "freestanding sign stand",
+   "how": "From in front of the passageway in the floral-patterned wall and the glass-door beverage fridge, turn left nearly 180 degrees past the wood dining table under the orange lantern cluster and the dark brown rectangular planter boxes, then walk straight toward the corner of the white geometric breeze-block wall where the freestanding sign stand sits."
+  },
+  {
+   "from": "freestanding sign stand",
+   "to": "four green armchairs",
+   "how": "Pass the freestanding sign stand on your left and turn right along the white geometric breeze-block wall, walking forward toward the green Android figure with headset with the dark brown rectangular planter boxes and Express Cafe archways on your right and the four green armchairs on your left."
+  },
+  {
+   "from": "four green armchairs",
+   "to": "yellow swivel chair and orange floor lamp",
+   "how": "Turn left 90 degrees between the pairs of green armchairs to pass under the open garage-style glass doors onto the wood-toned floor, then walk straight between the built-in wood shelving wall with blue backing on your left and the ping-pong tables on your right to the yellow swivel chair and orange floor lamp in the corner."
+  }
+ ],
+ "walk_summary": [
+  "Start on the geometric-patterned carpet by the light wood standing desk and two grey mesh chairs, and turn right to face the open doorway with white door between the box with mannequin head and monitor and the black metal cabinet.",
+  "Walk through the doorway with white door along the floor cable covers onto the polished concrete floor to the rolling wood-top cart with monitor and the ALOHA 2 robot table.",
+  "Turn right past the ALOHA 2 robot table and the row of tall black enclosures to exit through the double doorway with trophy stickers.",
+  "Cross in front of the door with push bar and narrow window and turn left around the wall corner with the Floor 1 map sign, leaving the Cintas first aid cabinet to the right.",
+  "Walk straight down the white-walled passage past the tall black trash can and flush white double doors on the right (and the left side opening on the left) and go through the propped door with grey trash can.",
+  "Continue straight past the 'I'M FEELING LUCKY' wall art toward the green dinosaur among pine trees and double doors with red octagon sign, then curve right past the low bowl planter by the column and the patterned breeze-block wall alongside the long counter with blue and wood cabinets.",
+  "Round the near end of the long counter and turn into the aisle between the patterned breeze-block wall (with the orange wire-base planter) on the left and the teal-tiled side of the counter on the right, walking to the tablet stand at counter end.",
+  "Turn right at the dark brown rectangular planter boxes, passing the wood dining table under orange lantern cluster on the left to approach the glass-door beverage fridge and water dispenser and the passageway in floral-patterned wall.",
+  "Turn left in place past the wood dining table and dark brown rectangular planter boxes to face the white geometric breeze-block wall, and walk forward to the freestanding sign stand at the corner.",
+  "Turn right at the freestanding sign stand and walk toward the green Android figure with headset, between the dark brown rectangular planter boxes and Express Cafe archways on the right and the four green armchairs on the left.",
+  "Turn left at the four green armchairs onto the wood-toned floor and walk between the built-in wood shelving wall with blue backing on the left and the ping-pong tables and paddle wall art on the right to finish at the yellow swivel chair and orange floor lamp in the corner."
+ ],
+ "source": {
+  "video": "/usr/local/google/home/bridgetliu/.gemini/jetski/brain/04a16d4a-d6f8-499a-949a-30fe61736dfb/scratch/shoulder_a.mp4",
+  "frames": null,
+  "n_keyframes": 147,
+  "camera": "held at chest height by a person walking"
+ }
+}
