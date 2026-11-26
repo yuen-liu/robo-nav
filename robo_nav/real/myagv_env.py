@@ -228,6 +228,85 @@ class CmdvSender:
                 time.sleep(gap)
 
 
+class WheelOdomRx:
+    """ODOM packets from the Pi's cmd_vel_udp_rx.py (UDP 5803, 50 Hz): x, y, yaw, vx, vy, wz of the myAGV base.
+    yaw is gyro-fused and matched tape/human estimates; kept unwrapped (deg), plus measured wz (deg/s)."""
+
+    FMT = "<4sIdddddd"
+
+    def __init__(self, port: int):
+        self.lock = threading.Lock()
+        self.yaw, self.wz, self.t, self.n = None, 0.0, 0.0, 0
+        self._raw = None
+        self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        self.sock.bind(("0.0.0.0", port))
+        self.sock.settimeout(0.5)
+        threading.Thread(target=self._run, daemon=True).start()
+
+    def _run(self):
+        size = struct.calcsize(self.FMT)
+        while True:
+            try:
+                data, _ = self.sock.recvfrom(128)
+            except socket.timeout:
+                continue
+            except OSError:
+                return
+            if len(data) != size:
+                continue
+            magic, _seq, _x, _y, yaw, _vx, _vy, wz = struct.unpack(self.FMT, data)
+            if magic != b"ODOM":
+                continue
+            with self.lock:
+                self.yaw = math.degrees(yaw) if self._raw is None else self.yaw + math.degrees(wrap(yaw - self._raw))
+                self._raw, self.wz, self.t, self.n = yaw, math.degrees(wz), time.monotonic(), self.n + 1
+
+    def get(self, max_age: float = 0.3) -> Optional[Tuple[float, float]]:
+        """(unwrapped yaw in deg, wz in deg/s), or None if no packet in the last `max_age` s."""
+        with self.lock:
+            return (self.yaw, self.wz) if self.yaw is not None and time.monotonic() - self.t < max_age else None
+
+
+def return_to_heading(wheel: WheelOdomRx, tx: CmdvSender, target_deg: float, max_dps: float,
+                      tol_deg: float = 3.0, coast_s: float = 0.38, period: float = 0.02) -> Tuple[float, int]:
+    """Turn at full speed back to `target_deg` (mod 360, shortest way) using the Pi's measured yaw and turn rate:
+    stop when the remaining angle <= coast_s * |wz|, wait until |wz| < 1 deg/s, re-measure, up to 3 bursts.
+    Returns (final signed error in deg, bursts used)."""
+    def err_deg(y: float) -> float:
+        return (target_deg - y + 540.0) % 360.0 - 180.0
+
+    bursts = 0
+    for burst in range(1, 4):
+        cur = wheel.get()
+        if cur is None or abs(err_deg(cur[0])) <= tol_deg:
+            break
+        bursts = burst
+        sign = 1.0 if err_deg(cur[0]) > 0 else -1.0
+        t_dead = time.monotonic() + 5.0
+        try:
+            while time.monotonic() < t_dead:
+                cur = wheel.get()
+                if cur is None:
+                    break
+                e, wz = err_deg(cur[0]), cur[1]
+                if e * sign <= 0 or abs(e) <= max(coast_s * abs(wz) + 0.5, tol_deg * 0.5):
+                    break
+                tx.send(0.0, 0.0, sign * math.radians(max_dps))
+                time.sleep(period)
+        finally:
+            tx.zero(3)
+        t_stop = time.monotonic() + 1.5
+        while time.monotonic() < t_stop:
+            cur = wheel.get()
+            if cur is None or abs(cur[1]) < 1.0:
+                break
+            time.sleep(0.02)
+        time.sleep(0.15)
+    cur = wheel.get()
+    return (err_deg(cur[0]) if cur is not None else math.nan), bursts
+
+
 # ==================================================================================================
 # sensors: live ROS 1 and a fake robot (offline tests)
 # ==================================================================================================
@@ -864,7 +943,8 @@ class MyAgvEnv:
                 "subtasks": subtasks, "habitat_time_step": DT, "lin_vel_range": self.lin_range,
                 "ang_vel_range": self.ang_range, "pose": self.pose(),
                 "robot": "myagv", "hfov_deg": round(self.hfov, 2), "camera_height_m": self.args.camera_height,
-                "image_hw": IMAGE_HW, "success_distance": SUCCESS_DISTANCE, "placement": placed}
+                "image_hw": IMAGE_HW, "success_distance": SUCCESS_DISTANCE, "placement": placed,
+                "has_look_around": getattr(self, "wheel", None) is not None}
         self.log("reset", episode_id=self.ep["episode_id"], placement=placed, pose=info["pose"])
         return {"obs": self.obs(), "info": info}
 
@@ -955,6 +1035,8 @@ class MyAgvEnv:
             return {"obs": self.obs(), "info": {"stopped": True, "collided": False, "steps": self.steps}}
         self.wait_fresh("step")
         x0, y0, _, yaw0 = self.pose_raw()
+        wheel = getattr(self, 'wheel', None)
+        wyaw0 = wheel.get() if wheel is not None else None
         estop = None
         n_zone, ahead = self.obstacle()
         if lin > 0 and n_zone >= self.args.min_obstacle_points:
@@ -1001,6 +1083,9 @@ class MyAgvEnv:
         self._accumulate()
         if estop and estop.startswith("stale"):
             self.wait_fresh("step (after stale e-stop)")
+        wyaw1 = wheel.get() if wheel is not None else None
+        if wyaw0 is not None and wyaw1 is not None:
+            rec['wheel_turned_deg'] = round(wyaw1[0] - wyaw0[0], 1)
         x1, y1, _, yaw1 = self.pose_raw()
         moved = math.hypot(x1 - x0, y1 - y0)
         wanted = lin * DT
@@ -1014,6 +1099,33 @@ class MyAgvEnv:
                    dtg=self.sub["track"][-1][0] if self.sub else None)
         self.log("step", stopped=False, **rec)
         return {"obs": self.obs(t_stop), "info": {"stopped": False, "collided": collided, "steps": self.steps}}
+
+    def look_around(self, n_views: int = 8) -> dict:
+        """Capture `n_views` panorama RGBs via the usual open-loop turns, then turn back to the measured starting
+        heading so view 0 really is 'straight ahead' despite open-loop turn error."""
+        wheel = getattr(self, "wheel", None)
+        start = wheel.get() if wheel is not None else None
+        views = []
+        step_deg = 360.0 / int(n_views)
+        lo, hi = self.ang_range
+        for _ in range(int(n_views)):
+            views.append(self.obs()["rgb"])
+            left = step_deg
+            while abs(left) > 0.5:
+                d = max(min(left, hi * DT), lo * DT)
+                raw = 2 * (d / DT - lo) / (hi - lo) - 1
+                self.step({"action": "velocity_control", "action_args": {"linear_velocity": -1.0, "angular_velocity": raw}})
+                left -= d
+        err, bursts = (math.nan, 0)
+        if wheel is not None and start is not None:
+            after = wheel.get()
+            raw_total = round(after[0] - start[0], 1) if after is not None else None
+            err, bursts = return_to_heading(wheel, self.tx, start[0], abs(hi),
+                                            tol_deg=self.args.turn_tol_deg, coast_s=self.args.turn_coast_s)
+            self.log("look_around_return", raw_turned_deg=raw_total, final_err_deg=round(err, 1), bursts=bursts)
+            logger.info("look_around: open-loop turned %s deg -> returned to view 0 (err %+.1f deg in %d burst(s))",
+                        raw_total, err, bursts)
+        return {"views_rgb": views, "obs": self.obs(), "info": {"steps": self.steps, "final_err_deg": err, "bursts": bursts}}
 
     def close(self):
         self.tx.zero(5)
@@ -1034,7 +1146,7 @@ def serve(env: MyAgvEnv, address: str, fake: Optional[FakeRobot] = None):
                 env.manifest["scene"], env.out)
     handlers = {"reset": lambda d: env.reset(**d), "step": env.step, "begin": lambda d: env.begin(**d),
                 "score": lambda d: env.score(**d), "pose": lambda d: {"pose": env.pose()},
-                "teleport": lambda d: env.teleport(**d)}
+                "teleport": lambda d: env.teleport(**d), "look_around": lambda d: env.look_around(**(d or {}))}
     if fake is not None:  # offline-test hooks, never in live mode
         def fake_cmd(d):
             d = d or {}
@@ -1115,6 +1227,11 @@ def main():
     p.add_argument("--grid", help="override the manifest's grid .npz")
     p.add_argument("--out", required=True, help="steps.jsonl + final/*.jpg")
     p.add_argument("--pi", default=f"{PI_ADDR[0]}:{PI_ADDR[1]}")
+    p.add_argument("--wheel_odom", type=int, default=0, metavar="PORT",
+                   help="receive Pi wheel/gyro ODOM packets on this UDP port (5803): logs wheel_turned_deg "
+                        "and returns look_around to its measured starting heading; 0 = off")
+    p.add_argument("--turn_tol_deg", type=float, default=3.0, help="look_around return tolerance (deg)")
+    p.add_argument("--turn_coast_s", type=float, default=0.38, help="look_around return coast time (s)")
     p.add_argument("--ang_gain", type=float, default=1.0,
                    help="multiply every turn command sent to the base (calibration: on concrete the myAGV turned 402 deg for 360 commanded -> 0.90). The reported ang_deg stays the policy's command.")
     p.add_argument("--max_lin", type=float, default=LIN_VEL_RANGE[1], help=f"<= {LIN_VEL_RANGE[1]} (smoke tests: 0.08)")
@@ -1247,6 +1364,17 @@ def main():
     sender = CmdvSender(addr, min(args.max_lin, LIN_VEL_RANGE[1]), math.radians(ANG_VEL_RANGE[1]) + 1e-6)
     install_sigint(sender)
     env = MyAgvEnv(args, sensors, sender)
+    if getattr(args, "wheel_odom", 0) and not args.dry_run:
+        env.wheel = WheelOdomRx(args.wheel_odom)
+        t0 = time.monotonic()
+        while env.wheel.get() is None and time.monotonic() - t0 < 3:
+            sender.send(0.0, 0.0, 0.0)  # the Pi streams ODOM to whoever sends CMDV
+            time.sleep(0.05)
+        if env.wheel.get() is None:
+            raise SystemExit(f"--wheel_odom: no ODOM packets from the Pi on UDP {args.wheel_odom} "
+                             "(is cmd_vel_udp_rx.py running?)")
+        logger.info("wheel odom: Pi yaw %.1f deg on UDP %d (look_around will return to view 0)",
+                    env.wheel.get()[0], args.wheel_odom)
     if fake is not None:
         env.place_hook = fake.set_pose
     logger.info("camera: HFOV %.1f deg (fx %.1f), 16:9 crop VFOV %.1f deg; speed cap %.2f m/s, %.1f deg/s; %s",

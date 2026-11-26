@@ -221,6 +221,11 @@ class Run:
             left -= d
 
     def look_around(self) -> List[bytes]:
+        if self.info.get("has_look_around"):
+            r = self.env.call("look_around", {"n_views": self.n_views})
+            self.obs = r["obs"]
+            self.steps = r["info"]["steps"]  # same step accounting as open-loop turns
+            return [jpeg(rgb) for rgb in r["views_rgb"]]
         views = []
         step_deg = 360.0 / self.n_views
         for _ in range(self.n_views):
