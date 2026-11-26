@@ -269,7 +269,7 @@ class WheelOdomRx:
 
 
 def return_to_heading(wheel: WheelOdomRx, tx: CmdvSender, target_deg: float, max_dps: float,
-                      tol_deg: float = 3.0, coast_s: float = 0.38, period: float = 0.02) -> Tuple[float, int]:
+                      tol_deg: float = 8.0, coast_s: float = 0.55, period: float = 0.02) -> Tuple[float, int]:
     """Turn at full speed back to `target_deg` (mod 360, shortest way) using the Pi's measured yaw and turn rate:
     stop when the remaining angle <= coast_s * |wz|, wait until |wz| < 1 deg/s, re-measure, up to 3 bursts.
     Returns (final signed error in deg, bursts used)."""
@@ -292,7 +292,7 @@ def return_to_heading(wheel: WheelOdomRx, tx: CmdvSender, target_deg: float, max
                 e, wz = err_deg(cur[0]), cur[1]
                 if e * sign <= 0 or abs(e) <= max(coast_s * abs(wz) + 0.5, tol_deg * 0.5):
                     break
-                tx.send(0.0, 0.0, sign * math.radians(max_dps))
+                tx.send(0.0, 0.0, sign * math.radians(max_dps if abs(e) > 20.0 else min(max_dps, 16.0)))
                 time.sleep(period)
         finally:
             tx.zero(3)
@@ -1230,8 +1230,8 @@ def main():
     p.add_argument("--wheel_odom", type=int, default=0, metavar="PORT",
                    help="receive Pi wheel/gyro ODOM packets on this UDP port (5803): logs wheel_turned_deg "
                         "and returns look_around to its measured starting heading; 0 = off")
-    p.add_argument("--turn_tol_deg", type=float, default=3.0, help="look_around return tolerance (deg)")
-    p.add_argument("--turn_coast_s", type=float, default=0.38, help="look_around return coast time (s)")
+    p.add_argument("--turn_tol_deg", type=float, default=8.0, help="look_around return tolerance (deg)")
+    p.add_argument("--turn_coast_s", type=float, default=0.55, help="look_around return coast time (s)")
     p.add_argument("--ang_gain", type=float, default=1.0,
                    help="multiply every turn command sent to the base (calibration: on concrete the myAGV turned 402 deg for 360 commanded -> 0.90). The reported ang_deg stays the policy's command.")
     p.add_argument("--max_lin", type=float, default=LIN_VEL_RANGE[1], help=f"<= {LIN_VEL_RANGE[1]} (smoke tests: 0.08)")
