@@ -254,6 +254,24 @@ class TestDirect(unittest.TestCase):
         self.assertAlmostEqual(math.degrees(env.yaw), 15.0, places=4)  # 30 deg scaled by 0.5 -> 15 deg
 
 
+    def test_spin_guard(self):
+        class SpinPolicy:  # LightNav-0 spinning in place at +30 deg/s for 6 steps, then STOP
+            def reset(self, _): self.n = 0
+            def act(self, _obs, _info):
+                self.n += 1
+                ang = 1.0 if self.n <= 6 else 0.0
+                return {"action": "velocity_control", "action_args": {"linear_velocity": -1.0, "angular_velocity": ang}}
+
+        for guard, yaw, y in ((0, 180.0, 0.0), (90, 90.0, 0.75)):
+            env = FakeEnv()
+            a = types.SimpleNamespace(subtask_steps=20, stall_steps=8, spin_guard_deg=guard,
+                                      camera=None, hfov=None, look_views=None)
+            run = goat_nav.Run(env, SpinPolicy(), a, env.obs(), INFO)
+            self.assertEqual(run.drive("Go straight.", budget=10), "stopped")
+            self.assertAlmostEqual(math.degrees(env.yaw), yaw, places=4)  # 90: 3 turn steps, then 3 straight
+            self.assertAlmostEqual(env.y, y, places=4)
+
+
 class TestFloors(unittest.TestCase):
     def test_levels_and_tags(self):
         from robo_nav.habitat import floors as F

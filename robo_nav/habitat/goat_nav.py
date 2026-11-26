@@ -233,6 +233,7 @@ class Run:
         self.policy.reset({"instruction": {"text": instruction}})
         stuck = 0
         spinning = 0
+        turned = 0.0  # signed in-place turning since the last forward step (--spin_guard_deg)
         yaw_scale = float(getattr(self.args, "policy_yaw_scale", 1.0) or 1.0)
         alo, ahi = self.info["ang_vel_range"]
         for _ in range(budget):
@@ -242,6 +243,25 @@ class Run:
                 ang = (alo + (float(aa["angular_velocity"]) + 1) / 2 * (ahi - alo)) * yaw_scale
                 aa["angular_velocity"] = max(-1.0, min(1.0, 2 * (ang - alo) / (ahi - alo) - 1))
                 act = {**act, "action_args": aa}
+            # --spin_guard_deg: LightNav-0 may turn in place at most this many degrees in a row; beyond that the
+            # in-place turn is replaced by a straight step at full speed (it spins a full circle when it sees
+            # little it recognises, e.g. through the narrow real camera). Off by default, so sim runs are unchanged.
+            guard = float(getattr(self.args, "spin_guard_deg", 0) or 0)
+            if guard and act.get("action") == "velocity_control":
+                lo, hi = self.info["lin_vel_range"]
+                aa = act["action_args"]
+                lin = lo + (float(aa["linear_velocity"]) + 1) / 2 * (hi - lo)
+                ang = alo + (float(aa["angular_velocity"]) + 1) / 2 * (ahi - alo)
+                if lin >= SPIN_OUT_MIN_LIN:
+                    turned = 0.0
+                elif abs(turned + ang * self.info["habitat_time_step"]) > guard:
+                    act = {**act, "action_args": {"linear_velocity": 1.0,
+                                                  "angular_velocity": 2 * (0.0 - alo) / (ahi - alo) - 1}}
+                    self.spin_guard_steps = getattr(self, "spin_guard_steps", 0) + 1
+                    print(f"    [spin_guard] in-place turn {ang:+.1f} deg/s past {guard:.0f} deg -> straight step "
+                          f"(total {self.spin_guard_steps})", flush=True)
+                else:
+                    turned += ang * self.info["habitat_time_step"]
             info = self.step(act)
             if info["stopped"]:
                 return "stopped"
@@ -458,6 +478,9 @@ def main():
                         help="End a LightNav-0 drive after this many policy steps in a row without forward motion "
                              f"(< {SPIN_OUT_MIN_LIN} m/s, i.e. turning in place to search); zeroshot: ends the subtask, "
                              "landmark: ends the instruction. 0 = off (sim default)")
+    parser.add_argument("--spin_guard_deg", type=float, default=0,
+                        help="LightNav-0 may turn in place at most this many deg in a row (signed); further in-place "
+                             "turns become straight full-speed steps. 0 = off (sim default)")
     parser.add_argument("--max_planner_calls", type=int, default=20, help="Per subtask")
     parser.add_argument("--max_driver_calls", type=int, default=10, help="VLM driver calls per planner instruction in landmark_vlm")
     parser.add_argument("--max_direct_calls", type=int, default=60, help="VLM calls per subtask in vlm/vlm_map")
