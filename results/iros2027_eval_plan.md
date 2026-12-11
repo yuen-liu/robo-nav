@@ -94,7 +94,7 @@ To make that claim reviewer-proof, experiments separate two orthogonal axes plus
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | 1 | **GOAT-Bench (`hm3d/v1`) + Image Goals** | Lifelong multi-goal (object + desc + image) | Long | **Text `val_unseen` done** (`landmark` 59.3% / 0.349 SPL vs `zeroshot` 50.5% / 0.216 SPL); `far10_b2` partial (435/480 + 12 HTTP 503 errs); 822 image goals pending | Add image-goal rendering + tour keyframe / VLM matching (`0.25 m` SR, `--navmesh_cell_height 0.05`, 36/36 HM3D maps ready). **`scene_datasets/hm3d` missing on `bridgetliugpu`** (needs `MATTERPORT_TOKEN_ID` / `MATTERPORT_TOKEN_SECRET`). |
 | 2 | **RxR-CE (`RxR_VLNCE_v0`)** | Fine-grained VLN (MP3D) | Med–Long | **`rxr12_b2` done (600/600, Nov 24)**; `rxr12_s500` empty (0/120; `zeroshot` already @ 500 steps in `rxr12_b2`); full 3,669 `zeroshot` not started | 11/11 MP3D maps + `floors.json` ready (`3.0 m`). `rxr12_b2`: `vlm_map` 62.5%, `vlm` 50.0%, `landmark_vlm` 43.3%, `landmark` 30.0% (2× budget); `zeroshot` 65.0% @ 500 steps (*49.2% @ 2×*). API 500-step rerun blocked on `GEMINI_API_KEY`. |
-| 3 | **R2R-CE (`R2R_VLNCE_v1-3`)** | VLN (MP3D) | Short–Med | **`r2r_218_s500` partial** (`zeroshot` 173/218 — **last 45 running Dec 11**; `landmark` 172/218; `vlm` 139/218; `vlm_map` 139/218 + 1 err); `r2r_full_zeroshot` (0/1,839) **queued next** | Supported in `goat_env.py --dataset r2r` (`3.0 m`); reuses all 11 MP3D maps (`evals/rxr/maps`). Nov 24–25 run interrupted at `2026-11-25 04:15` host shutdown; remaining API modes blocked on `GEMINI_API_KEY` (~$76 est. @ `$4/$20`). |
+| 3 | **R2R-CE (`R2R_VLNCE_v1-3`)** | VLN (MP3D) | Short–Med | **`r2r_218_s500` `zeroshot` done** (218/218: **62.8% / 0.575 SPL**); API modes partial (`landmark` 172/218; `vlm` 139/218; `vlm_map` 139/218 + 1 err); **`r2r_full_zeroshot` (1,839) running Dec 11** | Supported in `goat_env.py --dataset r2r` (`3.0 m`); reuses all 11 MP3D maps (`evals/rxr/maps`). Nov 24–25 run interrupted at `2026-11-25 04:15` host shutdown; `zeroshot` finished Dec 11; remaining API modes blocked on `GEMINI_API_KEY` (~$76 est. @ `$4/$20`). |
 | 4 | **HM3D-OVON** (`seen` / `synonyms` / `unseen`) | Open-vocab ObjectNav | Short–Med | **180 eps / split** (540 total) + full `zeroshot` | `objectnav_ovon.yaml` (`0.25 m` SR); add raw-sim `load_objectnav()` in `goat_env.py`; reuses 36 HM3D maps. |
 | 5 | **IR2R-CE** (Iterative VLN) | Sequential VLN tours in persistent scene | Long | **110–200 tours** (MP3D) | Multi-instruction `tasks` list in `goat_env.py`; reuses 11 MP3D maps. |
 | 6 | **LHPR-VLN / LH-VLN** *(CVPR 2025)* | Multi-stage long-horizon VLN (~150 steps) | Long | **180 fixed episodes** | Separate `NavGen` platform behind `goat_env` 6-command ZMQ wrapper + new tour maps. |
@@ -113,11 +113,11 @@ To make that claim reviewer-proof, experiments separate two orthogonal axes plus
 
 | Run Directory | Status | Mode | Done / Target | SR | SPL | Cost | Notes |
 | :--- | :--- | :--- | :---: | :---: | :---: | ---: | :--- |
-| `sim_data/vlnce/runs/r2r_218_s500` | **Resuming `zeroshot`** | `vlm_map` | 139 / 218 (+1 err) | 77.7% | 0.638 | $39.41 | 500 steps, `--floors`; `ep1078` hit `max_output_tokens`; 79 left |
+| `sim_data/vlnce/runs/r2r_218_s500` | **Partial** (`zeroshot` done Dec 11) | `vlm_map` | 139 / 218 (+1 err) | 77.7% | 0.638 | $39.41 | 500 steps, `--floors`; `ep1078` hit `max_output_tokens`; 79 left |
 | | | `vlm` | 139 / 218 | 72.7% | 0.622 | $19.54 | Stalled in `Z6MFQCViBuw` (`ep 1237`); 79 left |
 | | | `landmark` | 172 / 218 | 68.6% | 0.465 | $17.32 | Cut off mid-`ep 1431` (`pLe4wQe7qrG`) at Nov 25 04:15 shutdown; 46 left |
-| | | `zeroshot` | 173 / 218 | 61.8% | 0.564 | $0.00 | Remaining 45 eps (`1432`–`1838`) running Dec 11 |
-| `sim_data/vlnce/runs/r2r_full_zeroshot` | **Queued** | `zeroshot` | 0 / 1,839 | — | — | $0.00 | Next after `r2r_218_s500` `zeroshot` (~8.8 h on 1× A100) |
+| | | `zeroshot` | **218 / 218** | **62.8%** | **0.575** | $0.00 | Done Dec 11 (11/11 scenes; 60.2% / 0.592 @ 2×, `n=206` finite-geo) |
+| `sim_data/vlnce/runs/r2r_full_zeroshot` | **Running** (Dec 11 22:33 UTC) | `zeroshot` | in progress / 1,839 | — | — | $0.00 | Full `val_unseen`, 500 steps (~6.5–8.8 h on 1× A100) |
 | `sim_data/vlnce/runs/rxr12_b2` | **Done** (Nov 24) | `zeroshot` | 120 / 120 | 65.0% *(49.2% @2×)* | 0.572 *(0.476 @2×)* | $0.00 | Ran @ 500 steps (rescored @ 2× via `goal_report.py`) |
 | | | `vlm_map` | 120 / 120 | 62.5% | 0.533 | $44.57 | 2× budget (97–284 steps; 60/120 `step_limit`) |
 | | | `vlm` | 120 / 120 | 50.0% | 0.434 | $19.67 | 2× budget (53/120 `step_limit`) |
