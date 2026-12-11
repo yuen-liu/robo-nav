@@ -1,8 +1,7 @@
 # `robo-nav` → IROS 2027: Models, Benchmarks, and `myAGV` Real-Robot Plan
 
-> **Timeline & Deadline**
-> - **IROS 2027 submission deadline**: Reported as **March 1, 2027** (~14 weeks from late Nov 2026 — *verify on `2027.ieee-iros.org`*).
-> - **Holiday scheduling note**: US Thanksgiving falls on **Thu Nov 26**, so a 3–5 day real-robot block should split across Mon–Wed and the following Mon–Tue if needed.
+> **Timeline & Deadline** *(Last updated: **2026-12-11**)*
+> - **IROS 2027 submission deadline**: Reported as **March 1, 2027** (~11.5 weeks from Dec 11, 2026 — *verify on `2027.ieee-iros.org`*).
 > - **Verification rule**: Baseline numbers below come from the `LightNav-0` docs/README unless marked **`(verify)`** (from 2025–2026 search notes — confirm paper + public weights/code before relying on them).
 
 ---
@@ -44,9 +43,9 @@ To make that claim reviewer-proof, experiments separate two orthogonal axes plus
 
 | Status | Planner / VLM | Rate Card (In / Out per 1M) | Why Test It | How to Run (`robo_nav/claude.py`) |
 | :--- | :--- | :--- | :--- | :--- |
-| **Done (Baseline)** | **`gemini-4-argon`** | `$2 / $10` *(thru Nov 30)* $\to$ `$4 / $20` | Reference planner & map annotator used for all shipped maps, full GOAT `val_unseen` (59.3% vs. 50.5% SR), and `rxr12_b2` (62.5% `vlm_map` vs. 50.0% `vlm`). | `ROBO_NAV_VLM=gemini ROBO_NAV_GEMINI_MODEL=gemini-4-argon` |
+| **Done (Baseline)** | **`gemini-4-argon`** | `$4.00 / $20.00` *(intro `$2 / $10` ended Nov 30)* | Reference planner & map annotator used for all shipped maps, full GOAT `val_unseen` (59.3% vs. 50.5% SR), `rxr12_b2` (62.5% `vlm_map` vs. 50.0% `vlm`), and partial `r2r_218_s500`. | `ROBO_NAV_VLM=gemini ROBO_NAV_GEMINI_MODEL=gemini-4-argon` |
 | **Core Triad / Robot** | **`gemini-4-neon`** | **`$3.00 / $15.00`** flat (`$0.15` cache) | Matches/edges out Carbon on agentic reasoning at **~2$\times$ output speed (~110 tok/s)** and leaner thinking tokens — top choice for **on-robot `myAGV`** latency and 25% cheaper than post-Nov-30 Argon/Carbon. | `ROBO_NAV_VLM=gemini ROBO_NAV_GEMINI_MODEL=gemini-4-neon` |
-| **Core Subset Ceiling** | **`gemini-4-carbon`** | `$2 / $10` *(thru Nov 30)* $\to$ `$4 / $20` | Heavy Gemini 4 flagship (~10 pts higher reasoning index than Argon); run on core subsets **before Nov 30** while still half-price. | `ROBO_NAV_VLM=gemini ROBO_NAV_GEMINI_MODEL=gemini-4-carbon` |
+| **Core Subset Ceiling** | **`gemini-4-carbon`** | `$4.00 / $20.00` *(intro `$2 / $10` ended Nov 30)* | Heavy Gemini 4 flagship (~10 pts higher reasoning index than Argon); intro promo ended Nov 30. | `ROBO_NAV_VLM=gemini ROBO_NAV_GEMINI_MODEL=gemini-4-carbon` |
 | **Core Triad** | **Claude Opus 5.5** (`claude-opus-5-5`) | `$4.00 / $20.00` (`$0.20` cache) | Second frontier model family; already verified on 48-ep MuJoCo `batch1` (`landmark` 8/12 vs. `zeroshot` 2/12). | `ROBO_NAV_VLM=claude` (`ANTHROPIC_API_KEY`) |
 | **Cheap / Fast Tier** *(pick one)* | **`gemini-4-hydrogen`** *or* **`gemini-3.8-flash`** | Hydrogen: `$1.50 / $7.50`<br>3.8-Flash: `$0.75 / $3.75` *(thru Dec 31)* | Tests whether cheaper/faster models gain *more* from `landmark_map.md` (+ map-annotator ablation). `gemini-4-hydrogen` is much stronger on agentic benchmarks; `gemini-3.8-flash` is lowest cost and matches MuJoCo pilots. | `ROBO_NAV_VLM=gemini ROBO_NAV_GEMINI_MODEL=gemini-4-hydrogen` *(or `gemini-3.8-flash`)* |
 | **Reproducibility** | **Qwen3-VL-8B / 32B-Instruct** (local vLLM) | **`$0.00`** (local GPU) | Open-weight planner for full reproducibility with zero API spend. | `ROBO_NAV_VLM=qwen ROBO_NAV_QWEN_MODEL=Qwen/Qwen3-VL-8B-Instruct` |
@@ -72,7 +71,7 @@ To make that claim reviewer-proof, experiments separate two orthogonal axes plus
 - `LightNav-0`'s "10 benchmarks" count splits across VLN-CE, ObjectNav, OVON, and EVT. For an IROS method paper on **maps + long-horizon navigation**, reviewers reward **complete, rigorous coverage on ~6 benchmarks (~10 settings)** plus a **real-robot evaluation**.
 - **Map reuse advantage**:
   - `evals/goat/maps/` already has **36 HM3D v0.2 val scenes** (`4ok3usBNeis`, ..., `zt1RVoi7PcG`), which carry over to **HM3D-OVON** (`val_seen`, `val_seen_synonyms`, `val_unseen`) and **HM3D ObjectNav v2** *(verify exact scene ID overlap on load)*.
-  - `evals/rxr/maps/` already has **10 of the 11 MP3D `val_unseen` scenes**, carrying over directly to **R2R-CE** and **MP3D ObjectNav** (only 1 missing MP3D val scene — `pLe4wQe7qrG` — needs a tour + map).
+  - `evals/rxr/maps/` has **all 11/11 MP3D `val_unseen` scenes** (including `pLe4wQe7qrG` + `floors.json` for all 11, built Nov 24), carrying over directly to **R2R-CE** and **MP3D ObjectNav**.
   - `LightNav-0/habitat_server/configs/` already ships tested configs for `vlnce_r2r.yaml`, `vlnce_rxr.yaml`, `objectnav_hm3d_v1.yaml`, `objectnav_hm3d_v2.yaml`, `objectnav_mp3d.yaml`, and `objectnav_ovon.yaml`.
 
 ### Recommended Execution Order
@@ -93,9 +92,9 @@ To make that claim reviewer-proof, experiments separate two orthogonal axes plus
 
 | # | Benchmark | Task | Horizon | Status / Subset Target | Repo / Map Status & Notes |
 | :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **GOAT-Bench (`hm3d/v1`) + Image Goals** | Lifelong multi-goal (object + desc + image) | Long | **Text `val_unseen` done** (Argon: 59.3% vs 50.5% SR); add 822 image goals | Add image-goal rendering + tour keyframe / VLM matching (`0.25 m` SR, `--navmesh_cell_height 0.05`, 36/36 HM3D maps ready). |
-| 2 | **RxR-CE (`RxR_VLNCE_v0`)** | Fine-grained VLN (MP3D) | Med–Long | **`rxr12_b2` VLM modes done** (62.5% `vlm_map` vs 50.0% `vlm`); `zeroshot` + 500-step `landmark` running in `tmux` | 11/11 MP3D maps (`pLe4wQe7qrG` built); run full 3,669 `zeroshot` + 180–330 stratified VLM subset (`3.0 m`). |
-| 3 | **R2R-CE (`R2R_VLNCE_v1-3`)** | VLN (MP3D) | Short–Med | **Running in `tmux`** (`evals/r2r/r2r_val_218.json` + full 1,839 `zeroshot`) | Supported in `goat_env.py --dataset r2r` (`3.0 m`); reuses all 11 MP3D maps (`evals/rxr/maps`). |
+| 1 | **GOAT-Bench (`hm3d/v1`) + Image Goals** | Lifelong multi-goal (object + desc + image) | Long | **Text `val_unseen` done** (`landmark` 59.3% / 0.349 SPL vs `zeroshot` 50.5% / 0.216 SPL); `far10_b2` partial (435/480 + 12 HTTP 503 errs); 822 image goals pending | Add image-goal rendering + tour keyframe / VLM matching (`0.25 m` SR, `--navmesh_cell_height 0.05`, 36/36 HM3D maps ready). **`scene_datasets/hm3d` missing on `bridgetliugpu`** (needs `MATTERPORT_TOKEN_ID` / `MATTERPORT_TOKEN_SECRET`). |
+| 2 | **RxR-CE (`RxR_VLNCE_v0`)** | Fine-grained VLN (MP3D) | Med–Long | **`rxr12_b2` done (600/600, Nov 24)**; `rxr12_s500` empty (0/120; `zeroshot` already @ 500 steps in `rxr12_b2`); full 3,669 `zeroshot` not started | 11/11 MP3D maps + `floors.json` ready (`3.0 m`). `rxr12_b2`: `vlm_map` 62.5%, `vlm` 50.0%, `landmark_vlm` 43.3%, `landmark` 30.0% (2× budget); `zeroshot` 65.0% @ 500 steps (*49.2% @ 2×*). API 500-step rerun blocked on `GEMINI_API_KEY`. |
+| 3 | **R2R-CE (`R2R_VLNCE_v1-3`)** | VLN (MP3D) | Short–Med | **`r2r_218_s500` partial** (`zeroshot` 173/218 — **last 45 running Dec 11**; `landmark` 172/218; `vlm` 139/218; `vlm_map` 139/218 + 1 err); `r2r_full_zeroshot` (0/1,839) **queued next** | Supported in `goat_env.py --dataset r2r` (`3.0 m`); reuses all 11 MP3D maps (`evals/rxr/maps`). Nov 24–25 run interrupted at `2026-11-25 04:15` host shutdown; remaining API modes blocked on `GEMINI_API_KEY` (~$76 est. @ `$4/$20`). |
 | 4 | **HM3D-OVON** (`seen` / `synonyms` / `unseen`) | Open-vocab ObjectNav | Short–Med | **180 eps / split** (540 total) + full `zeroshot` | `objectnav_ovon.yaml` (`0.25 m` SR); add raw-sim `load_objectnav()` in `goat_env.py`; reuses 36 HM3D maps. |
 | 5 | **IR2R-CE** (Iterative VLN) | Sequential VLN tours in persistent scene | Long | **110–200 tours** (MP3D) | Multi-instruction `tasks` list in `goat_env.py`; reuses 11 MP3D maps. |
 | 6 | **LHPR-VLN / LH-VLN** *(CVPR 2025)* | Multi-stage long-horizon VLN (~150 steps) | Long | **180 fixed episodes** | Separate `NavGen` platform behind `goat_env` 6-command ZMQ wrapper + new tour maps. |
@@ -109,6 +108,35 @@ To make that claim reviewer-proof, experiments separate two orthogonal axes plus
 | 14 | **REVERIE-CE / SOON-CE** | Continuous remote object grounding (MP3D) | Medium | **220 stratified eps** + full `zeroshot` | Adopted **continuous MP3D navmesh ports** (`--dataset reverie|soon`, `3.0 m` SR/SPL + VLM bbox RGS) instead of discrete graphs; reuses 11 MP3D maps. |
 
 *(Unverified search hits — do not adopt without checking paper/code: `VLNVerse`, `EmbodiedBench / EB-Navigation`, `NaviTrace`, `CoNavBench`.)*
+
+### Current Run Snapshot (`2026-12-11`, `bridgetliugpu`)
+
+| Run Directory | Status | Mode | Done / Target | SR | SPL | Cost | Notes |
+| :--- | :--- | :--- | :---: | :---: | :---: | ---: | :--- |
+| `sim_data/vlnce/runs/r2r_218_s500` | **Resuming `zeroshot`** | `vlm_map` | 139 / 218 (+1 err) | 77.7% | 0.638 | $39.41 | 500 steps, `--floors`; `ep1078` hit `max_output_tokens`; 79 left |
+| | | `vlm` | 139 / 218 | 72.7% | 0.622 | $19.54 | Stalled in `Z6MFQCViBuw` (`ep 1237`); 79 left |
+| | | `landmark` | 172 / 218 | 68.6% | 0.465 | $17.32 | Cut off mid-`ep 1431` (`pLe4wQe7qrG`) at Nov 25 04:15 shutdown; 46 left |
+| | | `zeroshot` | 173 / 218 | 61.8% | 0.564 | $0.00 | Remaining 45 eps (`1432`–`1838`) running Dec 11 |
+| `sim_data/vlnce/runs/r2r_full_zeroshot` | **Queued** | `zeroshot` | 0 / 1,839 | — | — | $0.00 | Next after `r2r_218_s500` `zeroshot` (~8.8 h on 1× A100) |
+| `sim_data/vlnce/runs/rxr12_b2` | **Done** (Nov 24) | `zeroshot` | 120 / 120 | 65.0% *(49.2% @2×)* | 0.572 *(0.476 @2×)* | $0.00 | Ran @ 500 steps (rescored @ 2× via `goal_report.py`) |
+| | | `vlm_map` | 120 / 120 | 62.5% | 0.533 | $44.57 | 2× budget (97–284 steps; 60/120 `step_limit`) |
+| | | `vlm` | 120 / 120 | 50.0% | 0.434 | $19.67 | 2× budget (53/120 `step_limit`) |
+| | | `landmark_vlm` | 120 / 120 | 43.3% | 0.372 | $26.77 | 2× budget (70/120 `step_limit`) |
+| | | `landmark` | 120 / 120 | 30.0% | 0.298 | $8.32 | 2× budget (108/120 `step_limit`) |
+| `sim_data/vlnce/runs/rxr12_s500` | **Empty** | — | 0 / 120 | — | — | — | `zeroshot` already done @ 500 steps in `rxr12_b2`; API modes blocked |
+| `sim_data/goat/runs/val_unseen` | **Done** (Oct 29) | `landmark` | 360 / 360 eps | 59.3% | 0.349 | $166.98 | 1,847 text subtasks (822 image skipped); 19.0% full-ep SR (`n=358`) |
+| | | `zeroshot` | 360 / 360 eps | 50.5% | 0.216 | $0.00 | 1,847 text subtasks; 10.6% full-ep SR (`n=358`) |
+| `sim_data/goat/runs/far10_b2` | **Partial** (Nov 21) | `vlm_map` / `landmark_vlm` / `vlm` / `landmark` | 107 / 103 / 106 / 119 of 120 | 9.3% / 5.8% / 2.8% / 0.0% | 0.078 / 0.051 / 0.025 / 0.000 | $62.18 | ≥10 m goals, 2× budget, no `zeroshot`; 12 HTTP 503 errors total |
+
+- **`r2r_218_s500` paired overlap:** Across all 4 modes (`n=138`): `vlm_map` **77.5%** (0.635), `landmark` **73.9%** (0.500), `vlm` **73.2%** (0.626), `zeroshot` **63.0%** (0.573). Paired `landmark` vs. `zeroshot` (`n=172`): **68.6%** (0.465) vs. **62.2%** (0.568).
+- **Earlier pilots & MuJoCo (`val_2`) runs in `sim_data/`:**
+  - **7 GOAT pilots** (Oct 24–Nov 9): `pilot` (`landmark` 83.3% vs `zeroshot` 61.1%), `pilot_vlm` (`vlm` 74.2% vs `vlm_map` 71.2%), `pilot_vlm_budget20` (62.1% vs 62.1%), `pilot_noise` (`vlm` 69.7% vs `landmark_vlm` 66.7%), `pilot_landmark_vlm` (53.0%) $\to$ `_fixed` (66.7%) $\to$ `_full` (62.1%).
+  - **MuJoCo `val_2` landmark nav** (8 unique runs, Oct 9–17): `batch1` (`= claude_batch1`: `landmark` 8/12, `landmark_nounstick` 7/12, `zeroshot` 2/12, `zeroshot_retry` 0/12), `gemini_batch1` (3/12, 3/12, 0/12, 0/12), `claude_plan_gemini_map` (7/12), `gemini_plan_claude_map` (0/7, 6 errors), plus 4 small 4-ep/mode pilots.
+  - **MuJoCo `val_2` localization** (`sim_data/loc/val2/results.json`, 15 methods × 100 queries): `vlm_images_look` 100% room (room-only); `salad_lg_look` 97% room, 0.50 m median, 80% `<1 m`, 0.53° median yaw.
+- **Known issues / blockers (Dec 11):**
+  - **No API keys present locally** (`GEMINI_API_KEY` / `ANTHROPIC_API_KEY` unset; `~/.secrets/` empty). Also add an HTTP timeout in `robo_nav/claude.py` (`genai.Client`) before resuming `--clients 6` VLM runs — a single hung Gemini request in `client1` blocked the `serve_shared` scene barrier in `goat_env.py` for the full 3-hour `env_timeout_s` on Nov 25.
+  - **Avoid concurrent `run_eval.sh` invocations sharing the same `<out_dir>`** (both write to `serve_main.log` and `client0_main.log`; Nov 25 logs archived to `sim_data/vlnce/runs/r2r_218_s500/logs_20261125/`). Fixed the line-54 selection-count arithmetic error in `scripts/habitat/run_eval.sh`.
+  - **Local datasets on `bridgetliugpu`:** `goat_bench`, `R2R_VLNCE_v1-3_preprocessed`, `RxR_VLNCE_v0`, and `scene_datasets/mp3d` are present; `scene_datasets/hm3d` is missing (needs `MATTERPORT_TOKEN_ID` / `MATTERPORT_TOKEN_SECRET`). Benchmarks #4–#14 have neither datasets downloaded nor loaders in `goat_env.py`.
 
 ---
 
@@ -138,6 +166,7 @@ To make that claim reviewer-proof, experiments separate two orthogonal axes plus
 
 ### 3. Pre-Registered Trial Design (Freeze Before Day 3)
 - **Testbed**: 1 apartment, lab, or office floor with $\ge 4$ rooms/zones, doorways, a connecting hallway, and $\ge 1$–2 mirrors/ambiguous instances.
+- **TM2 Status (`evals/real/tm2/`, Nov 25):** Main chest-height map (`maps/tm2/landmark_map.md`, 39 landmarks, `gemini-4-argon`), knee-height ablation map (`maps_knee/tm2/landmark_map.md`), `trials.json` (27 episodes across 4 chains), and `trial_sheet.csv` (16 planned chain runs / 108 subtask rows) are frozen. **0/108 trial rows recorded locally** on `bridgetliugpu` (only synthetic unit-test output in `sim_data/real/_test/`).
 - **Map**: Teleop one walkthrough `.mp4` on Day 2 $\rightarrow$ run `python -m robo_nav.landmark.annotate` once $\rightarrow$ **freeze `landmark_map.md`** before any trials.
 - **18 Taped Start $\rightarrow$ Goal Pairs** (mix of object goals e.g. *"Find the fridge"* and instance descriptions e.g. *"the mirror next to the coat rack"*):
   - **6 Short** ($< 3\text{ m}$, goal initially visible)
