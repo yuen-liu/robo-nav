@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Robo-Nav · Lightweight Text Landmark Maps for Long-Horizon Visual Navigation</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b7272'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffffff'/%3E%3C/svg%3E">
+  <meta name="description" content="A coordinate-free text landmark map built once from a single uncalibrated walkthrough tour improves long-horizon navigation across VLN policies, VLMs, and real RGB-only robots.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Top Navigation -->
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="topbar-inner">
+      <a class="brand" href="#top"><span class="brand-dot"></span><span>Robo-Nav</span></a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#real-robot">Real Robot</a>
+        <a href="#benchmarks">Sim Benchmarks</a>
+        <a href="#demos">Videos</a>
+        <a href="#explorer">36-House Explorer</a>
+        <a href="#bibtex" id="nav-bibtex">BibTeX</a>
+      </div>
+      <button type="button" class="theme-btn" id="theme-toggle" aria-label="Toggle color theme">☾ Dark</button>
+    </div>
+  </nav>
+
+  <!-- Academic Paper Hero (VGG-T Style) -->
+  <header class="hero" id="top">
+    <div class="container">
+      <div class="hero-header">
+        <span class="venue-pill" id="venue-pill">Preprint · Future Paper</span>
+        <h1 id="paper-title">Robo-Nav: Lightweight Text Landmark Maps for Long-Horizon Visual Navigation</h1>
+        <div class="authors" id="paper-authors"></div>
+        <div class="affils" id="paper-affils"></div>
+        <p class="lede" id="paper-subtitle"></p>
+        <div class="action-pills">
+          <a class="pill" id="btn-paper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Paper</span><span class="pill-note small"></span>
+          </a>
+          <a class="pill secondary" id="btn-arxiv">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+            <span>arXiv</span><span class="pill-note small"></span>
+          </a>
+          <a class="pill secondary" id="btn-code">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            <span>Code</span><span class="pill-note small"></span>
+          </a>
+          <a class="pill" href="#real-robot">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
+            <span>68 Real-Robot Runs</span>
+          </a>
+          <a class="pill secondary" href="#benchmarks">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+            <span>Sim Benchmarks</span>
+          </a>
+          <a class="pill secondary" href="#method">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M8.5 7.5L11 15M15.5 7.5L13 15M9 6h6"/></svg>
+            <span>Landmark Maps</span>
+          </a>
+          <a class="pill secondary" href="#explorer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>36-House Explorer</span>
+          </a>
+          <a class="pill secondary" href="#bibtex" id="btn-bibtex">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>BibTeX</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Teaser Video Frame (auto-switches to videos/teaser.mp4 once attached) -->
+      <div class="teaser-frame">
+        <div class="teaser-video-wrap" id="teaser-video-wrap" hidden>
+          <video id="teaser-video" controls muted playsinline loop preload="metadata"></video>
+        </div>
+
+        <div class="teaser-fallback" id="teaser-fallback">
+          <div class="teaser-grid">
+            <div class="teaser-panel">
+              <span class="eyebrow">One Walkthrough Video → Coordinate-Free Spatial Memory</span>
+              <h3>Zero SLAM, zero poses, zero LiDAR, zero room labels — one text map</h3>
+              <p class="small muted">
+                From a single uncalibrated walkthrough tour (~$0.33/house to annotate) with no SLAM or metric reconstruction, a VLM compiles a structured <code>landmark_map.md</code> of visual landmarks and directed turn-by-turn transitions. At test time, the exact same controller transfers zero-code-change across Habitat, MuJoCo, and a physical <code>myAGV + Jetson AGX Thor</code> robot.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-top:0.2rem">
+                <span class="badge lm">GOAT-Bench · 360 eps</span>
+                <span class="badge lm">MP3D ObjectNav · 0.1 m</span>
+                <span class="badge vlm">R2R-CE · LightNav-0 &amp; InternVLA-N1</span>
+                <span class="badge lvlm">RxR-CE 12 m+ · Argon &amp; Neon</span>
+                <span class="badge good">Real Robot · 52 Paired Trials</span>
+              </div>
+              <div style="margin-top:0.35rem;border-top:1px solid var(--rule);padding-top:0.75rem;display:grid;gap:0.35rem">
+                <span class="mono small muted">Sample live planner trace · Real Robot Ep 12 (23.8 m Corridor → Lab):</span>
+                <code style="display:block;padding:0.55rem 0.7rem;font-size:0.77rem;line-height:1.45;white-space:normal">
+                  where_am_i: "Just outside the propped door with grey trash can, facing into the white-walled passage toward the Floor 1 map sign." → forward 2.5 m … Arrived at robot table (1.35 m, 0 interventions)
+                </code>
+              </div>
+            </div>
+            <div class="teaser-panel">
+              <span class="eyebrow">Real Robot Final-Frame Snapshots (0.33 m RGB Camera, No LiDAR)</span>
+              <div class="teaser-photos">
+                <div class="teaser-photo-card">
+                  <img src="assets/real_frames/ep03_vlm_map.jpg" alt="Real robot arrival at wooden dining table (0.76 m)">
+                  <div class="teaser-photo-cap">O1 Ep 3 · Dining Table · 0.76 m</div>
+                </div>
+                <div class="teaser-photo-card">
+                  <img src="assets/real_frames/ep06_vlm_map.jpg" alt="Real robot arrival at ping-pong table (0.50 m)">
+                  <div class="teaser-photo-cap">O1 Ep 6 · Ping-Pong · 0.50 m</div>
+                </div>
+                <div class="teaser-photo-card">
+                  <img src="assets/real_frames/ep09_vlm_map.jpg" alt="Real robot arrival at white plant pot after 16.4 m (0.63 m)">
+                  <div class="teaser-photo-cap">I1 Ep 9 (16.4 m) · 0.63 m</div>
+                </div>
+                <div class="teaser-photo-card">
+                  <img src="assets/real_frames/ep12_vlm_map.jpg" alt="Real robot arrival at robotics lab after 23.8 m (1.35 m)">
+                  <div class="teaser-photo-cap">I1 Ep 12 (23.8 m) · 1.35 m</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="teaser-caption">
+          <span><strong>TL;DR:</strong> A lightweight text landmark map built from one walkthrough video boosts long-horizon navigation across VLN policies, VLMs, and an RGB-only physical robot.</span>
+          <span class="draft-badge" id="teaser-draft-hint">Drop <code>videos/teaser.mp4</code> to replace banner with teaser video</span>
+        </div>
+      </div>
+
+      <!-- Headline 4-Card KPI Strip -->
+      <div class="kpi-grid" id="kpi-grid"></div>
+    </div>
+  </header>
+
+  <!-- Abstract -->
+  <section class="section alt" id="abstract">
+    <div class="container narrow">
+      <div class="section-head centered">
+        <span class="eyebrow">Abstract</span>
+        <h2>Why a Text Landmark Map?</h2>
+      </div>
+      <div class="card" style="padding:1.6rem 1.8rem;gap:1rem">
+        <p style="font-size:1.01rem;color:var(--fg-soft)">
+          End-to-end vision-language navigation (VLN) policies and direct VLM controllers excel at local obstacle avoidance and short-range goal approach, but frequently lose track of global layout on long-horizon multi-room tasks or when operating under narrow real-world camera fields of view. Traditional 3D scene-graph and metric SLAM memories require calibrated depth sensors, accurate camera poses, and substantial storage.
+        </p>
+        <p style="font-size:1.01rem;color:var(--fg-soft)">
+          We show that a <strong>compact, coordinate-free text landmark map</strong> (<code>landmark_map.md</code>)—compiled once by a VLM from a single uncalibrated RGB walkthrough video with no coordinates, depth, or room labels (~$0.33/house)—substantially improves long-horizon visual navigation across <strong>both local VLN drivers and direct VLM planners</strong>. Across 36 unseen HM3D houses in GOAT-Bench (360 lifelong episodes, 1,847 text goals), pairing LightNav-0 with our landmark planner raises success from <strong>50.5% to 59.3%</strong> and SPL by <strong>+62% relative</strong> (0.216 → 0.349, <em>p</em> ≈ 3.5×10<sup>−10</sup>). On MP3D ObjectNav (0.1 m threshold), the map lifts VLM success from <strong>34.9% to 51.8%</strong> (+16.9 pts). On R2R-CE, gains transfer across distinct local policies—both <strong>LightNav-0</strong> (+10.9 pts paired) and <strong>InternVLA-N1</strong> (+4.7 pts paired; +28.5 pts on 15–20 m routes)—while on RxR-CE 12 m+ routes, the map delivers up to +12.5 pts under tight 2× time budgets and reaches <strong>95.7%</strong> (22/23) on 20 m+ routes with a frontier VLM. Finally, via a zero-code-change 6-command ZeroMQ environment interface on an RGB-only <strong>myAGV + Jetson AGX Thor</strong> robot (52.5° HFOV camera at 0.33 m, no LiDAR; 52 paired trials from 3.4–26.1 m), our landmark map lifts real-world success at 1.5 m from <strong>23.1% to 61.5%</strong> (and <strong>0.0% → 61.5%</strong> vs. LightNav-0 zeroshot, <em>p</em> = 0.0078) while reducing average steps by <strong>27%</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Method + Interactive Topological Map Explorer -->
+  <section class="section" id="method">
+    <div class="container" style="display:grid;gap:2.25rem">
+      <div class="section-head">
+        <span class="eyebrow">Method &amp; System Architecture</span>
+        <h2>From Uncalibrated Walkthrough to Zero-Code Sim-to-Real Transfer</h2>
+        <p class="lede">Four modular stages turn a single walkthrough recording into a reusable topological memory that works across simulators and physical robots without changing a line of controller code.</p>
+      </div>
+
+      <div class="pipe">
+        <div class="stage">
+          <span class="stage-num">01 · Once per Space</span>
+          <h3>Walkthrough Tour</h3>
+          <p>Record a single uncalibrated RGB walkthrough video (simulated navmesh tour or chest-height smartphone walk). No SLAM, depth, odometry, or floorplan needed.</p>
+        </div>
+        <div class="stage">
+          <span class="stage-num">02 · ~$0.33 / House</span>
+          <h3>VLM Annotation</h3>
+          <p>Sampled keyframes (~82/house) are compiled into <code>landmark_map.md</code>: ~39 visually grounded landmarks, directed transitions, and a walk narrative.</p>
+        </div>
+        <div class="stage">
+          <span class="stage-num">03 · Per Step / Hop</span>
+          <h3>Map-Grounded Planner</h3>
+          <p>Given a 360° look-around, step history, and <code>landmark_map.md</code>, the VLM self-localizes (<code>where_am_i</code>) and emits either a short sub-instruction or direct coarse move.</p>
+        </div>
+        <div class="stage">
+          <span class="stage-num">04 · Unified 6-Cmd ZMQ</span>
+          <h3>Local Execution</h3>
+          <p>A local VLN policy (<code>LightNav-0</code>, <code>InternVLA-N1</code>) or direct VLM moves execute over the identical 6-command ZMQ interface in Habitat, MuJoCo, or on <code>myAGV</code>.</p>
+        </div>
+      </div>
+
+      <!-- Modes Reference Strip -->
+      <div class="grid-3">
+        <div class="card" style="padding:0.95rem 1.05rem;gap:0.35rem">
+          <span class="badge">No-Map Baselines</span>
+          <h4><code>zeroshot</code> &amp; <code>vlm</code></h4>
+          <p class="small muted">Local VLN policy (<code>LightNav-0</code> / <code>InternVLA-N1</code>) or direct VLM (<code>forward x m</code>, <code>turn y°</code>, <code>look_around</code>, <code>stop</code>) with no map.</p>
+        </div>
+        <div class="card" style="padding:0.95rem 1.05rem;gap:0.35rem;border-color:color-mix(in srgb, var(--lm) 40%, var(--rule))">
+          <span class="badge lm">Text-Map Modes</span>
+          <h4><code>landmark</code> · <code>vlm_map</code> · <code>landmark_vlm</code></h4>
+          <p class="small muted">Planner + <code>landmark_map.md</code> guiding a local VLN driver (<code>landmark</code>), a VLM driver (<code>landmark_vlm</code>), or direct VLM navigation with the map in context (<code>vlm_map</code>).</p>
+        </div>
+        <div class="card" style="padding:0.95rem 1.05rem;gap:0.35rem">
+          <span class="badge warn">Visual-Memory Ablation</span>
+          <h4><code>vlm_map_photo</code></h4>
+          <p class="small muted">Extends <code>vlm_map</code> with on-demand <code>view_landmark</code> retrieval of stored walkthrough photos, testing whether text alone captures the needed spatial memory.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Topological Landmark Map Graph Explorer -->
+      <div class="card" style="padding:1.35rem">
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;justify-content:space-between">
+          <div>
+            <span class="eyebrow">Interactive Inspector</span>
+            <h3>Explore Real Generated Landmark Maps (<code>landmark_map.md</code>)</h3>
+          </div>
+          <div class="xbar">
+            <select id="map-sample-select" aria-label="Select landmark map"></select>
+            <button type="button" data-map-view="graph" aria-pressed="true">Topological Graph</button>
+            <button type="button" data-map-view="raw" aria-pressed="false">Raw Markdown</button>
+          </div>
+        </div>
+
+        <div id="map-view-graph" class="map-explorer">
+          <div class="graph-canvas-wrap">
+            <div id="map-graph-svg"></div>
+            <div style="padding:0.5rem 0.85rem;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.4rem;font-size:0.78rem;color:var(--muted)">
+              <span>Click any node to inspect its description &amp; directed transitions</span>
+              <span class="legend" style="gap:0.75rem">
+                <span class="key"><span class="sw" style="background:var(--lm)"></span>Selected</span>
+                <span class="key"><span class="sw" style="background:var(--vlm)"></span>Connected</span>
+                <span class="key"><span class="sw" style="background:var(--zs-soft);border:1px solid var(--zs)"></span>Walkthrough node</span>
+              </span>
+            </div>
+          </div>
+          <div class="map-detail-panel" id="map-node-detail"></div>
+        </div>
+
+        <div id="map-view-raw" hidden>
+          <pre class="raw-md-box" id="map-raw-md"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Physical Robot Evaluation (52 Real-Robot Runs) -->
+  <section class="section alt" id="real-robot">
+    <div class="container" style="display:grid;gap:2rem">
+      <div class="section-head">
+        <span class="eyebrow">Physical Robot Experiments · 68 Completed Trials (52 Paired O1/I1 + 16 O2/I2 · RGB-Only, No LiDAR)</span>
+        <h2>Zero-Code Sim-to-Real Transfer on myAGV + Jetson AGX Thor</h2>
+        <p class="lede">
+          We evaluated 13 paired multi-room routes (<code>O1 + I1</code>, 3.4 m – 26.1 m across 8 connected building zones) × 4 modes = <strong>52 matched physical trials</strong>, plus <strong>14 additional <code>O2 + I2</code> routes</strong> completing all <strong>27/27 routes for <code>vlm_map</code></strong> (63.0% SR@1.5 m, 85.2% goal-in-view). All trials use a single frozen 39-landmark map built from one chest-height smartphone walkthrough and a 52.5° HFOV RGB camera at 0.33 m—no LiDAR is fed to any navigation policy.
+        </p>
+      </div>
+
+      <!-- Hardware & ZeroMQ Contract Summary -->
+      <div class="grid-2">
+        <div class="card">
+          <h3>Live Rig &amp; Frozen Protocol</h3>
+          <dl class="spec-dl">
+            <dt>Robot &amp; Compute</dt><dd>Elephant Robotics <code>myAGV</code> + NVIDIA Jetson AGX Thor (UDP 20 Hz, 0.3 s watchdog)</dd>
+            <dt>Camera</dt><dd>Hikrobot <code>MV-CA013-21UC</code> RGB cropped to <code>480×270</code>, <strong>52.5° HFOV</strong>, <strong>0.33 m</strong> mount height</dd>
+            <dt>Sensing</dt><dd><strong>RGB-only (<code>--no_lidar</code>)</strong>; wheel/gyro odometry used solely to return 360° look-arounds to starting heading (±8°)</dd>
+            <dt>Control Budget</dt><dd>0.15 m/s linear cap, 28.6°/s angular, <code>2×</code> shortest-path step budget (60–540 steps), identical across all 4 modes</dd>
+            <dt>Routes</dt><dd>Outbound <code>O1</code> (7 episodes, 69.1 m) + Inbound <code>I1</code> (6 episodes, 72.0 m); laser rangefinder distance scoring</dd>
+          </dl>
+        </div>
+
+        <div class="card">
+          <h3>6-Command ZeroMQ Contract (Sim ↔ Real)</h3>
+          <p class="small muted"><code>goat_nav.py</code> interacts with the environment exclusively through 6 REQ/REP RPCs—swapping Habitat for <code>myagv_env.py</code> runs every mode untouched:</p>
+          <div class="tbl-wrap compact-tbl">
+            <table>
+              <thead><tr><th>RPC</th><th>Habitat (<code>goat_env.py</code>)</th><th>Real Robot (<code>myagv_env.py</code>)</th></tr></thead>
+              <tbody>
+                <tr><td class="mono">reset</td><td>Load HM3D/MP3D episode</td><td>Load real route manifest &amp; goal text</td></tr>
+                <tr><td class="mono">teleport</td><td>Set sim pose</td><td>Operator places robot on taped start mark</td></tr>
+                <tr><td class="mono">step</td><td>Integrate velocity (1 s)</td><td>Send UDP <code>cmd_vel</code>, return <code>480×270</code> RGB</td></tr>
+                <tr><td class="mono">begin</td><td>Geodesic start distance</td><td>Record measured route distance &amp; start log</td></tr>
+                <tr><td class="mono">score</td><td>Sim GT SR &amp; SPL</td><td>Laser rangefinder distance + goal-in-view</td></tr>
+                <tr><td class="mono">pose</td><td>GT <code>[x,y,z,yaw]</code></td><td>Dead-reckoned / wheel yaw (return only)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real Robot Chart + Tables -->
+      <div class="grid-2">
+        <figure class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem">
+            <h3>Success Rate &amp; Goal-in-View (N = 13 Paired Routes)</h3>
+            <div class="legend" style="gap:0.65rem">
+              <span class="key"><span class="sw" style="background:var(--zs)"></span>zeroshot</span>
+              <span class="key"><span class="sw" style="background:var(--lvlm)"></span>landmark</span>
+              <span class="key"><span class="sw" style="background:var(--vlm)"></span>vlm</span>
+              <span class="key"><span class="sw" style="background:var(--lm)"></span>vlm_map</span>
+            </div>
+          </div>
+          <div class="chart" id="chart-real-summary"></div>
+          <figcaption>
+            Adding the landmark map to direct VLM control (<code>vlm_map</code> vs. <code>vlm</code>) lifts SR@1.5 m from <strong>23.1% → 61.5%</strong> (+38.4 pts, 5–0 wins, 1-sided <em>p</em> = 0.031) while cutting average steps by <strong>27%</strong> (102.1 vs. 140.1). Pairing the map with LightNav-0 (<code>landmark</code> vs. <code>zeroshot</code>) lifts SR@2.0 m <strong>5×</strong> (7.7% → 38.5%), though LightNav-0's 120°→52.5° FOV domain gap causes overturning.
+          </figcaption>
+        </figure>
+
+        <div style="display:grid;gap:1rem;align-content:start">
+          <div class="card">
+            <h3>Main Physical Results Table (52 Trials)</h3>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr><th>Method</th><th>Map</th><th class="num">@1.0m</th><th class="num">@1.5m</th><th class="num">@2.0m</th><th class="num">In View</th><th class="num">Med. Dist</th><th class="num">Avg Steps</th></tr>
+                </thead>
+                <tbody id="tbl-real-summary"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Exact Paired Significance Tests (Two-Sided)</h3>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr><th>Comparison</th><th class="num">McNemar @1.5m</th><th class="num">McNemar @2.0m</th><th class="num">Closer Dist (W/L/T)</th></tr>
+                </thead>
+                <tbody id="tbl-real-sig"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 52-Run Physical Episode Explorer -->
+      <div class="card" style="padding:1.35rem;gap:1.15rem">
+        <div class="real-route-bar">
+          <div>
+            <span class="eyebrow">Interactive 68-Run Real-Robot Inspector (All 4 Chains)</span>
+            <h3>Compare Modes, Robot-POV Final Frames &amp; Step-by-Step Planner Traces</h3>
+          </div>
+          <div class="xbar">
+            <button type="button" data-real-chain="O1" aria-pressed="false">O1 (7 · 4 modes)</button>
+            <button type="button" data-real-chain="I1" aria-pressed="true">I1 (6 · 4 modes)</button>
+            <button type="button" data-real-chain="O2" aria-pressed="false">O2 (7 · 12/23–28)</button>
+            <button type="button" data-real-chain="I2" aria-pressed="false">I2 (7 · 12/23–28)</button>
+          </div>
+        </div>
+
+        <div class="chart" id="real-route-schematic"></div>
+        <div class="route-pills" id="real-ep-pills"></div>
+        <div id="real-ep-header" style="display:grid;gap:0.4rem;padding:0.85rem 1rem;background:var(--bg-alt);border:1px solid var(--rule);border-radius:var(--radius-sm)"></div>
+
+        <div class="grid-4" id="real-mode-cards"></div>
+
+        <div style="border-top:1px solid var(--rule);padding-top:1rem;display:grid;gap:0.65rem">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem">
+            <h4>Step-by-Step Self-Localization &amp; Action Trace</h4>
+            <div class="xbar">
+              <label for="real-trace-mode" class="small muted">Inspect mode:</label>
+              <select id="real-trace-mode">
+                <option value="vlm_map">vlm_map (Argon Direct + Map)</option>
+                <option value="vlm">vlm (Argon Direct, No Map)</option>
+                <option value="landmark">landmark (Argon Planner + Map + LightNav-0)</option>
+              </select>
+            </div>
+          </div>
+          <div class="trace-list" id="real-trace-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comprehensive Simulation Benchmarks (Latest Dec 29 Cloudtop Runs) -->
+  <section class="section" id="benchmarks">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Simulation Benchmarks · Updated Live from Cloudtop</span>
+        <h2>Evaluations Across 5 Benchmarks, 2 Local Drivers, and 3 VLM Tiers</h2>
+        <p class="lede">
+          Switch tabs to inspect cross-benchmark summary gains, driver generalization (<code>LightNav-0</code> vs. <code>InternVLA-N1</code>), planner-tier scaling &amp; photo-lookup ablations, our full GOAT-Bench failure taxonomy, and kidnapped-robot localization.
+        </p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Benchmark sections">
+        <button type="button" class="tab-btn" role="tab" data-sim-tab="overview" aria-selected="true">1. Overview</button>
+        <button type="button" class="tab-btn" role="tab" data-sim-tab="drivers" aria-selected="false">2. Driver Axis (LightNav-0 &amp; InternVLA-N1)</button>
+        <button type="button" class="tab-btn" role="tab" data-sim-tab="planners" aria-selected="false">3. ObjectNav, RxR &amp; Planner Scaling</button>
+        <button type="button" class="tab-btn" role="tab" data-sim-tab="goat" aria-selected="false">4. GOAT-Bench Deep Dive &amp; Failures</button>
+        <button type="button" class="tab-btn" role="tab" data-sim-tab="loc" aria-selected="false">5. Localization &amp; MuJoCo</button>
+      </div>
+
+      <!-- TAB 1: Overview -->
+      <div class="tab-panel" data-sim-panel="overview">
+        <figure class="card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem">
+            <h3>Success Rate With vs. Without Landmark Map Across Every Setting</h3>
+            <div class="legend">
+              <span class="key"><span class="sw" style="background:var(--zs)"></span>No-Map Baseline</span>
+              <span class="key"><span class="sw" style="background:var(--lm)"></span>With Text Landmark Map</span>
+            </div>
+          </div>
+          <div class="chart" id="chart-overview-all"></div>
+          <figcaption>
+            Open-search benchmarks (Real Robot, GOAT-Bench, MP3D ObjectNav, MuJoCo) see the largest absolute jumps (+8.8 to +50.0 pts) because the robot must locate an unseen goal without turn-by-turn route instructions. On turn-by-turn VLN (R2R-CE, RxR-CE 12 m+), the map still delivers consistent gains across both local drivers and under tight 2× time budgets.
+          </figcaption>
+        </figure>
+
+        <div class="card">
+          <h3>Master Benchmark Matrix</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>Benchmark</th><th>Task &amp; Metric</th><th>Episodes</th><th class="num">No-Map Baseline</th><th class="num">Best Map Mode</th><th class="num">Δ SR</th><th>Status</th></tr>
+              </thead>
+              <tbody id="tbl-sim-master"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Driver Axis -->
+      <div class="tab-panel" data-sim-panel="drivers" hidden>
+        <p class="lede small">
+          To verify that text landmark maps are not tied to one local policy, we evaluate two distinct open-weight VLN drivers—<strong>LightNav-0</strong> and <strong>InternVLA-N1 (DualVLN)</strong>—on the same 218 stratified R2R-CE <code>val_unseen</code> routes (500-step budget), comparing <code>zeroshot</code> against <code>landmark</code>.
+        </p>
+        <div class="grid-2">
+          <figure class="card">
+            <h3>LightNav-0 by Route Distance (R2R-CE 218)</h3>
+            <div class="chart" id="chart-driver-lightnav"></div>
+            <figcaption>Paired overall (n=138): <strong>73.9%</strong> vs. <strong>63.0%</strong> (+10.9 pts). On 10–15 m routes, success jumps from 56.2% → 78.9% (+22.7 pts).</figcaption>
+          </figure>
+          <figure class="card">
+            <h3>InternVLA-N1 by Route Distance (R2R-CE 218)</h3>
+            <div class="chart" id="chart-driver-internvla"></div>
+            <figcaption>Paired overall (n=213): <strong>64.8%</strong> vs. <strong>60.1%</strong> (+4.7 pts). Gains concentrate on long routes: +10.9 pts on 10–15 m and <strong>+28.5 pts</strong> on 15–20 m (42.9% → 71.4%).</figcaption>
+          </figure>
+        </div>
+        <div class="card">
+          <h3>Paired Driver Axis Summary (R2R-CE <code>val_unseen</code>)</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>Local Driver</th><th>Planner</th><th class="num">Paired n</th><th class="num">Zeroshot SR (SPL)</th><th class="num">Landmark SR (SPL)</th><th class="num">Paired Gain</th><th class="num">Long-Range Gain</th></tr>
+              </thead>
+              <tbody id="tbl-driver-axis"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Planner Scaling & Map Variants -->
+      <div class="tab-panel" data-sim-panel="planners" hidden>
+        <div class="grid-2">
+          <figure class="card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem">
+              <h3>MP3D ObjectNav (0.1 m) · Text vs. Photo Map</h3>
+              <span class="badge lm">Neon · Paired</span>
+            </div>
+            <div class="chart" id="chart-mp3d-objnav"></div>
+            <figcaption>
+              On strict 0.1 m open-search ObjectNav, both text-map modes dominate mapless <code>vlm</code> (<strong>51.8%</strong> <code>landmark_vlm</code> and <strong>45.8%</strong> <code>vlm_map</code> vs. <strong>34.9%</strong> <code>vlm</code>; median final distance drops from <strong>4.57 m → 0.07 m</strong>). Adding on-demand walkthrough photo lookup (<code>vlm_map_photo</code>, 42.2%) does not beat the compact text-only map.
+            </figcaption>
+          </figure>
+
+          <figure class="card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem">
+              <h3>RxR-CE 12 m+ · Budget &amp; Distance Scaling</h3>
+              <span class="badge good">120/120 Complete</span>
+            </div>
+            <div class="chart" id="chart-rxr-planners"></div>
+            <figcaption>
+              Under tight 2× time budgets, the map helps both Argon (<strong>62.5% vs. 50.0%</strong>, +12.5 pts, <em>p</em> ≈ 0.02) and Neon (<strong>72.5% vs. 65.8%</strong>, +6.7 pts). Even with a generous 500-step budget where Neon alone scores 84.2%, <code>vlm_map</code> reaches <strong>95.7% (22/23)</strong> on the longest 20 m+ routes (vs. 87.0%).
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="card">
+          <h3>Planner Tier &amp; Floor-Tag Ablation on R2R-CE 218</h3>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr><th>Planner / Ablation</th><th>Progress</th><th class="num">vlm SR / SPL</th><th class="num">vlm_map SR / SPL</th><th class="num">Hierarchical SR / SPL</th><th class="num">Δ (vlm_map − vlm)</th></tr>
+              </thead>
+              <tbody id="tbl-planner-tiers"></tbody>
+            </table>
+          </div>
+          <p class="small muted">
+            Takeaway: On R2R-CE (short–medium turn-by-turn routes, median ~8 m), stronger VLM planners already follow step-by-step instructions well, so direct map gains are modest (+2 to +4 pts), whereas on open-search tasks (GOAT-Bench, MP3D ObjectNav, Real Robot) and 20 m+ routes, the landmark map is decisive.
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB 4: GOAT-Bench Deep Dive & Failure Analysis -->
+      <div class="tab-panel" data-sim-panel="goat" hidden>
+        <div class="grid-2">
+          <figure class="card">
+            <h3>By Goal Type (1,847 Text Subtasks)</h3>
+            <div class="chart" id="chart-goat-type"></div>
+            <figcaption>Object SPL: 0.386 vs. 0.192 (+101% rel.); Description SPL: 0.306 vs. 0.243. Paired wins: 418 landmark-only vs. 255 zeroshot-only (McNemar <em>p</em> ≈ 3.5×10<sup>−10</sup>).</figcaption>
+          </figure>
+          <figure class="card">
+            <h3>By Start Distance to Goal</h3>
+            <div class="chart" id="chart-goat-dist"></div>
+            <figcaption>The map advantage grows monotonically with geodesic distance: +4.7 pts under 2 m → +11.4 pts at 5–10 m → <strong>+13.8 pts</strong> at 10–20 m → 4× relative at 20+ m.</figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-2">
+          <figure class="card">
+            <h3>By Doorways Crossed (Difficulty Slices)</h3>
+            <div class="chart" id="chart-goat-doors"></div>
+            <figcaption>Computed from <code>difficulty_all.json</code>: as routes cross more doorways (multi-room transitions), LightNav-0 alone degrades faster than the map-guided planner.</figcaption>
+          </figure>
+          <figure class="card">
+            <h3>By Initial Visibility &amp; Floor Change</h3>
+            <div class="chart" id="chart-goat-vis-floor"></div>
+            <figcaption>Biggest gains occur when the goal is <em>not visible</em> at start or sits on a <em>different floor</em>—precisely where global spatial memory pays off.</figcaption>
+          </figure>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Success at Looser Evaluation Radii</h3>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Radius</th><th class="num">Landmark</th><th class="num">Zeroshot</th><th class="num">Gap</th></tr></thead>
+                <tbody id="tbl-goat-radii"></tbody>
+              </table>
+            </div>
+            <p class="small muted">Loosening from 0.25 m to 1.0 m raises landmark to 69.0% (+12.4 pts gap). In the 12-ep pilot, adding a stricter arrive prompt + arrival verifier + floor tags lifted <code>landmark_vlm</code> by +13.7 pts (53.0% → 66.7%).</p>
+          </div>
+
+          <div class="card">
+            <h3>Failure Taxonomy: 587 Wrong <code>arrived</code> Calls</h3>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Stop Distance</th><th class="num">Subtasks</th><th>Primary Cause</th></tr></thead>
+                <tbody id="tbl-goat-wrong"></tbody>
+              </table>
+            </div>
+            <ul class="clean-list small">
+              <li><strong>Instance ambiguity dominates far misses:</strong> Mirrors account for 96 of 329 misses ≥3 m (44.9% SR on mirrors vs. 62.6% on all other categories; median 4 mirrors/house).</li>
+              <li><strong>Sparse maps hurt coverage:</strong> 5 of the 7 houses where landmark loses to zeroshot have ≤20 landmarks (vs. 39 average).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Per-House 36-House Dumbbell + Sortable Table -->
+        <figure class="card">
+          <h3>Per-House Performance Across All 36 Unseen HM3D Houses</h3>
+          <p class="small muted">Landmark wins in 25 houses, ties in 4, and loses in 7. Click any house bar or table row to jump directly to its tour video &amp; goal list below.</p>
+          <div class="chart" id="chart-goat-scenes"></div>
+          <figcaption>Grey dot: Zeroshot SR. Teal dot: Landmark SR. Green line: Landmark better; orange line: worse.</figcaption>
+        </figure>
+
+        <div class="card">
+          <h3>Sortable Per-House Metrics (Click Any Row to Open Explorer)</h3>
+          <div class="tbl-wrap">
+            <table id="tbl-goat-scenes">
+              <thead>
+                <tr>
+                  <th><button data-k="scene">Scene</button></th>
+                  <th class="num"><button data-k="subtasks">Subtasks</button></th>
+                  <th class="num"><button data-k="landmarks">Landmarks</button></th>
+                  <th class="num"><button data-k="zsr">Zeroshot SR</button></th>
+                  <th class="num"><button data-k="lsr">Landmark SR</button></th>
+                  <th class="num" aria-sort="descending"><button data-k="d">Δ SR</button></th>
+                  <th class="num"><button data-k="lspl">Landmark SPL</button></th>
+                  <th>Top Goal Categories</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: Kidnapped-Robot Localization & MuJoCo -->
+      <div class="tab-panel" data-sim-panel="loc" hidden>
+        <div class="grid-2">
+          <figure class="card">
+            <h3>Kidnapped-Robot Localization (100 Queries × 8 Views)</h3>
+            <div class="chart" id="chart-loc"></div>
+            <figcaption>An 8-view 360° look-around dominates descriptor choice: every <code>_look</code> variant reaches 96–100% room accuracy. <code>vlm_images_look</code> hits <strong>100%</strong> room accuracy; <code>salad_lg_look</code> hits 97% room, <strong>0.50 m</strong> median position error, 80% &lt;1 m, and <strong>0.53°</strong> median yaw error.</figcaption>
+          </figure>
+
+          <div style="display:grid;gap:1rem;align-content:start">
+            <div class="card">
+              <h3>Localization Benchmark (<code>val_2</code>, 1,487 Keyframes)</h3>
+              <div class="tbl-wrap" style="max-height:310px;overflow-y:auto">
+                <table>
+                  <thead><tr><th>Method</th><th>Views</th><th class="num">Room Acc</th><th class="num">Pos Med</th><th class="num">&lt;1 m</th><th class="num">Yaw Med</th></tr></thead>
+                  <tbody id="tbl-loc"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>MuJoCo ProcTHOR Navigation (<code>val_2</code>, 48 Episodes)</h3>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>Mode</th><th>Planner</th><th class="num">All (12)</th><th class="num">Clean (9)</th><th class="num">Med Final</th><th class="num">Med Time</th></tr></thead>
+                  <tbody id="tbl-mujoco"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Showcase Gallery -->
+  <section class="section alt" id="demos">
+    <div class="container" style="display:grid;gap:1.5rem">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem">
+        <div class="section-head" style="margin-bottom:0">
+          <span class="eyebrow">Qualitative Showcase</span>
+          <h2>Walkthrough Tours &amp; Robot Rollout Videos</h2>
+          <p class="lede">All 36 HM3D walkthrough tours are live below; physical robot and MuJoCo rollout slots automatically play once MP4s are dropped into <code>videos/</code>.</p>
+        </div>
+        <div class="xbar">
+          <button type="button" data-vid-tab="sim" aria-pressed="true">Habitat &amp; Sim Demos</button>
+          <button type="button" data-vid-tab="real" aria-pressed="false">Real Robot Rollouts (myAGV)</button>
+        </div>
+      </div>
+      <div class="grid-2" id="video-gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- 36-House Interactive GOAT-Bench Explorer -->
+  <section class="section" id="explorer">
+    <div class="container" style="display:grid;gap:1.25rem">
+      <div class="section-head" style="margin-bottom:0.25rem">
+        <span class="eyebrow">Full Dataset Transparency · 36 Houses · 360 Episodes · 2,669 Goals</span>
+        <h2>Interactive GOAT-Bench House &amp; Goal Explorer</h2>
+        <p class="lede">
+          Pick any unseen HM3D house to watch its actual 12 fps walkthrough tour video (the sole input to the landmark map builder) alongside every goal across all 10 episodes, showing whether Landmark (<span class="lm mono">L</span>) and Zeroshot (<span class="mono muted">Z</span>) solved it.
+        </p>
+      </div>
+
+      <div class="xbar">
+        <button type="button" id="x-prev" aria-label="Previous house">←</button>
+        <select id="x-house" aria-label="Select HM3D house"></select>
+        <button type="button" id="x-next" aria-label="Next house">→</button>
+        <input type="search" id="x-q" placeholder="Search all 2,669 goals (e.g. piano, mirror, freezer)..." aria-label="Search goals">
+      </div>
+
+      <div class="xbar" role="group" aria-label="Goal filters">
+        <button type="button" data-f="all" aria-pressed="true">All types</button>
+        <button type="button" data-f="o" aria-pressed="false">Object</button>
+        <button type="button" data-f="d" aria-pressed="false">Description</button>
+        <button type="button" data-f="i" aria-pressed="false">Image (skipped)</button>
+        <button type="button" data-f="lz" aria-pressed="false">Only Landmark solved</button>
+        <button type="button" data-f="zl" aria-pressed="false">Only Zeroshot solved</button>
+      </div>
+
+      <div class="house-grid" id="x-body">
+        <div class="house-sticky" id="x-left">
+          <div class="card" style="padding:0.9rem;gap:0.7rem">
+            <video id="x-video" controls muted playsinline preload="metadata"></video>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem">
+              <div class="speed-group" role="group" aria-label="Playback speed">
+                <span>Speed</span>
+                <button type="button" data-r="1" aria-pressed="true">1×</button>
+                <button type="button" data-r="2" aria-pressed="false">2×</button>
+                <button type="button" data-r="4" aria-pressed="false">4×</button>
+              </div>
+              <span class="mono small muted">12 fps navmesh tour</span>
+            </div>
+            <div class="hstats" id="x-stats"></div>
+            <p class="small muted">Walkthrough tour rendered once on the HM3D navmesh to generate <code>landmark_map.md</code>. Image goals were skipped in both modes.</p>
+          </div>
+        </div>
+        <div class="eps-list" id="x-eps"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section class="section alt" id="bibtex">
+    <div class="container narrow" style="display:grid;gap:1rem">
+      <div class="section-head" style="margin-bottom:0">
+        <span class="eyebrow">Citation</span>
+        <h2>BibTeX</h2>
+      </div>
+      <div style="position:relative">
+        <button type="button" class="copy-btn" id="copy-bibtex">Copy</button>
+        <pre class="bibtex-box"><code id="bibtex-code"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem 1.5rem">
+      <div>
+        <strong>Robo-Nav</strong> · Static project page built for GitHub Pages. Data snapshot generated <span class="mono" id="data-stamp"></span>.
+      </div>
+      <div>
+        Benchmarks &amp; datasets: HM3D / GOAT-Bench (Khanna et al., CVPR 2024), Matterport3D / RxR-CE (Ku et al., EMNLP 2020) / R2R-CE, LightNav-0, InternVLA-N1.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site-config.js"></script>
+  <script src="assets/js/site-data.js"></script>
+  <script src="assets/js/goat-goals.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
