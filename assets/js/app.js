@@ -142,7 +142,8 @@
     const realVM = real.summary.find(x => x.mode === "vlm_map");
     const realV = real.summary.find(x => x.mode === "vlm");
     const goat = DATA.sim.goat_val_unseen.modes;
-    const obj = DATA.sim.mp3d_objectnav_neon.modes;
+    const obj = DATA.sim.mp3d_objectnav_neon.paired.modes;
+    const objMedDtg = DATA.sim.mp3d_objectnav_neon.modes.landmark_vlm.med_dtg;
     const ivla = DATA.sim.r2r_218_internvla.paired;
     const r2rA = DATA.sim.r2r_218_argon.paired;
 
@@ -164,13 +165,13 @@
         label: "MP3D ObjectNav · 0.1 m Radius",
         val: pct(obj.landmark_vlm.sr),
         sub: `landmark_vlm (${pct(obj.vlm_map.sr)} vlm_map) vs ${pct(obj.vlm.sr)} vlm`,
-        delta: `+${((obj.landmark_vlm.sr - obj.vlm.sr) * 100).toFixed(1)} pts · median dist ${obj.landmark_vlm.med_dtg} m`,
+        delta: `+${((obj.landmark_vlm.sr - obj.vlm.sr) * 100).toFixed(1)} pts · median dist ${objMedDtg} m`,
       },
       {
         label: "Cross-Driver Gain · R2R-CE",
         val: `+${((r2rA.modes.landmark.sr - r2rA.modes.zeroshot.sr) * 100).toFixed(1)} / +${((ivla.modes.landmark.sr - ivla.modes.zeroshot.sr) * 100).toFixed(1)}`,
         sub: "pts paired on LightNav-0 & InternVLA-N1",
-        delta: "Up to +28.5 pts on 15–20 m routes · $0.33/house map",
+        delta: "Up to +25.0 pts on 15–20 m routes · $0.33/house map",
       },
     ];
 
@@ -260,6 +261,8 @@
     const modeCardsEl = document.getElementById("real-mode-cards");
     const traceModeSel = document.getElementById("real-trace-mode");
     const traceListEl = document.getElementById("real-trace-list");
+    const realSpeedGroup = document.getElementById("real-speed-group");
+    let realRate = 4;
 
     function renderRealExplorer() {
       const chainEps = real.episodes.filter(e => e.chain === activeChain);
@@ -276,13 +279,29 @@
       pillsWrap.querySelectorAll("button").forEach(b => {
         b.addEventListener("click", () => {
           activeEp = Number(b.dataset.ep);
-          renderRealExplorer();
+          if (realSpeedGroup) {
+      realSpeedGroup.querySelectorAll("[data-real-r]").forEach(b => b.addEventListener("click", () => {
+        realRate = Number(b.dataset.realR);
+        realSpeedGroup.querySelectorAll("[data-real-r]").forEach(o => o.setAttribute("aria-pressed", o === b));
+        modeCardsEl.querySelectorAll("video").forEach(v => { v.playbackRate = realRate; });
+      }));
+    }
+
+    renderRealExplorer();
         });
       });
 
       C.realRouteSchematic(schematicEl, real.marks, real.episodes, activeEp, idx => {
         activeEp = idx;
-        renderRealExplorer();
+        if (realSpeedGroup) {
+      realSpeedGroup.querySelectorAll("[data-real-r]").forEach(b => b.addEventListener("click", () => {
+        realRate = Number(b.dataset.realR);
+        realSpeedGroup.querySelectorAll("[data-real-r]").forEach(o => o.setAttribute("aria-pressed", o === b));
+        modeCardsEl.querySelectorAll("video").forEach(v => { v.playbackRate = realRate; });
+      }));
+    }
+
+    renderRealExplorer();
       });
 
       goalHeader.innerHTML = `
@@ -368,6 +387,13 @@
         `;
       }).join("");
 
+      const hasAnyVid = Boolean(modeCardsEl.querySelector("video"));
+      if (realSpeedGroup) realSpeedGroup.hidden = !hasAnyVid;
+      modeCardsEl.querySelectorAll("video").forEach(v => {
+        v.playbackRate = realRate;
+        v.addEventListener("loadedmetadata", () => { v.playbackRate = realRate; });
+      });
+
       renderTrace(ep);
     }
 
@@ -397,12 +423,28 @@
 
     chainBtns.forEach(b => b.addEventListener("click", () => {
       activeChain = b.dataset.realChain;
-      renderRealExplorer();
+      if (realSpeedGroup) {
+      realSpeedGroup.querySelectorAll("[data-real-r]").forEach(b => b.addEventListener("click", () => {
+        realRate = Number(b.dataset.realR);
+        realSpeedGroup.querySelectorAll("[data-real-r]").forEach(o => o.setAttribute("aria-pressed", o === b));
+        modeCardsEl.querySelectorAll("video").forEach(v => { v.playbackRate = realRate; });
+      }));
+    }
+
+    renderRealExplorer();
     }));
     traceModeSel.addEventListener("change", () => {
       const ep = real.episodes.find(e => e.episode === activeEp);
       if (ep) renderTrace(ep);
     });
+
+    if (realSpeedGroup) {
+      realSpeedGroup.querySelectorAll("[data-real-r]").forEach(b => b.addEventListener("click", () => {
+        realRate = Number(b.dataset.realR);
+        realSpeedGroup.querySelectorAll("[data-real-r]").forEach(o => o.setAttribute("aria-pressed", o === b));
+        modeCardsEl.querySelectorAll("video").forEach(v => { v.playbackRate = realRate; });
+      }));
+    }
 
     renderRealExplorer();
   }
@@ -492,11 +534,15 @@
   function initSimTabs() {
     const tabBtns = document.querySelectorAll("[data-sim-tab]");
     const panels = document.querySelectorAll("[data-sim-panel]");
-    tabBtns.forEach(b => b.addEventListener("click", () => {
-      const t = b.dataset.simTab;
-      tabBtns.forEach(o => o.setAttribute("aria-selected", o === b));
+    function activateSimTab(t) {
+      tabBtns.forEach(o => o.setAttribute("aria-selected", o.dataset.simTab === t));
       panels.forEach(p => (p.hidden = p.dataset.simPanel !== t));
-    }));
+    }
+    tabBtns.forEach(b => b.addEventListener("click", () => activateSimTab(b.dataset.simTab)));
+    const navAbl = document.getElementById("nav-ablations");
+    if (navAbl) {
+      navAbl.addEventListener("click", () => activateSimTab("ablations"));
+    }
 
     const sim = DATA.sim;
     const goat = DATA.goat_deep;
@@ -615,7 +661,7 @@
         base: `${pct(sim.r2r_218_internvla.paired.modes.zeroshot.sr)} / ${fmt(sim.r2r_218_internvla.paired.modes.zeroshot.spl)}`,
         best: `${pct(sim.r2r_218_internvla.paired.modes.landmark.sr)} / ${fmt(sim.r2r_218_internvla.paired.modes.landmark.spl)}`,
         delta: `+${((sim.r2r_218_internvla.paired.modes.landmark.sr - sim.r2r_218_internvla.paired.modes.zeroshot.sr) * 100).toFixed(1)} pts`,
-        status: "98% Done",
+        status: sim.r2r_218_internvla.paired.n >= 218 ? "Done" : "Running",
       },
       {
         bench: "R2R-CE Full val_unseen (LightNav-0)", task: "Official full split reference", pair: "zeroshot reference",
@@ -729,35 +775,45 @@
 
     const rxrA = sim.rxr12_b2_argon.modes;
     const rxrN = sim.rxr12_s500_neon.modes;
+    const rxrHP = sim.rxr12_s500_hydrogen && sim.rxr12_s500_hydrogen.paired;
+    const rxrRows = [
+      { label: "Argon @ 2×", sub: "120 eps", values: { vlm: rxrA.vlm.sr, vlm_map: rxrA.vlm_map.sr, landmark_vlm: rxrA.landmark_vlm.sr } },
+      { label: "Neon @ 2×", sub: "120 eps", values: { vlm: rxrN.vlm.budgets["2x"].sr, vlm_map: rxrN.vlm_map.budgets["2x"].sr, landmark_vlm: rxrN.landmark_vlm.budgets["2x"].sr } },
+      { label: "Neon @ 500s", sub: "120 eps", values: { vlm: rxrN.vlm.sr, vlm_map: rxrN.vlm_map.sr, landmark_vlm: rxrN.landmark_vlm.sr } },
+      {
+        label: "Neon 20m+",
+        sub: "n=23 longest",
+        values: {
+          vlm: findBin(rxrN.vlm.dist_bins, "20+ m"),
+          vlm_map: findBin(rxrN.vlm_map.dist_bins, "20+ m"),
+          landmark_vlm: findBin(rxrN.landmark_vlm.dist_bins, "20+ m"),
+        },
+      },
+    ];
+    if (rxrHP && rxrHP.modes && rxrHP.modes.vlm && rxrHP.modes.vlm_map) {
+      rxrRows.push({
+        label: "Hydrogen",
+        sub: `n=${rxrHP.n} paired`,
+        values: { vlm: rxrHP.modes.vlm.sr, vlm_map: rxrHP.modes.vlm_map.sr, landmark_vlm: rxrHP.modes.landmark_vlm.sr },
+      });
+    }
     C.groupedBars(document.getElementById("chart-rxr-planners"), {
       series: [
         { key: "vlm", label: "vlm (No Map)", color: "var(--zs)" },
         { key: "vlm_map", label: "vlm_map (Text Map)", color: "var(--lm)" },
         { key: "landmark_vlm", label: "landmark_vlm", color: "var(--lvlm)" },
       ],
-      rows: [
-        { label: "Argon @ 2×", sub: "120 eps", values: { vlm: rxrA.vlm.sr, vlm_map: rxrA.vlm_map.sr, landmark_vlm: rxrA.landmark_vlm.sr } },
-        { label: "Neon @ 2×", sub: "120 eps", values: { vlm: rxrN.vlm.budgets["2x"].sr, vlm_map: rxrN.vlm_map.budgets["2x"].sr, landmark_vlm: rxrN.landmark_vlm.budgets["2x"].sr } },
-        { label: "Neon @ 500s", sub: "120 eps", values: { vlm: rxrN.vlm.sr, vlm_map: rxrN.vlm_map.sr, landmark_vlm: rxrN.landmark_vlm.sr } },
-        {
-          label: "Neon 20m+ Routes",
-          sub: "n=23 longest",
-          values: {
-            vlm: findBin(rxrN.vlm.dist_bins, "20+ m"),
-            vlm_map: findBin(rxrN.vlm_map.dist_bins, "20+ m"),
-            landmark_vlm: findBin(rxrN.landmark_vlm.dist_bins, "20+ m"),
-          },
-        },
-      ],
+      rows: rxrRows,
       height: 245,
       minWidth: 460,
+      colWidth: 96,
     });
 
     // Planner tier table on R2R-CE 218
     const plannerRows = [
       {
         tier: `${mLabel("gemini-4-hydrogen")} (Fast / Cheap)`,
-        run: sim.r2r_218_hydrogen, status: "216/218 paired",
+        run: sim.r2r_218_hydrogen, status: `${sim.r2r_218_hydrogen.paired.n}/218 paired`,
       },
       {
         tier: `${mLabel("gemini-4-argon")} (--floors)`,
@@ -901,7 +957,130 @@
     });
     renderSceneTable();
 
-    // -- Tab 5: Localization & MuJoCo --
+    // -- Tab 5: Dedicated Ablation Studies --
+    const abl = DATA.ablations;
+    if (abl) {
+      // A. GOAT Controller Fixes
+      const gc = abl.goat_controller;
+      C.groupedBars(document.getElementById("chart-abl-controller"), {
+        series: [
+          { key: "sr", label: "SR", color: "var(--lm)" },
+          { key: "spl", label: "SPL", color: "var(--vlm)" },
+        ],
+        rows: [
+          { label: "vlm", values: { sr: gc[0].sr, spl: gc[0].spl } },
+          { label: "vlm_map", values: { sr: gc[1].sr, spl: gc[1].spl } },
+          { label: "lm_vlm", values: { sr: gc[2].sr, spl: gc[2].spl } },
+          { label: "+fixes", values: { sr: gc[3].sr, spl: gc[3].spl } },
+          { label: "+approach", values: { sr: gc[4].sr, spl: gc[4].spl } },
+        ],
+        height: 210,
+        minWidth: 420,
+        colWidth: 84,
+      });
+      document.getElementById("tbl-abl-controller").innerHTML = gc.map((r, i) => `
+        <tr class="${i === 3 ? "highlight-row" : ""}">
+          <td><strong>${esc(r.label)}</strong><br><span class="muted" style="font-size:0.75rem">${esc(r.note)}</span></td>
+          <td class="num">${pct(r.sr)}</td>
+          <td class="num">${fmt(r.spl)}</td>
+          <td class="num">$${Number(r.cost || 0).toFixed(2)}</td>
+        </tr>
+      `).join("");
+
+      // B. Call-Budget Ablation
+      document.getElementById("tbl-abl-budget").innerHTML = abl.call_budget.rows.map((r, i) => `
+        <tr class="${i === 3 ? "highlight-row" : ""}">
+          <td><strong>${esc(r.label)}</strong></td>
+          <td class="num">${pct(r.sr)}</td>
+          <td class="num ${i === 3 ? "pos" : ""}">${fmt(r.spl)}</td>
+          <td class="num ${i === 3 ? "pos" : ""}">${r.far5 ? `<strong>${r.far5[0]}/${r.far5[1]}</strong>` : "—"}</td>
+          <td class="num">$${Number(r.cost || 0).toFixed(2)}</td>
+        </tr>
+      `).join("");
+
+      // C. Paired Floor-Tag Ablation
+      document.getElementById("tbl-abl-floors").innerHTML = abl.r2r_floors_paired.map(r => {
+        const d = (r.floors_sr - r.nofloors_sr) * 100;
+        return `
+          <tr>
+            <td class="mono"><strong>${esc(r.mode)}</strong></td>
+            <td class="num">${r.n}</td>
+            <td class="num">${pct(r.floors_sr)}<br><span class="muted small">(${fmt(r.floors_spl)})</span></td>
+            <td class="num">${pct(r.nofloors_sr)}<br><span class="muted small">(${fmt(r.nofloors_spl)})</span></td>
+            <td class="num ${d >= 0 ? "pos" : "neg"}">${d >= 0 ? "+" : ""}${d.toFixed(1)} pts</td>
+          </tr>
+        `;
+      }).join("");
+
+      // D. GOAT 10m+ far10_b2
+      const f10 = abl.goat_far10;
+      const f10Order = ["vlm_map", "landmark_vlm", "vlm", "landmark"].filter(m => f10.modes[m]);
+      document.getElementById("tbl-abl-far10").innerHTML = f10Order.map(m => {
+        const r = f10.modes[m];
+        return `
+          <tr class="${m === "vlm_map" ? "highlight-row" : ""}">
+            <td class="mono"><strong>${esc(m)}</strong></td>
+            <td class="num">${r.n_sub}</td>
+            <td class="num ${m === "vlm_map" ? "pos" : ""}"><strong>${pct(r.sr)}</strong></td>
+            <td class="num">${fmt(r.spl)}</td>
+            <td class="num">${r.med_dtg != null ? r.med_dtg.toFixed(2) + " m" : "—"}</td>
+            <td class="num">$${Number(r.cost_usd || 0).toFixed(2)}</td>
+          </tr>
+        `;
+      }).join("");
+      document.getElementById("note-abl-far10").innerHTML =
+        `Paired sign test (<code>vlm_map</code> vs. <code>vlm</code>, n=${f10.paired_n}): <strong>${f10.vlm_map_only}–${f10.vlm_only}</strong> (<em>p</em> = ${f10.p_value.toFixed(4)}). Tight 2× budget + 0.25 m radius causes 60–70% of runs to hit the step limit, yet <code>vlm_map</code> cuts median final distance in half (<strong>${f10.modes.vlm.med_dtg.toFixed(2)} m → ${f10.modes.vlm_map.med_dtg.toFixed(2)} m</strong>).`;
+
+      // E. Map Modality (MP3D ObjectNav paired)
+      const objFull = sim.mp3d_objectnav_neon;
+      const objPairedN = objFull.paired.n;
+      document.getElementById("badge-abl-photo").textContent = `n=${objPairedN} paired`;
+      document.getElementById("tbl-abl-photo").innerHTML = ["landmark_vlm", "vlm_map", "vlm_map_photo", "vlm"].map(m => {
+        const pm = objFull.paired.modes[m];
+        const raw = objFull.modes[m];
+        return `
+          <tr class="${m === "landmark_vlm" || m === "vlm_map" ? "highlight-row" : ""}">
+            <td class="mono"><strong>${esc(m)}</strong></td>
+            <td class="num">${objPairedN}</td>
+            <td class="num ${m !== "vlm" ? "lm" : ""}"><strong>${pct(pm.sr)}</strong></td>
+            <td class="num">${fmt(pm.spl)}</td>
+            <td class="num">${raw.med_dtg != null ? raw.med_dtg.toFixed(2) + " m" : "—"}</td>
+          </tr>
+        `;
+      }).join("");
+
+      // F. MuJoCo 2x2 Annotator x Planner Cross-Ablation
+      const mx = abl.mujoco_cross.matrix;
+      C.groupedBars(document.getElementById("chart-abl-cross"), {
+        series: [{ key: "sr", label: "Success Rate", color: "var(--lm)" }],
+        rows: mx.map(r => ({
+          label: `${r.planner} plan`,
+          sub: `${r.annotator} map (${r.ok}/${r.n})`,
+          values: { sr: r.n ? r.ok / r.n : 0 },
+        })),
+        height: 225,
+        minWidth: 460,
+        colWidth: 118,
+        showZero: true,
+      });
+      document.getElementById("tbl-abl-cross").innerHTML = mx.map((r, i) => `
+        <tr class="${i < 2 ? "highlight-row" : ""}">
+          <td><strong>${esc(r.planner)}</strong></td>
+          <td>${esc(r.annotator)}</td>
+          <td class="num ${i < 2 ? "pos" : "muted"}"><strong>${r.ok}/${r.n} (${pct(r.n ? r.ok / r.n : 0, 0)})</strong></td>
+          <td class="muted">${esc(r.note)}</td>
+        </tr>
+      `).join("");
+      document.getElementById("tbl-abl-unstick").innerHTML = abl.mujoco_cross.unstick.map(r => `
+        <tr>
+          <td class="mono">${esc(r.mode)}</td>
+          <td class="num"><strong>${r.ok}/${r.n} (${pct(r.n ? r.ok / r.n : 0, 0)})</strong></td>
+          <td class="num">${r.med_time_s} s</td>
+        </tr>
+      `).join("");
+    }
+
+    // -- Tab 6: Localization & MuJoCo --
     const locSorted = [...DATA.localization].sort((a, b) => b.room_acc - a.room_acc);
     C.horizontalBars(document.getElementById("chart-loc"), locSorted);
     document.getElementById("tbl-loc").innerHTML = locSorted.map(r => `
@@ -927,12 +1106,17 @@
     `).join("");
   }
 
-  // ---- 8. Video Showcase Gallery (Live Tours + Ready-to-Drop Rollout Slots) ----
+  // ---- 8. Video Showcase Gallery (Live Real-Robot POV Rollouts & Sim Tours) ----
   function initVideoGallery() {
     const tabBtns = document.querySelectorAll("[data-vid-tab]");
     const grid = document.getElementById("video-gallery-grid");
+    const speedGroup = document.getElementById("vid-speed-group");
+    let activeTab = "real";
+    let realVidRate = 4;
 
     function renderCards(list) {
+      const rate = activeTab === "real" ? realVidRate : 1;
+      if (speedGroup) speedGroup.hidden = activeTab !== "real";
       grid.innerHTML = list.map(v => {
         const live = hasVideo(v.src);
         return `
@@ -957,13 +1141,28 @@
         </div>
       `;
       }).join("");
+      grid.querySelectorAll("video").forEach(v => {
+        v.playbackRate = rate;
+        v.addEventListener("loadedmetadata", () => { v.playbackRate = rate; });
+      });
+    }
+
+    if (speedGroup) {
+      speedGroup.querySelectorAll("[data-vr]").forEach(b => b.addEventListener("click", () => {
+        realVidRate = Number(b.dataset.vr);
+        speedGroup.querySelectorAll("[data-vr]").forEach(o => o.setAttribute("aria-pressed", o === b));
+        if (activeTab === "real") {
+          grid.querySelectorAll("video").forEach(v => { v.playbackRate = realVidRate; });
+        }
+      }));
     }
 
     tabBtns.forEach(b => b.addEventListener("click", () => {
+      activeTab = b.dataset.vidTab;
       tabBtns.forEach(o => o.setAttribute("aria-pressed", o === b));
-      renderCards(b.dataset.vidTab === "real" ? CFG.videoSlots.realRollouts : CFG.videoSlots.simRollouts);
+      renderCards(activeTab === "real" ? CFG.videoSlots.realRollouts : CFG.videoSlots.simRollouts);
     }));
-    renderCards(CFG.videoSlots.simRollouts);
+    renderCards(CFG.videoSlots.realRollouts);
   }
 
   // ---- 9. 36-House Interactive GOAT-Bench Explorer ----

@@ -17,12 +17,12 @@
    * series: [{ key, label, color }]
    * rows: [{ label, sub?, values: { [key]: number (0..1) } }]
    */
-  function groupedBars(container, { series, rows, height = 245, minWidth = 360, colWidth = 104, showZero = false }) {
+  function groupedBars(container, { series, rows, height = 245, minWidth = 360, colWidth = 96, showZero = false }) {
     container.innerHTML = "";
-    const minPerCol = Math.max(colWidth, series.length * 26 + 44);
-    const W = Math.max(minWidth, rows.length * minPerCol + 64);
+    const minPerCol = Math.max(colWidth, series.length * 22 + 28);
+    const W = Math.max(minWidth, rows.length * minPerCol + 56);
     const H = height, L = 40, B = 46, T = 22, R = 16;
-    const s = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", style: `min-width:${Math.min(W, 680)}px`, role: "img" }, container);
+    const s = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", style: `min-width:${Math.min(W, 340)}px`, role: "img" }, container);
     const y = v => T + (H - T - B) * (1 - v);
 
     for (const g of [0, 0.25, 0.5, 0.75, 1]) {

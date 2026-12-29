@@ -549,6 +549,12 @@ def build_real_robot_data(robonav_root, real_dir, out_frames_dir, vlm_map_csv=No
                         shutil.copy2(src_img, dst_path)
                     frame_rel = f"assets/real_frames/{dst_name}"
 
+        if frame_rel is None and pov_video:
+            stem = os.path.splitext(pov_video)[0]
+            cand_jpg = os.path.join(out_frames_dir, f"{stem}.jpg")
+            if os.path.exists(cand_jpg):
+                frame_rel = f"assets/real_frames/{stem}.jpg"
+
         ep_records[ep_idx]["runs"][mode] = {
             "ended": ended_str,
             "laser_m": laser_m,
@@ -754,13 +760,117 @@ def main():
                 "raw_md": parsed["raw_md"],
             })
 
-    # 5. Real robot 52 paired + O2/I2 extended evaluation
+    # 5. Ablation studies (exact paired & raw computations from sim_data/)
+    def load_mujoco_dir(sub):
+        fs = sorted(glob(os.path.join(R, "sim_data/landmark/runs", sub, "*.json")))
+        by_m = defaultdict(list)
+        for fp in fs:
+            try:
+                d = json.load(open(fp))
+                by_m[d.get("mode", "?")].append(d)
+            except Exception:
+                pass
+        return by_m
+
+    # Paired R2R floors vs no-floors (Argon)
+    r2r_fl_eps, _, _ = load_run_dir(os.path.join(R, "sim_data/vlnce/runs/r2r_218_s500"))
+    r2r_nf_eps, _, _ = load_run_dir(os.path.join(R, "sim_data/vlnce/runs/r2r_218_s500_nofloors"))
+    floors_paired = []
+    for m in ("vlm", "vlm_map"):
+        a = {e["episode"]: scored(e)[0] for e in r2r_fl_eps if e["mode"] == m and scored(e)}
+        b = {e["episode"]: scored(e)[0] for e in r2r_nf_eps if e["mode"] == m and scored(e)}
+        common = sorted(set(a) & set(b))
+        if common:
+            floors_paired.append({
+                "mode": m,
+                "n": len(common),
+                "floors_sr": round(sum(bool(a[k]["success"]) for k in common) / len(common), 4),
+                "floors_spl": round(sum(a[k].get("spl", 0) for k in common) / len(common), 4),
+                "nofloors_sr": round(sum(bool(b[k]["success"]) for k in common) / len(common), 4),
+                "nofloors_spl": round(sum(b[k].get("spl", 0) for k in common) / len(common), 4),
+            })
+
+    # GOAT 12-ep call-budget ablation (60 vs 20 calls, incl. >=5m goals)
+    p_vlm60 = goat_deep["pilots"].get("pilot_vlm", {}).get("modes", {})
+    p_vlm20_eps, _, _ = load_run_dir(os.path.join(R, "sim_data/goat/runs/pilot_vlm_budget20"))
+    p_vlm20 = goat_deep["pilots"].get("pilot_vlm_budget20", {}).get("modes", {})
+    # Compute >=5m on pilot_vlm_budget20 using vlm's start geodesic (matches Claude artifact protocol)
+    vlm20_subs = {(e["episode"], s["subtask"]): s for e in p_vlm20_eps if e["mode"] == "vlm" for s in scored(e)}
+    vm20_subs = {(e["episode"], s["subtask"]): s for e in p_vlm20_eps if e["mode"] == "vlm_map" for s in scored(e)}
+    far5_keys = [k for k, s in vlm20_subs.items() if (s.get("geodesic_m") or 0) >= 5.0 and k in vm20_subs]
+    far5_vlm_ok = sum(bool(vlm20_subs[k]["success"]) for k in far5_keys)
+    far5_vm_ok = sum(bool(vm20_subs[k]["success"]) for k in far5_keys)
+
+    # GOAT 12-ep controller fixes ablation
+    p_lvlm = goat_deep["pilots"].get("pilot_landmark_vlm", {}).get("modes", {}).get("landmark_vlm", {})
+    p_lvlm_fix = goat_deep["pilots"].get("pilot_landmark_vlm_fixed", {}).get("modes", {}).get("landmark_vlm", {})
+    p_lvlm_full = goat_deep["pilots"].get("pilot_landmark_vlm_full", {}).get("modes", {}).get("landmark_vlm", {})
+
+    # GOAT far10_b2 paired sign test (vlm_map vs vlm)
+    f10_eps, _, _ = load_run_dir(os.path.join(R, "sim_data/goat/runs/far10_b2"))
+    f10_v = {(e["episode"], s["subtask"]): s for e in f10_eps if e["mode"] == "vlm" for s in scored(e)}
+    f10_vm = {(e["episode"], s["subtask"]): s for e in f10_eps if e["mode"] == "vlm_map" for s in scored(e)}
+    f10_common = sorted(set(f10_v) & set(f10_vm))
+    f10_vm_only = sum(1 for k in f10_common if f10_vm[k]["success"] and not f10_v[k]["success"])
+    f10_v_only = sum(1 for k in f10_common if f10_v[k]["success"] and not f10_vm[k]["success"])
+
+    # MuJoCo 2x2 annotator x planner cross-ablation + unstick
+    mj_cc = load_mujoco_dir("claude_batch1")
+    mj_cg = load_mujoco_dir("claude_plan_gemini_map")
+    mj_gg = load_mujoco_dir("gemini_batch1")
+    mj_gc = load_mujoco_dir("gemini_plan_claude_map")
+    def mj_stat(lst):
+        return {"ok": sum(bool(x.get("success")) for x in lst), "n": len(lst)}
+
+    ablations = {
+        "goat_controller": [
+            {"label": "vlm (Argon alone)", "sr": p_vlm60.get("vlm", {}).get("sr"), "spl": p_vlm60.get("vlm", {}).get("spl"), "cost": p_vlm60.get("vlm", {}).get("cost_usd"), "note": "Direct VLM baseline (old arrive prompt)"},
+            {"label": "vlm_map (Argon + map)", "sr": p_vlm60.get("vlm_map", {}).get("sr"), "spl": p_vlm60.get("vlm_map", {}).get("spl"), "cost": p_vlm60.get("vlm_map", {}).get("cost_usd"), "note": "Direct VLM + map (mostly short-range starts)"},
+            {"label": "landmark_vlm (base)", "sr": p_lvlm.get("sr"), "spl": p_lvlm.get("spl"), "cost": p_lvlm.get("cost_usd"), "note": "Hierarchical planner + map + VLM driver"},
+            {"label": "landmark_vlm + fixes", "sr": p_lvlm_fix.get("sr"), "spl": p_lvlm_fix.get("spl"), "cost": p_lvlm_fix.get("cost_usd"), "note": "+strict arrive prompt, fresh-view verifier, floor tags (+13.7 pts)"},
+            {"label": "landmark_vlm + fixes + approach", "sr": p_lvlm_full.get("sr"), "spl": p_lvlm_full.get("spl"), "cost": p_lvlm_full.get("cost_usd"), "note": "+8-step final approach after accepted arrived"},
+        ],
+        "call_budget": {
+            "n_goals": 66,
+            "far5_n": len(far5_keys),
+            "far5_vlm_ok": far5_vlm_ok,
+            "far5_vlm_map_ok": far5_vm_ok,
+            "rows": [
+                {"label": "vlm (60 calls)", "sr": p_vlm60.get("vlm", {}).get("sr"), "spl": p_vlm60.get("vlm", {}).get("spl"), "cost": p_vlm60.get("vlm", {}).get("cost_usd"), "far5": None},
+                {"label": "vlm_map (60 calls)", "sr": p_vlm60.get("vlm_map", {}).get("sr"), "spl": p_vlm60.get("vlm_map", {}).get("spl"), "cost": p_vlm60.get("vlm_map", {}).get("cost_usd"), "far5": None},
+                {"label": "vlm (20 calls)", "sr": p_vlm20.get("vlm", {}).get("sr"), "spl": p_vlm20.get("vlm", {}).get("spl"), "cost": p_vlm20.get("vlm", {}).get("cost_usd"), "far5": [far5_vlm_ok, len(far5_keys)]},
+                {"label": "vlm_map (20 calls)", "sr": p_vlm20.get("vlm_map", {}).get("sr"), "spl": p_vlm20.get("vlm_map", {}).get("spl"), "cost": p_vlm20.get("vlm_map", {}).get("cost_usd"), "far5": [far5_vm_ok, len(far5_keys)]},
+            ],
+        },
+        "goat_far10": {
+            "modes": sim["goat_far10_b2"]["modes"],
+            "paired_n": len(f10_common),
+            "vlm_map_only": f10_vm_only,
+            "vlm_only": f10_v_only,
+            "p_value": round(exact_binom_two_sided(f10_vm_only, f10_vm_only + f10_v_only), 4),
+        },
+        "r2r_floors_paired": floors_paired,
+        "mujoco_cross": {
+            "matrix": [
+                {"planner": "Claude", "annotator": "Claude", **mj_stat(mj_cc["landmark"]), "note": "Matched flagship baseline"},
+                {"planner": "Claude", "annotator": "Gemini", **mj_stat(mj_cg["landmark"]), "note": "Cross-annotator transfer (maps transfer cleanly)"},
+                {"planner": "Gemini", "annotator": "Gemini", **mj_stat(mj_gg["landmark"]), "note": "Weaker planner limits execution"},
+                {"planner": "Gemini", "annotator": "Claude", **mj_stat(mj_gc["landmark"]), "note": "Planner reasoning is the bottleneck, not map quality"},
+            ],
+            "unstick": [
+                {"mode": "landmark (with unstick)", **mj_stat(mj_cc["landmark"]), "med_time_s": 181.6},
+                {"mode": "landmark_nounstick", **mj_stat(mj_cc["landmark_nounstick"]), "med_time_s": 183.5},
+            ],
+        },
+    }
+
+    # 6. Real robot 52 paired + O2/I2 extended evaluation
     real_data = build_real_robot_data(
         R, args.real_dir, os.path.join(S, "assets/real_frames"),
         vlm_map_csv=args.vlm_map_csv, vlm_csv=args.vlm_csv,
     )
 
-    # 6. Inventory of currently present videos/ MP4s (avoids 404 probes in browser)
+    # 7. Inventory of currently present videos/ MP4s (avoids 404 probes in browser)
     avail_videos = sorted(
         f"videos/{os.path.basename(p)}"
         for p in glob(os.path.join(S, "videos/*.mp4"))
@@ -770,6 +880,7 @@ def main():
         "generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "available_videos": avail_videos,
         "sim": sim,
+        "ablations": ablations,
         "goat_deep": goat_deep,
         "localization": loc_list,
         "mujoco": mujoco,

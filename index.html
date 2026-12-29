@@ -22,6 +22,7 @@
         <a href="#method">Method</a>
         <a href="#real-robot">Real Robot</a>
         <a href="#benchmarks">Sim Benchmarks</a>
+        <a href="#benchmarks" id="nav-ablations">Ablations</a>
         <a href="#demos">Videos</a>
         <a href="#explorer">36-House Explorer</a>
         <a href="#bibtex" id="nav-bibtex">BibTeX</a>
@@ -150,7 +151,7 @@
           End-to-end vision-language navigation (VLN) policies and direct VLM controllers excel at local obstacle avoidance and short-range goal approach, but frequently lose track of global layout on long-horizon multi-room tasks or when operating under narrow real-world camera fields of view. Traditional 3D scene-graph and metric SLAM memories require calibrated depth sensors, accurate camera poses, and substantial storage.
         </p>
         <p style="font-size:1.01rem;color:var(--fg-soft)">
-          We show that a <strong>compact, coordinate-free text landmark map</strong> (<code>landmark_map.md</code>)—compiled once by a VLM from a single uncalibrated RGB walkthrough video with no coordinates, depth, or room labels (~$0.33/house)—substantially improves long-horizon visual navigation across <strong>both local VLN drivers and direct VLM planners</strong>. Across 36 unseen HM3D houses in GOAT-Bench (360 lifelong episodes, 1,847 text goals), pairing LightNav-0 with our landmark planner raises success from <strong>50.5% to 59.3%</strong> and SPL by <strong>+62% relative</strong> (0.216 → 0.349, <em>p</em> ≈ 3.5×10<sup>−10</sup>). On MP3D ObjectNav (0.1 m threshold), the map lifts VLM success from <strong>34.9% to 51.8%</strong> (+16.9 pts). On R2R-CE, gains transfer across distinct local policies—both <strong>LightNav-0</strong> (+10.9 pts paired) and <strong>InternVLA-N1</strong> (+4.7 pts paired; +28.5 pts on 15–20 m routes)—while on RxR-CE 12 m+ routes, the map delivers up to +12.5 pts under tight 2× time budgets and reaches <strong>95.7%</strong> (22/23) on 20 m+ routes with a frontier VLM. Finally, via a zero-code-change 6-command ZeroMQ environment interface on an RGB-only <strong>myAGV + Jetson AGX Thor</strong> robot (52.5° HFOV camera at 0.33 m, no LiDAR; 52 paired trials from 3.4–26.1 m), our landmark map lifts real-world success at 1.5 m from <strong>23.1% to 61.5%</strong> (and <strong>0.0% → 61.5%</strong> vs. LightNav-0 zeroshot, <em>p</em> = 0.0078) while reducing average steps by <strong>27%</strong>.
+          We show that a <strong>compact, coordinate-free text landmark map</strong> (<code>landmark_map.md</code>)—compiled once by a VLM from a single uncalibrated RGB walkthrough video with no coordinates, depth, or room labels (~$0.33/house)—substantially improves long-horizon visual navigation across <strong>both local VLN drivers and direct VLM planners</strong>. Across 36 unseen HM3D houses in GOAT-Bench (360 lifelong episodes, 1,847 text goals), pairing LightNav-0 with our landmark planner raises success from <strong>50.5% to 59.3%</strong> and SPL by <strong>+62% relative</strong> (0.216 → 0.349, <em>p</em> ≈ 3.5×10<sup>−10</sup>). On MP3D ObjectNav (0.1 m threshold), the map lifts VLM success from <strong>37.5% to 52.9%</strong> (+15.4 pts, n=104 paired). On R2R-CE, gains transfer across distinct local policies—both <strong>LightNav-0</strong> (+10.9 pts paired) and <strong>InternVLA-N1</strong> (+5.1 pts paired across all 218/218 routes; +25.0 pts on 15–20 m routes)—while on RxR-CE 12 m+ routes, the map delivers up to +12.5 pts under tight 2× time budgets and reaches <strong>95.7%</strong> (22/23) on 20 m+ routes with a frontier VLM. Finally, via a zero-code-change 6-command ZeroMQ environment interface on an RGB-only <strong>myAGV + Jetson AGX Thor</strong> robot (52.5° HFOV camera at 0.33 m, no LiDAR; 52 paired trials from 3.4–26.1 m), our landmark map lifts real-world success at 1.5 m from <strong>23.1% to 61.5%</strong> (and <strong>0.0% → 61.5%</strong> vs. LightNav-0 zeroshot, <em>p</em> = 0.0078) while reducing average steps by <strong>27%</strong>.
         </p>
       </div>
     </div>
@@ -250,7 +251,7 @@
         <span class="eyebrow">Physical Robot Experiments · 68 Completed Trials (52 Paired O1/I1 + 16 O2/I2 · RGB-Only, No LiDAR)</span>
         <h2>Zero-Code Sim-to-Real Transfer on myAGV + Jetson AGX Thor</h2>
         <p class="lede">
-          We evaluated 13 paired multi-room routes (<code>O1 + I1</code>, 3.4 m – 26.1 m across 8 connected building zones) × 4 modes = <strong>52 matched physical trials</strong>, plus <strong>14 additional <code>O2 + I2</code> routes</strong> completing all <strong>27/27 routes for <code>vlm_map</code></strong> (63.0% SR@1.5 m, 85.2% goal-in-view). All trials use a single frozen 39-landmark map built from one chest-height smartphone walkthrough and a 52.5° HFOV RGB camera at 0.33 m—no LiDAR is fed to any navigation policy.
+          We evaluated 13 paired multi-room routes (<code>O1 + I1</code>, 3.4 m – 26.1 m across 8 connected building zones) × 4 modes = <strong>52 matched physical trials</strong>, plus <strong>14 additional <code>O2 + I2</code> routes with live robot-POV videos</strong> completing all <strong>27/27 routes for <code>vlm_map</code></strong> (63.0% SR@1.5 m, 85.2% goal-in-view). All trials use a single frozen 39-landmark map built from one chest-height smartphone walkthrough and a 52.5° HFOV RGB camera at 0.33 m—no LiDAR is fed to any navigation policy.
         </p>
       </div>
 
@@ -341,8 +342,15 @@
           <div class="xbar">
             <button type="button" data-real-chain="O1" aria-pressed="false">O1 (7 · 4 modes)</button>
             <button type="button" data-real-chain="I1" aria-pressed="true">I1 (6 · 4 modes)</button>
-            <button type="button" data-real-chain="O2" aria-pressed="false">O2 (7 · 12/23–28)</button>
-            <button type="button" data-real-chain="I2" aria-pressed="false">I2 (7 · 12/23–28)</button>
+            <button type="button" data-real-chain="O2" aria-pressed="false">O2 (7 · POV videos)</button>
+            <button type="button" data-real-chain="I2" aria-pressed="false">I2 (7 · POV videos)</button>
+            <div class="speed-group" id="real-speed-group" role="group" aria-label="Real-robot video speed" hidden>
+              <span>POV speed</span>
+              <button type="button" data-real-r="1" aria-pressed="false">1×</button>
+              <button type="button" data-real-r="4" aria-pressed="true">4×</button>
+              <button type="button" data-real-r="8" aria-pressed="false">8×</button>
+              <button type="button" data-real-r="16" aria-pressed="false">16×</button>
+            </div>
           </div>
         </div>
 
@@ -377,16 +385,17 @@
         <span class="eyebrow">Simulation Benchmarks · Updated Live from Cloudtop</span>
         <h2>Evaluations Across 5 Benchmarks, 2 Local Drivers, and 3 VLM Tiers</h2>
         <p class="lede">
-          Switch tabs to inspect cross-benchmark summary gains, driver generalization (<code>LightNav-0</code> vs. <code>InternVLA-N1</code>), planner-tier scaling &amp; photo-lookup ablations, our full GOAT-Bench failure taxonomy, and kidnapped-robot localization.
+          Switch tabs to inspect cross-benchmark summary gains, driver generalization (<code>LightNav-0</code> vs. <code>InternVLA-N1</code>), planner-tier scaling, our full GOAT-Bench failure taxonomy, controlled ablation studies, and kidnapped-robot localization.
         </p>
       </div>
 
       <div class="tabs" role="tablist" aria-label="Benchmark sections">
         <button type="button" class="tab-btn" role="tab" data-sim-tab="overview" aria-selected="true">1. Overview</button>
-        <button type="button" class="tab-btn" role="tab" data-sim-tab="drivers" aria-selected="false">2. Driver Axis (LightNav-0 &amp; InternVLA-N1)</button>
-        <button type="button" class="tab-btn" role="tab" data-sim-tab="planners" aria-selected="false">3. ObjectNav, RxR &amp; Planner Scaling</button>
-        <button type="button" class="tab-btn" role="tab" data-sim-tab="goat" aria-selected="false">4. GOAT-Bench Deep Dive &amp; Failures</button>
-        <button type="button" class="tab-btn" role="tab" data-sim-tab="loc" aria-selected="false">5. Localization &amp; MuJoCo</button>
+        <button type="button" class="tab-btn" role="tab" data-sim-tab="drivers" aria-selected="false">2. Driver Axis</button>
+        <button type="button" class="tab-btn" role="tab" data-sim-tab="planners" aria-selected="false">3. ObjectNav, RxR &amp; Planners</button>
+        <button type="button" class="tab-btn" role="tab" data-sim-tab="goat" aria-selected="false">4. GOAT-Bench &amp; Failures</button>
+        <button type="button" class="tab-btn" role="tab" data-sim-tab="ablations" aria-selected="false">5. Ablation Studies</button>
+        <button type="button" class="tab-btn" role="tab" data-sim-tab="loc" aria-selected="false">6. Localization &amp; MuJoCo</button>
       </div>
 
       <!-- TAB 1: Overview -->
@@ -425,14 +434,26 @@
         </p>
         <div class="grid-2">
           <figure class="card">
-            <h3>LightNav-0 by Route Distance (R2R-CE 218)</h3>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem">
+              <h3>LightNav-0 by Route Distance (R2R-CE 218)</h3>
+              <div class="legend" style="gap:0.65rem">
+                <span class="key"><span class="sw" style="background:var(--zs)"></span>Zeroshot</span>
+                <span class="key"><span class="sw" style="background:var(--lm)"></span>+ Map</span>
+              </div>
+            </div>
             <div class="chart" id="chart-driver-lightnav"></div>
             <figcaption>Paired overall (n=138): <strong>73.9%</strong> vs. <strong>63.0%</strong> (+10.9 pts). On 10–15 m routes, success jumps from 56.2% → 78.9% (+22.7 pts).</figcaption>
           </figure>
           <figure class="card">
-            <h3>InternVLA-N1 by Route Distance (R2R-CE 218)</h3>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem">
+              <h3>InternVLA-N1 by Route Distance (R2R-CE 218)</h3>
+              <div class="legend" style="gap:0.65rem">
+                <span class="key"><span class="sw" style="background:var(--zs)"></span>Zeroshot</span>
+                <span class="key"><span class="sw" style="background:var(--lm)"></span>+ Map</span>
+              </div>
+            </div>
             <div class="chart" id="chart-driver-internvla"></div>
-            <figcaption>Paired overall (n=213): <strong>64.8%</strong> vs. <strong>60.1%</strong> (+4.7 pts). Gains concentrate on long routes: +10.9 pts on 10–15 m and <strong>+28.5 pts</strong> on 15–20 m (42.9% → 71.4%).</figcaption>
+            <figcaption>Paired overall (n=218/218 complete): <strong>64.7%</strong> vs. <strong>59.6%</strong> (+5.1 pts). Gains concentrate on long routes: +14.6 pts on 10–15 m (54.2% → 68.8%) and <strong>+25.0 pts</strong> on 15–20 m (50.0% → 75.0%).</figcaption>
           </figure>
         </div>
         <div class="card">
@@ -456,9 +477,15 @@
               <h3>MP3D ObjectNav (0.1 m) · Text vs. Photo Map</h3>
               <span class="badge lm">Neon · Paired</span>
             </div>
+            <div class="legend" style="gap:0.6rem">
+              <span class="key"><span class="sw" style="background:var(--zs)"></span>vlm</span>
+              <span class="key"><span class="sw" style="background:var(--photo)"></span>vlm_map_photo</span>
+              <span class="key"><span class="sw" style="background:var(--vlm)"></span>vlm_map</span>
+              <span class="key"><span class="sw" style="background:var(--lm)"></span>landmark_vlm</span>
+            </div>
             <div class="chart" id="chart-mp3d-objnav"></div>
             <figcaption>
-              On strict 0.1 m open-search ObjectNav, both text-map modes dominate mapless <code>vlm</code> (<strong>51.8%</strong> <code>landmark_vlm</code> and <strong>45.8%</strong> <code>vlm_map</code> vs. <strong>34.9%</strong> <code>vlm</code>; median final distance drops from <strong>4.57 m → 0.07 m</strong>). Adding on-demand walkthrough photo lookup (<code>vlm_map_photo</code>, 42.2%) does not beat the compact text-only map.
+              On strict 0.1 m open-search ObjectNav (n=104 paired so far), both text-map modes dominate mapless <code>vlm</code> (<strong>52.9%</strong> <code>landmark_vlm</code> and <strong>49.0%</strong> <code>vlm_map</code> vs. <strong>37.5%</strong> <code>vlm</code>). Adding on-demand walkthrough photo lookup (<code>vlm_map_photo</code>, 45.2%) does not beat the compact text-only map.
             </figcaption>
           </figure>
 
@@ -467,9 +494,14 @@
               <h3>RxR-CE 12 m+ · Budget &amp; Distance Scaling</h3>
               <span class="badge good">120/120 Complete</span>
             </div>
+            <div class="legend" style="gap:0.65rem">
+              <span class="key"><span class="sw" style="background:var(--zs)"></span>vlm</span>
+              <span class="key"><span class="sw" style="background:var(--lm)"></span>vlm_map</span>
+              <span class="key"><span class="sw" style="background:var(--lvlm)"></span>landmark_vlm</span>
+            </div>
             <div class="chart" id="chart-rxr-planners"></div>
             <figcaption>
-              Under tight 2× time budgets, the map helps both Argon (<strong>62.5% vs. 50.0%</strong>, +12.5 pts, <em>p</em> ≈ 0.02) and Neon (<strong>72.5% vs. 65.8%</strong>, +6.7 pts). Even with a generous 500-step budget where Neon alone scores 84.2%, <code>vlm_map</code> reaches <strong>95.7% (22/23)</strong> on the longest 20 m+ routes (vs. 87.0%).
+              Under tight 2× time budgets, the map helps both Argon (<strong>62.5% vs. 50.0%</strong>, +12.5 pts, <em>p</em> ≈ 0.02) and Neon (<strong>72.5% vs. 65.8%</strong>, +6.7 pts). Even on the generous 500-step budget where Neon alone scores 84.2%, <code>vlm_map</code> hits <strong>95.7% (22/23)</strong> on the longest 20 m+ routes (vs. 87.0%). Early Hydrogen runs (n=36 paired) also gain <strong>+8.3 pts</strong> from the map (63.9% vs. 55.6%).
             </figcaption>
           </figure>
         </div>
@@ -485,7 +517,7 @@
             </table>
           </div>
           <p class="small muted">
-            Takeaway: On R2R-CE (short–medium turn-by-turn routes, median ~8 m), stronger VLM planners already follow step-by-step instructions well, so direct map gains are modest (+2 to +4 pts), whereas on open-search tasks (GOAT-Bench, MP3D ObjectNav, Real Robot) and 20 m+ routes, the landmark map is decisive.
+            Takeaway: On R2R-CE (short–medium turn-by-turn routes, median ~8 m), stronger VLM planners already follow step-by-step instructions well, so direct map gains are modest (up to +4.3 pts on Argon; roughly flat on Hydrogen), whereas on open-search tasks (GOAT-Bench, MP3D ObjectNav, Real Robot) and 20 m+ routes, the landmark map is decisive.
           </p>
         </div>
       </div>
@@ -575,7 +607,144 @@
         </div>
       </div>
 
-      <!-- TAB 5: Kidnapped-Robot Localization & MuJoCo -->
+      <!-- TAB 5: Dedicated Ablation Studies -->
+      <div class="tab-panel" data-sim-panel="ablations" hidden>
+        <p class="lede small">
+          Controlled ablations isolating <em>why</em> and <em>when</em> the text landmark map works: controller stopping/verification fixes, VLM call &amp; step budgets, floor-tag metadata, text vs. photo lookup, and map-annotator vs. planner strength.
+        </p>
+
+        <!-- Row 1: GOAT Controller Fixes + Call Budget -->
+        <div class="grid-2">
+          <figure class="card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem">
+              <h3>A. Controller &amp; Arrival Fixes (GOAT 12-ep Pilot)</h3>
+              <div class="legend" style="gap:0.65rem">
+                <span class="key"><span class="sw" style="background:var(--lm)"></span>SR</span>
+                <span class="key"><span class="sw" style="background:var(--vlm)"></span>SPL</span>
+                <span class="badge lm">66 text goals</span>
+              </div>
+            </div>
+            <div class="chart" id="chart-abl-controller"></div>
+            <div class="tbl-wrap compact-tbl">
+              <table>
+                <thead><tr><th>Variant</th><th class="num">SR</th><th class="num">SPL</th><th class="num">Cost</th></tr></thead>
+                <tbody id="tbl-abl-controller"></tbody>
+              </table>
+            </div>
+            <figcaption>
+              Adding three targeted fixes—a stricter stop prompt, a fresh-view arrival verifier (rejecting 8/59 false stops), and floor tags—lifts <code>landmark_vlm</code> by <strong>+13.7 pts</strong> (53.0% → 66.7%). Adding an extra 8-step final approach helps under 2 m but slightly lowers overall SR (62.1%) when triggered at the wrong object.
+            </figcaption>
+          </figure>
+
+          <div style="display:grid;gap:1rem;align-content:start">
+            <div class="card">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem">
+                <h3>B. Call-Budget Ablation (60 vs. 20 VLM Calls)</h3>
+                <span class="badge good">2× on ≥5 m goals</span>
+              </div>
+              <div class="tbl-wrap compact-tbl">
+                <table>
+                  <thead><tr><th>Mode &amp; Budget</th><th class="num">SR</th><th class="num">SPL</th><th class="num">Goals ≥5 m</th><th class="num">Cost</th></tr></thead>
+                  <tbody id="tbl-abl-budget"></tbody>
+                </table>
+              </div>
+              <p class="small muted">
+                When exploration is abundant (60 calls) on mostly short starts, <code>vlm</code> and <code>vlm_map</code> are close. Cutting to <strong>20 calls</strong> ties overall SR (62.1%) while <strong><code>vlm_map</code> doubles success on far goals ≥5 m (8/14 vs. 4/14)</strong> and boosts SPL (0.467 vs. 0.428).
+              </p>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem">
+                <h3>C. Paired Floor-Tag Ablation (R2R-CE 218, Argon)</h3>
+                <span class="badge warn">Exact paired subset</span>
+              </div>
+              <div class="tbl-wrap compact-tbl">
+                <table>
+                  <thead><tr><th>Mode</th><th class="num">n</th><th class="num">With <code>--floors</code></th><th class="num">No Floors</th><th class="num">Δ (Floors − No)</th></tr></thead>
+                  <tbody id="tbl-abl-floors"></tbody>
+                </table>
+              </div>
+              <p class="small muted">
+                Computed strictly on the shared episodes completed in both runs. On R2R-CE, removing floor tags does not hurt (and slightly improves) both <code>vlm</code> and <code>vlm_map</code>—suggesting floor tags help multi-floor open search (GOAT) more than explicit turn-by-turn VLN instructions.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: GOAT 10m+ Tight Budget + Text vs Photo -->
+        <div class="grid-2">
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem">
+              <h3>D. GOAT 10 m+ Long-Horizon @ 2× Budget (<code>far10_b2</code>)</h3>
+              <span class="badge lm">0.25 m radius</span>
+            </div>
+            <div class="tbl-wrap compact-tbl">
+              <table>
+                <thead><tr><th>Mode</th><th class="num">n</th><th class="num">SR</th><th class="num">SPL</th><th class="num">Med. Dist</th><th class="num">Cost</th></tr></thead>
+                <tbody id="tbl-abl-far10"></tbody>
+              </table>
+            </div>
+            <p class="small muted" id="note-abl-far10"></p>
+          </div>
+
+          <figure class="card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem">
+              <h3>E. Map Modality: Text vs. Walkthrough Photos (MP3D)</h3>
+              <span class="badge good" id="badge-abl-photo">Paired</span>
+            </div>
+            <div class="tbl-wrap compact-tbl">
+              <table>
+                <thead><tr><th>Mode</th><th class="num">Paired n</th><th class="num">SR (0.1 m)</th><th class="num">SPL</th><th class="num">Med. Dist</th></tr></thead>
+                <tbody id="tbl-abl-photo"></tbody>
+              </table>
+            </div>
+            <figcaption>
+              On-demand retrieval of stored walkthrough photos (<code>vlm_map_photo</code>) beats mapless <code>vlm</code>, but does <em>not</em> outperform the compact text-only <code>landmark_map.md</code> (<code>vlm_map</code> and <code>landmark_vlm</code>).
+            </figcaption>
+          </figure>
+        </div>
+
+        <!-- Row 3: MuJoCo 2x2 Annotator x Planner Cross-Ablation + Unstick -->
+        <div class="grid-2">
+          <figure class="card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.4rem">
+              <h3>F. Map-Annotator × Planner Cross-Ablation (MuJoCo)</h3>
+              <span class="badge lm">2×2 Transfer Matrix</span>
+            </div>
+            <div class="chart" id="chart-abl-cross"></div>
+            <figcaption>
+              Swapping a Claude-annotated map for a Gemini-annotated map keeps Claude's planner nearly unchanged (<strong>8/12 → 7/12</strong>). Conversely, giving Gemini a Claude-annotated map drops to <strong>0/7</strong>. <strong>Planner reasoning—not map annotation—is the primary bottleneck</strong>, so cheaper annotators transfer cleanly.
+            </figcaption>
+          </figure>
+
+          <div style="display:grid;gap:1rem;align-content:start">
+            <div class="card">
+              <h3>Cross-Ablation &amp; Unstick Recovery (<code>val_2</code>)</h3>
+              <div class="tbl-wrap compact-tbl">
+                <table>
+                  <thead><tr><th>Planner</th><th>Map Annotator</th><th class="num">Success</th><th>Takeaway</th></tr></thead>
+                  <tbody id="tbl-abl-cross"></tbody>
+                </table>
+              </div>
+              <div class="tbl-wrap compact-tbl">
+                <table>
+                  <thead><tr><th>Unstick Recovery Mode</th><th class="num">Success</th><th class="num">Med. Time</th></tr></thead>
+                  <tbody id="tbl-abl-unstick"></tbody>
+                </table>
+              </div>
+              <p class="small muted">Unstick recovery adds +1/12 (8/12 vs. 7/12); even without unstick, the planner recovers from stalls by re-planning in 3 episodes.</p>
+            </div>
+
+            <div class="card" style="background:var(--bg-alt);padding:0.9rem 1.05rem">
+              <p class="small muted">
+                <strong>Methodological note on pilot variance:</strong> On the 12-episode (66-goal) GOAT pilot, a repeated clean run (<code>pilot_noise</code>, originally intended for actuation noise before fixing scene-reset bug <code>f70b137</code>) shifted <code>vlm</code> 74.2% → 69.7% and <code>landmark_vlm</code> 53.0% → 66.7%. Small single-seed pilot differences (&lt;15 pts) fall within run-to-run variance, which is why our primary claims rely on larger paired suites (GOAT 1,847 goals, R2R 218, RxR 120, MP3D ObjectNav, and 52 paired real-robot trials).
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: Kidnapped-Robot Localization & MuJoCo -->
       <div class="tab-panel" data-sim-panel="loc" hidden>
         <div class="grid-2">
           <figure class="card">
@@ -617,11 +786,18 @@
         <div class="section-head" style="margin-bottom:0">
           <span class="eyebrow">Qualitative Showcase</span>
           <h2>Walkthrough Tours &amp; Robot Rollout Videos</h2>
-          <p class="lede">All 36 HM3D walkthrough tours are live below; physical robot and MuJoCo rollout slots automatically play once MP4s are dropped into <code>videos/</code>.</p>
+          <p class="lede">Featured zero-intervention <code>myAGV</code> POV rollouts (all 14 <code>O2 + I2</code> videos are also playable in the <a href="#real-robot">Real Robot Inspector</a> above) and HM3D walkthrough tours. Real-robot clips are recorded at 5 fps real time and default to 4× playback.</p>
         </div>
         <div class="xbar">
-          <button type="button" data-vid-tab="sim" aria-pressed="true">Habitat &amp; Sim Demos</button>
-          <button type="button" data-vid-tab="real" aria-pressed="false">Real Robot Rollouts (myAGV)</button>
+          <button type="button" data-vid-tab="real" aria-pressed="true">Real Robot Rollouts (myAGV)</button>
+          <button type="button" data-vid-tab="sim" aria-pressed="false">Habitat &amp; Sim Demos</button>
+          <div class="speed-group" id="vid-speed-group" role="group" aria-label="Gallery playback speed">
+            <span>Speed</span>
+            <button type="button" data-vr="1" aria-pressed="false">1×</button>
+            <button type="button" data-vr="4" aria-pressed="true">4×</button>
+            <button type="button" data-vr="8" aria-pressed="false">8×</button>
+            <button type="button" data-vr="16" aria-pressed="false">16×</button>
+          </div>
         </div>
       </div>
       <div class="grid-2" id="video-gallery-grid"></div>
