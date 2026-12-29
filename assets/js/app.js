@@ -26,10 +26,11 @@
   const themeBtn = document.getElementById("theme-toggle");
   function setTheme(t) {
     root.setAttribute("data-theme", t);
-    localStorage.setItem("robonav-theme", t);
+    try { localStorage.setItem("robonav-theme", t); } catch (_) {}
     if (themeBtn) themeBtn.textContent = t === "dark" ? "☀ Light" : "☾ Dark";
   }
-  const savedTheme = localStorage.getItem("robonav-theme");
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("robonav-theme"); } catch (_) {}
   setTheme(savedTheme || "light");
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
@@ -102,10 +103,11 @@
     const copyBtn = document.getElementById("copy-bibtex");
     if (copyBtn) {
       copyBtn.addEventListener("click", () => {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) return;
         navigator.clipboard.writeText(bibEl.textContent).then(() => {
           copyBtn.textContent = "Copied ✓";
           setTimeout(() => (copyBtn.textContent = "Copy"), 1600);
-        });
+        }).catch(() => {});
       });
     }
 
