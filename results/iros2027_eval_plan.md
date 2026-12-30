@@ -1,6 +1,6 @@
 # `robo-nav` → IROS 2027: Models, Benchmarks, and `myAGV` Real-Robot Plan
 
-> **Timeline & Deadline** *(Last updated: **2026-12-11**)*
+> **Timeline & Deadline** *(Last updated: **2026-12-30** — see also [`docs/sim_handoff.md`](../docs/sim_handoff.md) for the live resume/storage handoff guide)*
 > - **IROS 2027 submission deadline**: Reported as **March 1, 2027** (~11.5 weeks from Dec 11, 2026 — *verify on `2027.ieee-iros.org`*).
 > - **Verification rule**: Baseline numbers below come from the `LightNav-0` docs/README unless marked **`(verify)`** (from 2025–2026 search notes — confirm paper + public weights/code before relying on them).
 
@@ -109,15 +109,26 @@ To make that claim reviewer-proof, experiments separate two orthogonal axes plus
 
 *(Unverified search hits — do not adopt without checking paper/code: `VLNVerse`, `EmbodiedBench / EB-Navigation`, `NaviTrace`, `CoNavBench`.)*
 
-### Current Run Snapshot (`2026-12-11`, `bridgetliugpu`)
+### Current Run Snapshot (`2026-12-30 ~00:48 UTC`)
+
+*(Full live lane commands, setup, and storage details are in [`docs/sim_handoff.md`](../docs/sim_handoff.md).)*
 
 | Run Directory | Status | Mode | Done / Target | SR | SPL | Cost | Notes |
 | :--- | :--- | :--- | :---: | :---: | :---: | ---: | :--- |
+| `sim_data/vlnce/runs/r2r_full_zeroshot` | **Done** (Dec 22) | `zeroshot` | **1,839 / 1,839** | **66.3%** | **0.620** | $0.00 | Full `val_unseen`, 500 steps (LightNav-0) |
+| `sim_data/vlnce/runs/r2r_218_s500_internvla` | **Done** (Dec 29) | `landmark` / `zeroshot` | **218 / 218** each | **64.7%** / 59.6% | 0.372 / 0.528 | $84.77 | InternVLA-N1-DualVLN + `gemini-4-neon`, 500 steps |
+| `sim_data/vlnce/runs/r2r_218_s500_hydrogen` | **Done** (Dec 29) | `vlm` / `vlm_map` / `landmark_vlm` | **218 / 218** each | 68.8% / 67.9% / 67.9% | 0.609 / 0.601 / 0.496 | $259.07 | `gemini-4-hydrogen`, 500 steps |
+| `sim_data/vlnce/runs/rxr12_s500_neon` | **Done** (Dec 29) | `vlm` / `vlm_map` / `landmark_vlm` | **120 / 120** each | 84.2% / 80.0% / 78.3% | 0.690 / 0.681 / 0.600 | $344.71 | `gemini-4-neon`, 500 steps |
+| `sim_data/vlnce/runs/r2r_218_s500_neon` | **Running** (L2) | `vlm` / `vlm_map` / `landmark_vlm` | 76 / 76 / 71 of 218 | 81.6% / 81.6% / 73.2% | 0.705 / 0.687 / 0.552 | $161.61 | 223/654 done (0 err) |
+| `sim_data/vlnce/runs/rxr12_s500_hydrogen` | **Running** (L3) | `vlm_map` / `landmark_vlm` / `vlm` | 79 / 80 / 82 of 120 | 77.2% / 73.8% / 67.1% | 0.612 / 0.507 / 0.543 | $158.24 | 241/360 done (+11 err, auto-retried on resume) |
+| `sim_data/objectnav_mp3d/runs/mp3d_220_s500_neon` | **Running** (L4) | `landmark_vlm` / `vlm_map` / `vlm_map_photo` / `vlm` | 125 / 129 / 129 / 129 of 220 | 51.2% / 47.7% / 43.1% / 35.4% | 0.326 / 0.332 / 0.301 / 0.241 | $490.02 | 511/880 done (+1 err) |
+| `sim_data/vlnce/runs/r2r_218_s500_nofloors` | **Running** (L5) | `vlm_map` / `vlm` / `landmark_vlm` | 67 / 66 / 64 of 218 | 86.6% / 86.4% / 78.1% | 0.679 / 0.684 / 0.561 | $160.43 | `gemini-4-argon` (`--floors` off); 197/654 done (+2 err) |
+| `sim_data/vlnce/runs/r2r_218_s500_lightnav_argon` | **Running** (L1) | `landmark` | 7 / 218 (+1 err) | — | — | $5.33 | LightNav-0 + `gemini-4-argon`; slow single-client GPU run |
+| `sim_data/mp3d_lookalike/runs/lookalike60_neon` | **Running** (L6) | `vlm_map` / `vlm_map_photo` / `landmark_vlm` / `landmark_vlm_photo` | 18 / 18 / 17 / 18 of 60 | 66.7% / 72.2% / 70.6% / 77.8% | 0.553 / 0.587 / 0.542 / 0.571 | $38.12 | 71/240 done; paired `landmark_vlm_photo` 82.4% vs 70.6% (`n=17`) |
 | `sim_data/vlnce/runs/r2r_218_s500` | **Partial** (`zeroshot` done Dec 11) | `vlm_map` | 139 / 218 (+1 err) | 77.7% | 0.638 | $39.41 | 500 steps, `--floors`; `ep1078` hit `max_output_tokens`; 79 left |
 | | | `vlm` | 139 / 218 | 72.7% | 0.622 | $19.54 | Stalled in `Z6MFQCViBuw` (`ep 1237`); 79 left |
 | | | `landmark` | 172 / 218 | 68.6% | 0.465 | $17.32 | Cut off mid-`ep 1431` (`pLe4wQe7qrG`) at Nov 25 04:15 shutdown; 46 left |
 | | | `zeroshot` | **218 / 218** | **62.8%** | **0.575** | $0.00 | Done Dec 11 (11/11 scenes; 60.2% / 0.592 @ 2×, `n=206` finite-geo) |
-| `sim_data/vlnce/runs/r2r_full_zeroshot` | **Running** (Dec 11 22:33 UTC) | `zeroshot` | in progress / 1,839 | — | — | $0.00 | Full `val_unseen`, 500 steps (~6.5–8.8 h on 1× A100) |
 | `sim_data/vlnce/runs/rxr12_b2` | **Done** (Nov 24) | `zeroshot` | 120 / 120 | 65.0% *(49.2% @2×)* | 0.572 *(0.476 @2×)* | $0.00 | Ran @ 500 steps (rescored @ 2× via `goal_report.py`) |
 | | | `vlm_map` | 120 / 120 | 62.5% | 0.533 | $44.57 | 2× budget (97–284 steps; 60/120 `step_limit`) |
 | | | `vlm` | 120 / 120 | 50.0% | 0.434 | $19.67 | 2× budget (53/120 `step_limit`) |
