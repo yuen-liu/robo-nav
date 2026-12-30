@@ -126,9 +126,11 @@ def client():
         from google import genai
         from google.genai import types
         # Gemini sheds load with 503s; retry with backoff instead of failing the episode.
+        # Bound each HTTP attempt so a hung request never stalls a shared env barrier for hours.
+        timeout_ms = int(os.environ.get("ROBO_NAV_GEMINI_TIMEOUT_MS", "180000"))
         retry = types.HttpRetryOptions(attempts=10, initial_delay=2.0, max_delay=30.0,
                                        http_status_codes=[429, 500, 503, 504])
-        return genai.Client(http_options=types.HttpOptions(retry_options=retry))
+        return genai.Client(http_options=types.HttpOptions(timeout=timeout_ms, retry_options=retry))
     import anthropic
     return anthropic.Anthropic()
 
@@ -199,9 +201,11 @@ def _ask_json_gemini(cl, content: List[dict], schema: dict, system, max_tokens: 
     from google.genai import types
     if isinstance(system, list):
         system = "\n\n".join(b["text"] for b in system)
+    # Gemini 4 counts thinking tokens against max_output_tokens; 16k occasionally truncates Argon.
+    max_out = max(max_tokens, int(os.environ.get("ROBO_NAV_GEMINI_MAX_OUTPUT_TOKENS", "32768")))
     config = types.GenerateContentConfig(
         system_instruction=system or None,
-        max_output_tokens=max_tokens,
+        max_output_tokens=max_out,
         response_mime_type="application/json",
         response_json_schema=schema,
         thinking_config=types.ThinkingConfig(thinking_level=GEMINI_THINKING.get(effort, effort)),

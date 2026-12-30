@@ -19,6 +19,7 @@ Modes:
   landmark_vlm  as landmark, but the VLM drives each instruction with coarse moves instead of LightNav-0
   vlm        the VLM alone: camera views in, 'forward x m' / 'turn y deg' out, no map, no LightNav
   vlm_map    as vlm, plus the scene's landmark map
+  vlm_map_photo  as vlm_map, plus on-demand `view_landmark` lookup of stored walkthrough photos
 
 Step budget is policy steps (sim time), so planner API latency never costs the robot anything.
 
@@ -36,9 +37,10 @@ from typing import Dict, List, Optional
 
 import numpy as np
 
-from robo_nav.claude import ask_json, client as make_client, image_block, obj_schema, print_cost, usage_summary
+from robo_nav.claude import ask_json, client as make_client, image_block, model_name, obj_schema, print_cost, usage_summary
 from robo_nav.habitat.floors import annotate_map_md, describe_floor
-from robo_nav.landmark.planner import ARRIVE, PLAN_SCHEMA, fov_note, planner_system
+from robo_nav.landmark.photos import LandmarkPhotoStore
+from robo_nav.landmark.planner import ARRIVE, PLAN_PHOTO_SCHEMA, PLAN_SCHEMA, fov_note, planner_system
 
 CAMERA = "about 0.9 m above the floor"
 SPIN_OUT_MIN_LIN = 0.025  # m/s; below this a policy step is "no forward motion" (goat_env's STOP threshold)
@@ -72,9 +74,17 @@ DIRECT_SCHEMA = obj_schema({
     "amount": {"type": "number", "description": "meters for forward (0.25 to 3), degrees for turn (+ = left), 0 otherwise"},
 })
 
+DIRECT_PHOTO_SCHEMA = obj_schema({
+    "observation": {"type": "string", "description": "what the robot camera shows right now"},
+    "where_am_i": {"type": "string", "description": "position relative to landmarks seen so far (or in the map), or 'unsure'"},
+    "action": {"type": "string", "enum": ["forward", "turn", "look_around", "view_landmark", "stop", "give_up"]},
+    "amount": {"type": "number", "description": "meters for forward (0.25 to 3), degrees for turn (+ = left), 0 otherwise"},
+    "landmark": {"type": "string", "description": "exact landmark name from the map whose stored photo you want to inspect ('' unless action is view_landmark)"},
+})
+
 
 def direct_system(map_md: Optional[str], arrive: str = "old", camera: str = CAMERA,
-                  hfov_deg: float = 120.0, n_views: int = 8) -> List[dict]:
+                  hfov_deg: float = 120.0, n_views: int = 8, with_photos: bool = False) -> List[dict]:
     """System prompt for the VLM-only modes; arrival wording matches planner_system for a fair comparison."""
     vn = _VIEW_WORDS.get(n_views, str(n_views))
     step_deg = f"{360.0 / n_views:g}"
@@ -88,6 +98,14 @@ def direct_system(map_md: Optional[str], arrive: str = "old", camera: str = CAME
         "(counter-clockwise), negative = right, up to 180. Then you see a new camera view.\n\n"
         f"Use 'look_around' to get {vn} views ({step_deg} degrees apart) when you cannot tell where the robot is, "
         f"'stop' only when {ARRIVE[arrive]}, and 'give_up' only if the goal cannot be found.")
+    if with_photos:
+        text += (
+            "\n\nEach landmark in the map also has a stored reference photo from the walkthrough tour. "
+            "Use action 'view_landmark' with `landmark` set to an exact landmark name from the map (and `amount: 0`) "
+            "to inspect its stored photo -- this costs zero robot steps. Use it when you want to see what a landmark "
+            "or goal area looks like, disambiguate where you are, or compare against a nearby object before calling "
+            "'stop' so you do not stop at a lookalike."
+        )
     if map_md:
         text += "\n\n# Landmark map\n\n" + map_md
     return [{"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}]
@@ -141,30 +159,46 @@ class PlannerError(RuntimeError):
 
 
 class EnvClient:
-    def __init__(self, address: str, timeout_ms: int = 600000):
+    def __init__(self, address: str, timeout_ms: int = 600000, wait_poll_s: float = 5.0):
         import zmq
         self.ctx = zmq.Context()
         self.sock = self.ctx.socket(zmq.REQ)
         self.sock.setsockopt(zmq.RCVTIMEO, timeout_ms)
         self.sock.setsockopt(zmq.LINGER, 0)
         self.sock.connect(address)
+        self.wait_poll_s = wait_poll_s
 
     def call(self, command: str, data=None) -> dict:
-        self.sock.send(pickle.dumps({"command": command, "data": data}, protocol=4))
-        reply = pickle.loads(self.sock.recv())
-        if reply.get("status") != "success":
-            raise RuntimeError(f"env {command} failed: {reply.get('message')}")
-        return reply
+        payload = pickle.dumps({"command": command, "data": data}, protocol=4)
+        while True:
+            self.sock.send(payload)
+            reply = pickle.loads(self.sock.recv())
+            if reply.get("status") == "wait":
+                time.sleep(self.wait_poll_s)
+                continue
+            if reply.get("status") != "success":
+                raise RuntimeError(f"env {command} failed: {reply.get('message')}")
+            return reply
 
     def close(self):
         try:
             self.call("close")
+        except Exception:
+            pass
         finally:
             self.sock.close()
             self.ctx.term()
 
 
 def build_policy(args, info: dict):
+    if getattr(args, "policy", "lightnav") == "internvla_n1":
+        from robo_nav.habitat.internvla_policy import InternVLAN1Policy
+        return InternVLAN1Policy(
+            model_path=args.model_path,
+            info=info,
+            internnav_root=getattr(args, "internnav_root", None),
+            attn_implementation=getattr(args, "internvla_attn", "sdpa"),
+        )
     from lightnav.habitat.runner import HabitatEvalConfig, _default_engine_factory, build_velocity_policy
     cfg = HabitatEvalConfig(model_path=args.model_path, backend=args.backend,
                             gpu_memory_utilization=args.gpu_memory_utilization)
@@ -305,7 +339,8 @@ class Run:
                 return "blocked"
         return "done"
 
-    def ask(self, cl, system, schema: dict, text: str, history: List[str], views: List[bytes]) -> dict:
+    def ask(self, cl, system, schema: dict, text: str, history: List[str], views: List[bytes],
+            ref_photos: Optional[List[tuple]] = None) -> dict:
         """One planner call: goal, step history and the current view(s) -> JSON matching `schema`."""
         content = [{"type": "text", "text": f"Goal: {text}"}]
         if self.floor_levels:
@@ -313,6 +348,12 @@ class Run:
             content.append({"type": "text", "text": describe_floor(y, self.floor_levels)})
         if history:
             content.append({"type": "text", "text": "Steps so far:\n" + "\n".join(history)})
+        if ref_photos:
+            for ref_name, ref_desc, ref_img in ref_photos:
+                label = f"Stored walkthrough photo of landmark '{ref_name}'"
+                if ref_desc:
+                    label += f" ({ref_desc})"
+                content += [{"type": "text", "text": label + ":"}, image_block(ref_img)]
         if len(views) > 1:
             step_deg = f"{360.0 / len(views):g}"
             content.append({"type": "text", "text": f"Look-around: view 0 is the current heading; each next view is {step_deg} degrees further left (counter-clockwise). After the look-around the robot faces view 0 again."})
@@ -389,16 +430,46 @@ class Run:
         ended = self.direct(cl, self._approach_system, goal, max_calls=self.args.final_approach, look=False)
         return "planner_arrived+approach_" + ended.split("_", 1)[1]
 
-    def landmark(self, cl, system, text: str, vlm_driver: bool = False) -> str:
+    def landmark(self, cl, system, text: str, vlm_driver: bool = False,
+                 photo_store: Optional[LandmarkPhotoStore] = None) -> str:
         history: List[str] = []
         views = self.look_around()
+        schema = PLAN_PHOTO_SCHEMA if photo_store is not None else PLAN_SCHEMA
+        ref_photos: List[tuple] = []
         checks = 0
-        for _ in range(self.args.max_planner_calls):
+        plan_calls, photo_calls, consec_photos = 0, 0, 0
+        max_photo_calls = int(getattr(self.args, "max_photo_calls", 15) or 15)
+        while plan_calls < self.args.max_planner_calls:
             if self.steps >= self.args.subtask_steps:
                 return "step_limit"
-            plan = self.ask(cl, system, PLAN_SCHEMA, text, history, views)
-            self.event("plan", latency_s=round(self.last_latency, 1), out_tokens=self.usage[-1]["output"], where_am_i=plan["where_am_i"],
-                       action=plan["action"], instruction=plan["instruction"])
+            plan = self.ask(cl, system, schema, text, history, views, ref_photos=ref_photos or None)
+            ev_kw = {"latency_s": round(self.last_latency, 1), "out_tokens": self.usage[-1]["output"],
+                     "where_am_i": plan["where_am_i"], "action": plan["action"], "instruction": plan["instruction"]}
+            if photo_store is not None and plan.get("landmark"):
+                ev_kw["landmark"] = plan["landmark"]
+            self.event("plan", **ev_kw)
+            if plan["action"] == "view_landmark" and photo_store is not None:
+                query = (plan.get("landmark") or "").strip()
+                if photo_calls >= max_photo_calls or consec_photos >= 2:
+                    ref_photos = []
+                    plan_calls += 1
+                    history.append(f"{len(history) + 1}. view_landmark skipped (instruct or look_around before inspecting another photo)")
+                    continue
+                photo_calls += 1
+                consec_photos += 1
+                self.photo_lookups = getattr(self, "photo_lookups", 0) + 1
+                matched, imgs, info_txt = photo_store.lookup(query, max_photos=1)
+                self.event("photo", query=query, matched=matched or "", ok=bool(imgs))
+                if imgs:
+                    ref_photos = [(matched, info_txt, img) for img in imgs]
+                    history.append(f"{len(history) + 1}. viewed stored photo of '{matched}' (shown below); you had seen: {plan['observation']}")
+                else:
+                    ref_photos = []
+                    history.append(f"{len(history) + 1}. view_landmark('{query}') failed: {info_txt}")
+                continue
+            ref_photos = []
+            consec_photos = 0
+            plan_calls += 1
             if plan["action"] == "arrived" and checks < self.args.verify_arrival:
                 checks += 1
                 views = self.look_around()
@@ -427,18 +498,49 @@ class Run:
             views = [jpeg(self.obs["rgb"])]
         return "planner_limit"
 
-    def direct(self, cl, system, text: str, max_calls: Optional[int] = None, look: bool = True) -> str:
+    def direct(self, cl, system, text: str, max_calls: Optional[int] = None, look: bool = True,
+               photo_store: Optional[LandmarkPhotoStore] = None) -> str:
         """VLM-only baseline: the VLM picks every move itself (no LightNav). Also the --final_approach driver."""
         history: List[str] = []
         views = self.look_around() if look else [jpeg(self.obs["rgb"])]
-        for _ in range(max_calls or self.args.max_direct_calls):
+        schema = DIRECT_PHOTO_SCHEMA if photo_store is not None else DIRECT_SCHEMA
+        ref_photos: List[tuple] = []
+        motion_calls, photo_calls, consec_photos = 0, 0, 0
+        call_cap = max_calls or self.args.max_direct_calls
+        max_photo_calls = int(getattr(self.args, "max_photo_calls", 15) or 15)
+        while motion_calls < call_cap:
             if self.steps >= self.args.subtask_steps:
                 return "step_limit"
-            plan = self.ask(cl, system, DIRECT_SCHEMA, text, history, views)
-            self.event("plan", latency_s=round(self.last_latency, 1), out_tokens=self.usage[-1]["output"], where_am_i=plan["where_am_i"],
-                       action=plan["action"], amount=plan["amount"])
+            plan = self.ask(cl, system, schema, text, history, views, ref_photos=ref_photos or None)
+            ev_kw = {"latency_s": round(self.last_latency, 1), "out_tokens": self.usage[-1]["output"],
+                     "where_am_i": plan["where_am_i"], "action": plan["action"], "amount": plan["amount"]}
+            if photo_store is not None and plan.get("landmark"):
+                ev_kw["landmark"] = plan["landmark"]
+            self.event("plan", **ev_kw)
             if plan["action"] in ("stop", "give_up"):
                 return f"vlm_{plan['action']}"
+            if plan["action"] == "view_landmark" and photo_store is not None:
+                query = (plan.get("landmark") or "").strip()
+                if photo_calls >= max_photo_calls or consec_photos >= 2:
+                    ref_photos = []
+                    motion_calls += 1
+                    history.append(f"{len(history) + 1}. view_landmark skipped (move or look_around before inspecting another photo)")
+                    continue
+                photo_calls += 1
+                consec_photos += 1
+                self.photo_lookups = getattr(self, "photo_lookups", 0) + 1
+                matched, imgs, info_txt = photo_store.lookup(query, max_photos=1)
+                self.event("photo", query=query, matched=matched or "", ok=bool(imgs))
+                if imgs:
+                    ref_photos = [(matched, info_txt, img) for img in imgs]
+                    history.append(f"{len(history) + 1}. viewed stored photo of '{matched}' (shown below); you had seen: {plan['observation']}")
+                else:
+                    ref_photos = []
+                    history.append(f"{len(history) + 1}. view_landmark('{query}') failed: {info_txt}")
+                continue
+            ref_photos = []
+            consec_photos = 0
+            motion_calls += 1
             if plan["action"] == "look_around":
                 history.append(f"{len(history) + 1}. (looked around)")
                 views = self.look_around()
@@ -458,16 +560,29 @@ class Run:
 def main():
     parser = argparse.ArgumentParser(description="GOAT-Bench: zero-shot LightNav-0 vs landmark planner + LightNav-0 vs VLM-only")
     parser.add_argument("--model_path", required=True)
+    parser.add_argument("--policy", default="lightnav", choices=["lightnav", "internvla_n1"],
+                        help="Local driving VLA for zeroshot/landmark modes (default: lightnav)")
+    parser.add_argument("--internnav_root", default=None,
+                        help="Path to InternNav repo checkout for --policy internvla_n1 (default: ~/robonav/InternNav)")
+    parser.add_argument("--internvla_attn", default="sdpa", choices=["sdpa", "flash_attention_2", "eager"],
+                        help="Attention implementation for InternVLA-N1 (default: sdpa)")
     parser.add_argument("--backend", default="vllm_local")
     parser.add_argument("--gpu_memory_utilization", type=float, default=0.65)
     parser.add_argument("--env", default="tcp://127.0.0.1:5560")
     parser.add_argument("--env_timeout_s", type=int, default=600, help="raise for a shared env server (resets wait for other clients)")
     parser.add_argument("--shard", type=int, nargs=2, metavar=("I", "N"), help="--goals: run only goals i, i+N, i+2N, ...")
     parser.add_argument("--maps", help="Dir of landmark.annotate outputs, one per scene: <maps>/<scene>/landmark_map.md")
+    parser.add_argument("--tours", default=None,
+                        help="Optional dir of walkthrough tour frames (<tours>/<scene>/frames) for vlm_map_photo (auto-resolved from landmark_map.json or <maps>/<scene>/keyframes)")
+    parser.add_argument("--max_photo_calls", type=int, default=15,
+                        help="Max view_landmark photo lookups per subtask in vlm_map_photo")
     parser.add_argument("--episodes", type=int, nargs="+", help="Episode indices in the env's split")
     parser.add_argument("--goals", help="JSON list of {episode, subtask, position, heading}: run only that subtask, "
                                         "starting from that pose (robo_nav.habitat.far_goals); instead of --episodes")
-    parser.add_argument("--modes", nargs="+", default=["zeroshot", "landmark"], choices=["zeroshot", "landmark", "landmark_vlm", "vlm", "vlm_map"])
+    parser.add_argument("--from_env", action="store_true",
+                        help="Pull (episode, mode) jobs dynamically from serve_shared --jobs via next_job")
+    parser.add_argument("--modes", nargs="+", default=["zeroshot", "landmark"],
+                        choices=["zeroshot", "landmark", "landmark_photo", "landmark_vlm", "landmark_vlm_photo", "vlm", "vlm_map", "vlm_map_photo"])
     parser.add_argument("--out", required=True)
     parser.add_argument("--subtask_steps", type=int, default=500, help="Policy steps per subtask (dt = 1 s)")
     parser.add_argument("--budget_factor", type=float, default=None,
@@ -510,99 +625,122 @@ def main():
     parser.add_argument("--policy_yaw_scale", type=float, default=1.0,
                         help="Scale LightNav-0 angular velocity (e.g. 0.5 on narrow 52.5 deg camera if visual servoing overshoots)")
     args = parser.parse_args()
-    if bool(args.episodes) == bool(args.goals):
-        parser.error("give exactly one of --episodes / --goals")
+    if sum([bool(args.episodes), bool(args.goals), bool(args.from_env)]) != 1:
+        parser.error("give exactly one of --episodes / --goals / --from_env")
     os.makedirs(args.out, exist_ok=True)
-    if args.goals:
-        with open(args.goals) as f:
-            jobs = [(g["episode"], g["subtask"], g) for g in json.load(f)]
-        if args.shard:
-            jobs = jobs[args.shard[0]::args.shard[1]]
-    else:
-        jobs = [(idx, None, None) for idx in args.episodes]
-
     env = EnvClient(args.env, timeout_ms=args.env_timeout_s * 1000)
+
+    def iter_jobs():
+        if args.from_env:
+            while True:
+                job = env.call("next_job")["job"]
+                if job is None:
+                    return
+                yield int(job["episode"]), job.get("only"), job.get("start"), job["mode"]
+        elif args.goals:
+            with open(args.goals) as f:
+                items = [(g["episode"], g["subtask"], g) for g in json.load(f)]
+            if args.shard:
+                items = items[args.shard[0]::args.shard[1]]
+            for idx, only, start in items:
+                for mode in args.modes:
+                    yield idx, only, start, mode
+        else:
+            for idx in args.episodes:
+                for mode in args.modes:
+                    yield idx, None, None, mode
+
     policy, cl = None, None
     try:
-        for idx, only, start in jobs:
-            for mode in args.modes:
-                name = f"ep{idx:04d}" if only is None else f"g{idx:04d}_{only:02d}"
-                path = os.path.join(args.out, f"{name}_{mode}.json")
-                if os.path.exists(path) and json.load(open(path))["ended"] != "planner_error":
+        for idx, only, start, mode in iter_jobs():
+            name = f"ep{idx:04d}" if only is None else f"g{idx:04d}_{only:02d}"
+            path = os.path.join(args.out, f"{name}_{mode}.json")
+            if os.path.exists(path) and json.load(open(path))["ended"] != "planner_error":
+                continue
+            noise = ({"lin": args.actuation_noise[0], "ang_deg": args.actuation_noise[1], "seed": args.noise_seed}
+                     if args.actuation_noise else None)
+            reply = env.call("reset", {"episode": idx, **({"noise": noise} if noise else {})})
+            obs, info = reply["obs"], reply["info"]
+            if start is not None and start.get("position") is not None:
+                obs = env.call("teleport", {"position": start["position"], "heading": start["heading"]})["obs"]
+            scene = os.path.basename(os.path.normpath(info["scene_id"])).split(".")[0]
+            print(f"== ep {idx} ({scene}) {mode}: {len(info['subtasks'])} subtasks", flush=True)
+            if policy is None and mode in ("zeroshot", "landmark", "landmark_photo"):
+                policy = build_policy(args, info)
+            map_md, system = None, None
+            floors, photo_store = None, None
+            uses_photos = mode in ("vlm_map_photo", "landmark_photo", "landmark_vlm_photo")
+            if mode in ("landmark", "landmark_photo", "landmark_vlm", "landmark_vlm_photo", "vlm_map", "vlm_map_photo"):
+                with open(os.path.join(args.maps, scene, "landmark_map.md")) as f:
+                    map_md = f.read()
+                if args.floors:
+                    with open(os.path.join(args.maps, scene, "floors.json")) as f:
+                        floors = json.load(f)
+                    map_md = annotate_map_md(map_md, floors)
+                if uses_photos:
+                    photo_store = LandmarkPhotoStore(os.path.join(args.maps, scene), tours_dir=args.tours)
+            cam = camera_desc(info, args.camera)
+            hfov = resolve_hfov(info, args.hfov)
+            n_views = look_around_views(hfov, args.look_views)
+            if mode in ("landmark", "landmark_photo", "landmark_vlm", "landmark_vlm_photo"):
+                system = planner_system(map_md, cam, args.arrive_prompt, hfov_deg=hfov, with_photos=uses_photos)
+            elif mode in ("vlm", "vlm_map", "vlm_map_photo"):
+                system = direct_system(map_md, args.arrive_prompt, camera=cam, hfov_deg=hfov,
+                                       n_views=n_views, with_photos=uses_photos)
+            if mode != "zeroshot":
+                cl = cl or make_client()
+            run = Run(env, policy, args, obs, info)
+            if floors and len(floors["levels"]) > 1:
+                run.floor_levels = floors["levels"]
+            results, ended_ep = [], "done"
+            for k, sub in enumerate(info["subtasks"]):
+                if only is not None and k != only:
                     continue
-                noise = ({"lin": args.actuation_noise[0], "ang_deg": args.actuation_noise[1], "seed": args.noise_seed}
-                         if args.actuation_noise else None)
-                reply = env.call("reset", {"episode": idx, **({"noise": noise} if noise else {})})
-                obs, info = reply["obs"], reply["info"]
-                if start is not None and start.get("position") is not None:
-                    obs = env.call("teleport", {"position": start["position"], "heading": start["heading"]})["obs"]
-                scene = os.path.basename(os.path.normpath(info["scene_id"])).split(".")[0]
-                print(f"== ep {idx} ({scene}) {mode}: {len(info['subtasks'])} subtasks", flush=True)
-                if policy is None and mode in ("zeroshot", "landmark"):
-                    policy = build_policy(args, info)
-                map_md, system = None, None
-                floors = None
-                if mode in ("landmark", "landmark_vlm", "vlm_map"):
-                    with open(os.path.join(args.maps, scene, "landmark_map.md")) as f:
-                        map_md = f.read()
-                    if args.floors:
-                        with open(os.path.join(args.maps, scene, "floors.json")) as f:
-                            floors = json.load(f)
-                        map_md = annotate_map_md(map_md, floors)
-                cam = camera_desc(info, args.camera)
-                hfov = resolve_hfov(info, args.hfov)
-                n_views = look_around_views(hfov, args.look_views)
-                if mode in ("landmark", "landmark_vlm"):
-                    system = planner_system(map_md, cam, args.arrive_prompt, hfov_deg=hfov)
-                elif mode in ("vlm", "vlm_map"):
-                    system = direct_system(map_md, args.arrive_prompt, camera=cam, hfov_deg=hfov, n_views=n_views)
-                if mode != "zeroshot":
-                    cl = cl or make_client()
-                run = Run(env, policy, args, obs, info)
-                if floors and len(floors["levels"]) > 1:
-                    run.floor_levels = floors["levels"]
-                results, ended_ep = [], "done"
-                for k, sub in enumerate(info["subtasks"]):
-                    if only is not None and k != only:
-                        continue
-                    if sub["text"] is None:
-                        results.append({"subtask": k, **sub, "ended": "skipped"})
-                        continue
-                    run.steps = 0
-                    began = env.call("begin", {"subtask": k})
-                    geo = began["geodesic_m"]
-                    if "obs" in began:  # real robot: the operator carried it to this subtask's start mark
-                        run.obs = began["obs"]
-                        run.event("chain_reset", mark=began.get("chain_reset"))
-                    if args.budget_factor:
-                        args.subtask_steps = max(1, math.ceil(args.budget_factor * geo / info["lin_vel_range"][1]))
-                        if args.min_subtask_steps:
-                            args.subtask_steps = max(args.subtask_steps, args.min_subtask_steps)
-                        if args.max_subtask_steps:
-                            args.subtask_steps = min(args.subtask_steps, args.max_subtask_steps)
-                    run.event("subtask", k=k, type=sub["type"], text=sub["text"], geodesic_m=round(geo, 2))
-                    try:
-                        if mode == "zeroshot":
-                            ended = run.zeroshot(sub["text"])
-                        elif mode in ("landmark", "landmark_vlm"):
-                            ended = run.landmark(cl, system, sub["text"], vlm_driver=mode == "landmark_vlm")
-                        else:
-                            ended = run.direct(cl, system, sub["text"])
-                    except PlannerError as exc:
-                        run.event("planner_error", error=str(exc))
-                        ended_ep = "planner_error"
-                        break
-                    score = env.call("score", {"subtask": k})
-                    score.pop("status", None)
-                    results.append({"subtask": k, **sub, "ended": ended, "steps": run.steps,
-                                    "budget_steps": args.subtask_steps, **score})
-                    print(f"   -> subtask {k} {sub['type']}: {'SUCCESS' if score['success'] else 'miss'} "
-                          f"{score['distance_to_goal']:.2f} m, SPL {score['spl']:.2f}, {run.steps} steps, {ended}", flush=True)
-                out = {"episode": idx, "only_subtask": only, "start": start, "scene": scene, "mode": mode, "arrive_prompt": args.arrive_prompt, "noise": noise,
-                       "hfov_deg": round(hfov, 2), "camera": cam, "budget_factor": args.budget_factor, "verify_arrival": args.verify_arrival, "final_approach": args.final_approach, "floors": args.floors, "ended": ended_ep,
-                       "planner_s": round(run.planner_s, 1), "usage": usage_summary(run.usage), "subtasks": results, "log": run.log}
-                with open(path, "w") as f:
-                    json.dump(out, f, indent=1, default=float)
+                if sub["text"] is None:
+                    results.append({"subtask": k, **sub, "ended": "skipped"})
+                    continue
+                run.steps = 0
+                began = env.call("begin", {"subtask": k})
+                geo = began["geodesic_m"]
+                if "obs" in began:  # real robot: the operator carried it to this subtask's start mark
+                    run.obs = began["obs"]
+                    run.event("chain_reset", mark=began.get("chain_reset"))
+                if args.budget_factor:
+                    args.subtask_steps = max(1, math.ceil(args.budget_factor * geo / info["lin_vel_range"][1]))
+                    if args.min_subtask_steps:
+                        args.subtask_steps = max(args.subtask_steps, args.min_subtask_steps)
+                    if args.max_subtask_steps:
+                        args.subtask_steps = min(args.subtask_steps, args.max_subtask_steps)
+                run.event("subtask", k=k, type=sub["type"], text=sub["text"], geodesic_m=round(geo, 2))
+                try:
+                    if mode == "zeroshot":
+                        ended = run.zeroshot(sub["text"])
+                    elif mode in ("landmark", "landmark_photo", "landmark_vlm", "landmark_vlm_photo"):
+                        ended = run.landmark(cl, system, sub["text"],
+                                             vlm_driver=mode in ("landmark_vlm", "landmark_vlm_photo"),
+                                             photo_store=photo_store)
+                    else:
+                        ended = run.direct(cl, system, sub["text"], photo_store=photo_store)
+                except PlannerError as exc:
+                    run.event("planner_error", error=str(exc))
+                    ended_ep = "planner_error"
+                    break
+                score = env.call("score", {"subtask": k})
+                score.pop("status", None)
+                results.append({"subtask": k, **sub, "ended": ended, "steps": run.steps,
+                                "budget_steps": args.subtask_steps, **score})
+                print(f"   -> subtask {k} {sub['type']}: {'SUCCESS' if score['success'] else 'miss'} "
+                      f"{score['distance_to_goal']:.2f} m, SPL {score['spl']:.2f}, {run.steps} steps, {ended}", flush=True)
+            out = {"episode": idx, "only_subtask": only, "start": start, "scene": scene, "mode": mode,
+                   "policy": args.policy if mode in ("zeroshot", "landmark") else None,
+                   "vlm_model": model_name() if mode != "zeroshot" else None,
+                   "arrive_prompt": args.arrive_prompt, "noise": noise,
+                   "hfov_deg": round(hfov, 2), "camera": cam, "budget_factor": args.budget_factor, "verify_arrival": args.verify_arrival, "final_approach": args.final_approach, "floors": args.floors, "ended": ended_ep,
+                   "planner_s": round(run.planner_s, 1), "usage": usage_summary(run.usage),
+                   **({"photo_lookups": getattr(run, "photo_lookups", 0)} if uses_photos else {}),
+                   "subtasks": results, "log": run.log}
+            with open(path, "w") as f:
+                json.dump(out, f, indent=1, default=float)
     finally:
         env.close()
     summarize(args.out)

@@ -1,0 +1,1542 @@
+[
+ {
+  "index": 21,
+  "episode_id": "21",
+  "scene": "2azQ1b91cZZ",
+  "category": "cabinet",
+  "geodesic_m": 7.312
+ },
+ {
+  "index": 35,
+  "episode_id": "0",
+  "scene": "2azQ1b91cZZ",
+  "category": "sofa",
+  "geodesic_m": 5.52
+ },
+ {
+  "index": 40,
+  "episode_id": "5",
+  "scene": "2azQ1b91cZZ",
+  "category": "sofa",
+  "geodesic_m": 13.428
+ },
+ {
+  "index": 62,
+  "episode_id": "21",
+  "scene": "2azQ1b91cZZ",
+  "category": "table",
+  "geodesic_m": 3.456
+ },
+ {
+  "index": 93,
+  "episode_id": "27",
+  "scene": "2azQ1b91cZZ",
+  "category": "chair",
+  "geodesic_m": 13.132
+ },
+ {
+  "index": 120,
+  "episode_id": "16",
+  "scene": "2azQ1b91cZZ",
+  "category": "cushion",
+  "geodesic_m": 7.667
+ },
+ {
+  "index": 131,
+  "episode_id": "6",
+  "scene": "2azQ1b91cZZ",
+  "category": "plant",
+  "geodesic_m": 17.05
+ },
+ {
+  "index": 135,
+  "episode_id": "2",
+  "scene": "2azQ1b91cZZ",
+  "category": "counter",
+  "geodesic_m": 12.724
+ },
+ {
+  "index": 145,
+  "episode_id": "0",
+  "scene": "2azQ1b91cZZ",
+  "category": "sink",
+  "geodesic_m": 14.238
+ },
+ {
+  "index": 160,
+  "episode_id": "8",
+  "scene": "2azQ1b91cZZ",
+  "category": "picture",
+  "geodesic_m": 6.179
+ },
+ {
+  "index": 164,
+  "episode_id": "2",
+  "scene": "2azQ1b91cZZ",
+  "category": "fireplace",
+  "geodesic_m": 27.986
+ },
+ {
+  "index": 168,
+  "episode_id": "3",
+  "scene": "2azQ1b91cZZ",
+  "category": "toilet",
+  "geodesic_m": 23.924
+ },
+ {
+  "index": 173,
+  "episode_id": "4",
+  "scene": "2azQ1b91cZZ",
+  "category": "towel",
+  "geodesic_m": 17.601
+ },
+ {
+  "index": 175,
+  "episode_id": "0",
+  "scene": "2azQ1b91cZZ",
+  "category": "seating",
+  "geodesic_m": 22.277
+ },
+ {
+  "index": 179,
+  "episode_id": "0",
+  "scene": "2azQ1b91cZZ",
+  "category": "chest_of_drawers",
+  "geodesic_m": 28.301
+ },
+ {
+  "index": 186,
+  "episode_id": "0",
+  "scene": "2azQ1b91cZZ",
+  "category": "bed",
+  "geodesic_m": 18.377
+ },
+ {
+  "index": 190,
+  "episode_id": "0",
+  "scene": "2azQ1b91cZZ",
+  "category": "shower",
+  "geodesic_m": 16.023
+ },
+ {
+  "index": 194,
+  "episode_id": "1",
+  "scene": "2azQ1b91cZZ",
+  "category": "bathtub",
+  "geodesic_m": 18.106
+ },
+ {
+  "index": 197,
+  "episode_id": "2",
+  "scene": "2azQ1b91cZZ",
+  "category": "clothes",
+  "geodesic_m": 29.284
+ },
+ {
+  "index": 199,
+  "episode_id": "0",
+  "scene": "2azQ1b91cZZ",
+  "category": "stool",
+  "geodesic_m": 10.933
+ },
+ {
+  "index": 221,
+  "episode_id": "21",
+  "scene": "8194nk5LbLH",
+  "category": "gym_equipment",
+  "geodesic_m": 15.614
+ },
+ {
+  "index": 235,
+  "episode_id": "0",
+  "scene": "8194nk5LbLH",
+  "category": "tv_monitor",
+  "geodesic_m": 29.684
+ },
+ {
+  "index": 237,
+  "episode_id": "2",
+  "scene": "8194nk5LbLH",
+  "category": "tv_monitor",
+  "geodesic_m": 19.04
+ },
+ {
+  "index": 242,
+  "episode_id": "3",
+  "scene": "8194nk5LbLH",
+  "category": "picture",
+  "geodesic_m": 14.483
+ },
+ {
+  "index": 245,
+  "episode_id": "6",
+  "scene": "8194nk5LbLH",
+  "category": "picture",
+  "geodesic_m": 8.967
+ },
+ {
+  "index": 249,
+  "episode_id": "3",
+  "scene": "8194nk5LbLH",
+  "category": "counter",
+  "geodesic_m": 26.332
+ },
+ {
+  "index": 259,
+  "episode_id": "13",
+  "scene": "8194nk5LbLH",
+  "category": "counter",
+  "geodesic_m": 18.729
+ },
+ {
+  "index": 295,
+  "episode_id": "35",
+  "scene": "8194nk5LbLH",
+  "category": "chair",
+  "geodesic_m": 20.099
+ },
+ {
+  "index": 298,
+  "episode_id": "38",
+  "scene": "8194nk5LbLH",
+  "category": "chair",
+  "geodesic_m": 12.451
+ },
+ {
+  "index": 328,
+  "episode_id": "5",
+  "scene": "8194nk5LbLH",
+  "category": "cabinet",
+  "geodesic_m": 25.988
+ },
+ {
+  "index": 330,
+  "episode_id": "7",
+  "scene": "8194nk5LbLH",
+  "category": "cabinet",
+  "geodesic_m": 15.242
+ },
+ {
+  "index": 344,
+  "episode_id": "10",
+  "scene": "8194nk5LbLH",
+  "category": "table",
+  "geodesic_m": 19.486
+ },
+ {
+  "index": 349,
+  "episode_id": "1",
+  "scene": "8194nk5LbLH",
+  "category": "stool",
+  "geodesic_m": 27.485
+ },
+ {
+  "index": 357,
+  "episode_id": "9",
+  "scene": "8194nk5LbLH",
+  "category": "stool",
+  "geodesic_m": 9.048
+ },
+ {
+  "index": 382,
+  "episode_id": "6",
+  "scene": "8194nk5LbLH",
+  "category": "plant",
+  "geodesic_m": 7.877
+ },
+ {
+  "index": 389,
+  "episode_id": "13",
+  "scene": "8194nk5LbLH",
+  "category": "plant",
+  "geodesic_m": 16.52
+ },
+ {
+  "index": 392,
+  "episode_id": "2",
+  "scene": "8194nk5LbLH",
+  "category": "towel",
+  "geodesic_m": 12.866
+ },
+ {
+  "index": 393,
+  "episode_id": "3",
+  "scene": "8194nk5LbLH",
+  "category": "towel",
+  "geodesic_m": 13.848
+ },
+ {
+  "index": 396,
+  "episode_id": "2",
+  "scene": "8194nk5LbLH",
+  "category": "sofa",
+  "geodesic_m": 20.583
+ },
+ {
+  "index": 397,
+  "episode_id": "3",
+  "scene": "8194nk5LbLH",
+  "category": "sofa",
+  "geodesic_m": 14.483
+ },
+ {
+  "index": 406,
+  "episode_id": "5",
+  "scene": "EU6Fwq7SyZv",
+  "category": "cabinet",
+  "geodesic_m": 10.742
+ },
+ {
+  "index": 411,
+  "episode_id": "0",
+  "scene": "EU6Fwq7SyZv",
+  "category": "shower",
+  "geodesic_m": 26.727
+ },
+ {
+  "index": 422,
+  "episode_id": "8",
+  "scene": "EU6Fwq7SyZv",
+  "category": "picture",
+  "geodesic_m": 11.16
+ },
+ {
+  "index": 431,
+  "episode_id": "1",
+  "scene": "EU6Fwq7SyZv",
+  "category": "toilet",
+  "geodesic_m": 12.973
+ },
+ {
+  "index": 433,
+  "episode_id": "0",
+  "scene": "EU6Fwq7SyZv",
+  "category": "towel",
+  "geodesic_m": 19.315
+ },
+ {
+  "index": 435,
+  "episode_id": "1",
+  "scene": "EU6Fwq7SyZv",
+  "category": "sink",
+  "geodesic_m": 13.121
+ },
+ {
+  "index": 436,
+  "episode_id": "2",
+  "scene": "EU6Fwq7SyZv",
+  "category": "sink",
+  "geodesic_m": 7.301
+ },
+ {
+  "index": 440,
+  "episode_id": "2",
+  "scene": "EU6Fwq7SyZv",
+  "category": "chest_of_drawers",
+  "geodesic_m": 7.254
+ },
+ {
+  "index": 453,
+  "episode_id": "5",
+  "scene": "EU6Fwq7SyZv",
+  "category": "bed",
+  "geodesic_m": 23.803
+ },
+ {
+  "index": 467,
+  "episode_id": "13",
+  "scene": "EU6Fwq7SyZv",
+  "category": "cushion",
+  "geodesic_m": 7.019
+ },
+ {
+  "index": 503,
+  "episode_id": "4",
+  "scene": "EU6Fwq7SyZv",
+  "category": "chair",
+  "geodesic_m": 4.361
+ },
+ {
+  "index": 544,
+  "episode_id": "0",
+  "scene": "EU6Fwq7SyZv",
+  "category": "stool",
+  "geodesic_m": 5.346
+ },
+ {
+  "index": 555,
+  "episode_id": "1",
+  "scene": "EU6Fwq7SyZv",
+  "category": "plant",
+  "geodesic_m": 14.283
+ },
+ {
+  "index": 556,
+  "episode_id": "2",
+  "scene": "EU6Fwq7SyZv",
+  "category": "plant",
+  "geodesic_m": 14.206
+ },
+ {
+  "index": 570,
+  "episode_id": "13",
+  "scene": "EU6Fwq7SyZv",
+  "category": "table",
+  "geodesic_m": 8.064
+ },
+ {
+  "index": 587,
+  "episode_id": "4",
+  "scene": "EU6Fwq7SyZv",
+  "category": "seating",
+  "geodesic_m": 7.0
+ },
+ {
+  "index": 588,
+  "episode_id": "5",
+  "scene": "EU6Fwq7SyZv",
+  "category": "seating",
+  "geodesic_m": 8.002
+ },
+ {
+  "index": 590,
+  "episode_id": "1",
+  "scene": "EU6Fwq7SyZv",
+  "category": "sofa",
+  "geodesic_m": 12.916
+ },
+ {
+  "index": 593,
+  "episode_id": "4",
+  "scene": "EU6Fwq7SyZv",
+  "category": "sofa",
+  "geodesic_m": 11.841
+ },
+ {
+  "index": 596,
+  "episode_id": "1",
+  "scene": "EU6Fwq7SyZv",
+  "category": "counter",
+  "geodesic_m": 5.211
+ },
+ {
+  "index": 605,
+  "episode_id": "6",
+  "scene": "QUCTc6BB5sX",
+  "category": "chest_of_drawers",
+  "geodesic_m": 13.272
+ },
+ {
+  "index": 633,
+  "episode_id": "24",
+  "scene": "QUCTc6BB5sX",
+  "category": "chair",
+  "geodesic_m": 20.188
+ },
+ {
+  "index": 651,
+  "episode_id": "2",
+  "scene": "QUCTc6BB5sX",
+  "category": "toilet",
+  "geodesic_m": 11.955
+ },
+ {
+  "index": 656,
+  "episode_id": "2",
+  "scene": "QUCTc6BB5sX",
+  "category": "towel",
+  "geodesic_m": 7.077
+ },
+ {
+  "index": 665,
+  "episode_id": "0",
+  "scene": "QUCTc6BB5sX",
+  "category": "bathtub",
+  "geodesic_m": 7.696
+ },
+ {
+  "index": 669,
+  "episode_id": "3",
+  "scene": "QUCTc6BB5sX",
+  "category": "sink",
+  "geodesic_m": 9.257
+ },
+ {
+  "index": 680,
+  "episode_id": "3",
+  "scene": "QUCTc6BB5sX",
+  "category": "stool",
+  "geodesic_m": 20.156
+ },
+ {
+  "index": 691,
+  "episode_id": "6",
+  "scene": "QUCTc6BB5sX",
+  "category": "table",
+  "geodesic_m": 18.624
+ },
+ {
+  "index": 718,
+  "episode_id": "3",
+  "scene": "QUCTc6BB5sX",
+  "category": "sofa",
+  "geodesic_m": 19.07
+ },
+ {
+  "index": 721,
+  "episode_id": "1",
+  "scene": "QUCTc6BB5sX",
+  "category": "bed",
+  "geodesic_m": 29.698
+ },
+ {
+  "index": 724,
+  "episode_id": "0",
+  "scene": "QUCTc6BB5sX",
+  "category": "tv_monitor",
+  "geodesic_m": 22.798
+ },
+ {
+  "index": 726,
+  "episode_id": "1",
+  "scene": "QUCTc6BB5sX",
+  "category": "cushion",
+  "geodesic_m": 11.01
+ },
+ {
+  "index": 734,
+  "episode_id": "4",
+  "scene": "QUCTc6BB5sX",
+  "category": "plant",
+  "geodesic_m": 11.427
+ },
+ {
+  "index": 756,
+  "episode_id": "19",
+  "scene": "QUCTc6BB5sX",
+  "category": "cabinet",
+  "geodesic_m": 24.834
+ },
+ {
+  "index": 769,
+  "episode_id": "10",
+  "scene": "QUCTc6BB5sX",
+  "category": "picture",
+  "geodesic_m": 8.793
+ },
+ {
+  "index": 777,
+  "episode_id": "2",
+  "scene": "QUCTc6BB5sX",
+  "category": "gym_equipment",
+  "geodesic_m": 8.461
+ },
+ {
+  "index": 781,
+  "episode_id": "1",
+  "scene": "QUCTc6BB5sX",
+  "category": "seating",
+  "geodesic_m": 9.886
+ },
+ {
+  "index": 785,
+  "episode_id": "3",
+  "scene": "QUCTc6BB5sX",
+  "category": "counter",
+  "geodesic_m": 23.732
+ },
+ {
+  "index": 792,
+  "episode_id": "2",
+  "scene": "QUCTc6BB5sX",
+  "category": "shower",
+  "geodesic_m": 14.347
+ },
+ {
+  "index": 795,
+  "episode_id": "2",
+  "scene": "QUCTc6BB5sX",
+  "category": "clothes",
+  "geodesic_m": 13.633
+ },
+ {
+  "index": 797,
+  "episode_id": "1",
+  "scene": "TbHJrupSAjP",
+  "category": "counter",
+  "geodesic_m": 9.432
+ },
+ {
+  "index": 814,
+  "episode_id": "12",
+  "scene": "TbHJrupSAjP",
+  "category": "plant",
+  "geodesic_m": 9.263
+ },
+ {
+  "index": 830,
+  "episode_id": "13",
+  "scene": "TbHJrupSAjP",
+  "category": "cabinet",
+  "geodesic_m": 8.164
+ },
+ {
+  "index": 843,
+  "episode_id": "7",
+  "scene": "TbHJrupSAjP",
+  "category": "stool",
+  "geodesic_m": 26.718
+ },
+ {
+  "index": 844,
+  "episode_id": "8",
+  "scene": "TbHJrupSAjP",
+  "category": "stool",
+  "geodesic_m": 11.428
+ },
+ {
+  "index": 851,
+  "episode_id": "4",
+  "scene": "TbHJrupSAjP",
+  "category": "sofa",
+  "geodesic_m": 10.331
+ },
+ {
+  "index": 882,
+  "episode_id": "29",
+  "scene": "TbHJrupSAjP",
+  "category": "chair",
+  "geodesic_m": 8.119
+ },
+ {
+  "index": 896,
+  "episode_id": "6",
+  "scene": "TbHJrupSAjP",
+  "category": "cushion",
+  "geodesic_m": 9.07
+ },
+ {
+  "index": 931,
+  "episode_id": "6",
+  "scene": "TbHJrupSAjP",
+  "category": "table",
+  "geodesic_m": 7.649
+ },
+ {
+  "index": 944,
+  "episode_id": "2",
+  "scene": "TbHJrupSAjP",
+  "category": "picture",
+  "geodesic_m": 14.426
+ },
+ {
+  "index": 954,
+  "episode_id": "0",
+  "scene": "TbHJrupSAjP",
+  "category": "chest_of_drawers",
+  "geodesic_m": 12.397
+ },
+ {
+  "index": 961,
+  "episode_id": "1",
+  "scene": "TbHJrupSAjP",
+  "category": "bed",
+  "geodesic_m": 20.383
+ },
+ {
+  "index": 965,
+  "episode_id": "0",
+  "scene": "TbHJrupSAjP",
+  "category": "seating",
+  "geodesic_m": 22.792
+ },
+ {
+  "index": 968,
+  "episode_id": "2",
+  "scene": "TbHJrupSAjP",
+  "category": "gym_equipment",
+  "geodesic_m": 17.083
+ },
+ {
+  "index": 974,
+  "episode_id": "4",
+  "scene": "TbHJrupSAjP",
+  "category": "shower",
+  "geodesic_m": 12.296
+ },
+ {
+  "index": 976,
+  "episode_id": "1",
+  "scene": "TbHJrupSAjP",
+  "category": "toilet",
+  "geodesic_m": 13.114
+ },
+ {
+  "index": 984,
+  "episode_id": "3",
+  "scene": "TbHJrupSAjP",
+  "category": "towel",
+  "geodesic_m": 21.954
+ },
+ {
+  "index": 986,
+  "episode_id": "1",
+  "scene": "TbHJrupSAjP",
+  "category": "sink",
+  "geodesic_m": 11.835
+ },
+ {
+  "index": 994,
+  "episode_id": "0",
+  "scene": "TbHJrupSAjP",
+  "category": "fireplace",
+  "geodesic_m": 9.671
+ },
+ {
+  "index": 995,
+  "episode_id": "0",
+  "scene": "TbHJrupSAjP",
+  "category": "bathtub",
+  "geodesic_m": 29.008
+ },
+ {
+  "index": 996,
+  "episode_id": "0",
+  "scene": "X7HyMhZNoso",
+  "category": "bed",
+  "geodesic_m": 29.549
+ },
+ {
+  "index": 998,
+  "episode_id": "2",
+  "scene": "X7HyMhZNoso",
+  "category": "bed",
+  "geodesic_m": 29.361
+ },
+ {
+  "index": 1032,
+  "episode_id": "29",
+  "scene": "X7HyMhZNoso",
+  "category": "chair",
+  "geodesic_m": 19.554
+ },
+ {
+  "index": 1046,
+  "episode_id": "10",
+  "scene": "X7HyMhZNoso",
+  "category": "cushion",
+  "geodesic_m": 20.109
+ },
+ {
+  "index": 1092,
+  "episode_id": "0",
+  "scene": "X7HyMhZNoso",
+  "category": "picture",
+  "geodesic_m": 15.786
+ },
+ {
+  "index": 1094,
+  "episode_id": "2",
+  "scene": "X7HyMhZNoso",
+  "category": "picture",
+  "geodesic_m": 13.087
+ },
+ {
+  "index": 1101,
+  "episode_id": "6",
+  "scene": "X7HyMhZNoso",
+  "category": "chest_of_drawers",
+  "geodesic_m": 17.999
+ },
+ {
+  "index": 1102,
+  "episode_id": "7",
+  "scene": "X7HyMhZNoso",
+  "category": "chest_of_drawers",
+  "geodesic_m": 21.001
+ },
+ {
+  "index": 1110,
+  "episode_id": "6",
+  "scene": "X7HyMhZNoso",
+  "category": "shower",
+  "geodesic_m": 13.908
+ },
+ {
+  "index": 1114,
+  "episode_id": "10",
+  "scene": "X7HyMhZNoso",
+  "category": "shower",
+  "geodesic_m": 11.328
+ },
+ {
+  "index": 1118,
+  "episode_id": "0",
+  "scene": "X7HyMhZNoso",
+  "category": "counter",
+  "geodesic_m": 18.588
+ },
+ {
+  "index": 1126,
+  "episode_id": "3",
+  "scene": "X7HyMhZNoso",
+  "category": "cabinet",
+  "geodesic_m": 15.807
+ },
+ {
+  "index": 1135,
+  "episode_id": "0",
+  "scene": "X7HyMhZNoso",
+  "category": "towel",
+  "geodesic_m": 26.443
+ },
+ {
+  "index": 1142,
+  "episode_id": "0",
+  "scene": "X7HyMhZNoso",
+  "category": "toilet",
+  "geodesic_m": 25.857
+ },
+ {
+  "index": 1148,
+  "episode_id": "1",
+  "scene": "X7HyMhZNoso",
+  "category": "bathtub",
+  "geodesic_m": 11.512
+ },
+ {
+  "index": 1160,
+  "episode_id": "11",
+  "scene": "X7HyMhZNoso",
+  "category": "sink",
+  "geodesic_m": 19.857
+ },
+ {
+  "index": 1169,
+  "episode_id": "8",
+  "scene": "X7HyMhZNoso",
+  "category": "plant",
+  "geodesic_m": 8.286
+ },
+ {
+  "index": 1181,
+  "episode_id": "8",
+  "scene": "X7HyMhZNoso",
+  "category": "table",
+  "geodesic_m": 10.183
+ },
+ {
+  "index": 1192,
+  "episode_id": "5",
+  "scene": "X7HyMhZNoso",
+  "category": "sofa",
+  "geodesic_m": 17.012
+ },
+ {
+  "index": 1194,
+  "episode_id": "0",
+  "scene": "X7HyMhZNoso",
+  "category": "tv_monitor",
+  "geodesic_m": 25.362
+ },
+ {
+  "index": 1203,
+  "episode_id": "7",
+  "scene": "Z6MFQCViBuw",
+  "category": "chest_of_drawers",
+  "geodesic_m": 10.797
+ },
+ {
+  "index": 1208,
+  "episode_id": "12",
+  "scene": "Z6MFQCViBuw",
+  "category": "chest_of_drawers",
+  "geodesic_m": 10.043
+ },
+ {
+  "index": 1238,
+  "episode_id": "28",
+  "scene": "Z6MFQCViBuw",
+  "category": "chair",
+  "geodesic_m": 9.61
+ },
+ {
+  "index": 1269,
+  "episode_id": "59",
+  "scene": "Z6MFQCViBuw",
+  "category": "chair",
+  "geodesic_m": 9.412
+ },
+ {
+  "index": 1315,
+  "episode_id": "0",
+  "scene": "Z6MFQCViBuw",
+  "category": "bed",
+  "geodesic_m": 7.754
+ },
+ {
+  "index": 1316,
+  "episode_id": "1",
+  "scene": "Z6MFQCViBuw",
+  "category": "bed",
+  "geodesic_m": 15.599
+ },
+ {
+  "index": 1318,
+  "episode_id": "1",
+  "scene": "Z6MFQCViBuw",
+  "category": "picture",
+  "geodesic_m": 14.479
+ },
+ {
+  "index": 1322,
+  "episode_id": "5",
+  "scene": "Z6MFQCViBuw",
+  "category": "picture",
+  "geodesic_m": 17.308
+ },
+ {
+  "index": 1328,
+  "episode_id": "2",
+  "scene": "Z6MFQCViBuw",
+  "category": "table",
+  "geodesic_m": 5.974
+ },
+ {
+  "index": 1362,
+  "episode_id": "36",
+  "scene": "Z6MFQCViBuw",
+  "category": "table",
+  "geodesic_m": 5.603
+ },
+ {
+  "index": 1373,
+  "episode_id": "4",
+  "scene": "Z6MFQCViBuw",
+  "category": "cabinet",
+  "geodesic_m": 9.582
+ },
+ {
+  "index": 1377,
+  "episode_id": "8",
+  "scene": "Z6MFQCViBuw",
+  "category": "cabinet",
+  "geodesic_m": 9.441
+ },
+ {
+  "index": 1381,
+  "episode_id": "0",
+  "scene": "Z6MFQCViBuw",
+  "category": "seating",
+  "geodesic_m": 28.166
+ },
+ {
+  "index": 1382,
+  "episode_id": "1",
+  "scene": "Z6MFQCViBuw",
+  "category": "seating",
+  "geodesic_m": 21.529
+ },
+ {
+  "index": 1383,
+  "episode_id": "0",
+  "scene": "Z6MFQCViBuw",
+  "category": "stool",
+  "geodesic_m": 13.097
+ },
+ {
+  "index": 1385,
+  "episode_id": "2",
+  "scene": "Z6MFQCViBuw",
+  "category": "stool",
+  "geodesic_m": 25.422
+ },
+ {
+  "index": 1386,
+  "episode_id": "0",
+  "scene": "Z6MFQCViBuw",
+  "category": "fireplace",
+  "geodesic_m": 26.86
+ },
+ {
+  "index": 1387,
+  "episode_id": "1",
+  "scene": "Z6MFQCViBuw",
+  "category": "fireplace",
+  "geodesic_m": 26.619
+ },
+ {
+  "index": 1392,
+  "episode_id": "3",
+  "scene": "Z6MFQCViBuw",
+  "category": "sofa",
+  "geodesic_m": 25.814
+ },
+ {
+  "index": 1394,
+  "episode_id": "5",
+  "scene": "Z6MFQCViBuw",
+  "category": "sofa",
+  "geodesic_m": 26.514
+ },
+ {
+  "index": 1401,
+  "episode_id": "5",
+  "scene": "oLBMNvg9in8",
+  "category": "cabinet",
+  "geodesic_m": 6.957
+ },
+ {
+  "index": 1418,
+  "episode_id": "2",
+  "scene": "oLBMNvg9in8",
+  "category": "table",
+  "geodesic_m": 7.886
+ },
+ {
+  "index": 1452,
+  "episode_id": "13",
+  "scene": "oLBMNvg9in8",
+  "category": "chair",
+  "geodesic_m": 4.79
+ },
+ {
+  "index": 1529,
+  "episode_id": "59",
+  "scene": "oLBMNvg9in8",
+  "category": "picture",
+  "geodesic_m": 4.14
+ },
+ {
+  "index": 1534,
+  "episode_id": "64",
+  "scene": "oLBMNvg9in8",
+  "category": "picture",
+  "geodesic_m": 6.729
+ },
+ {
+  "index": 1537,
+  "episode_id": "2",
+  "scene": "oLBMNvg9in8",
+  "category": "cushion",
+  "geodesic_m": 9.986
+ },
+ {
+  "index": 1541,
+  "episode_id": "6",
+  "scene": "oLBMNvg9in8",
+  "category": "cushion",
+  "geodesic_m": 17.372
+ },
+ {
+  "index": 1546,
+  "episode_id": "0",
+  "scene": "oLBMNvg9in8",
+  "category": "clothes",
+  "geodesic_m": 5.349
+ },
+ {
+  "index": 1556,
+  "episode_id": "8",
+  "scene": "oLBMNvg9in8",
+  "category": "fireplace",
+  "geodesic_m": 9.112
+ },
+ {
+  "index": 1571,
+  "episode_id": "2",
+  "scene": "oLBMNvg9in8",
+  "category": "plant",
+  "geodesic_m": 12.525
+ },
+ {
+  "index": 1573,
+  "episode_id": "1",
+  "scene": "oLBMNvg9in8",
+  "category": "sofa",
+  "geodesic_m": 7.585
+ },
+ {
+  "index": 1577,
+  "episode_id": "0",
+  "scene": "oLBMNvg9in8",
+  "category": "stool",
+  "geodesic_m": 19.034
+ },
+ {
+  "index": 1579,
+  "episode_id": "0",
+  "scene": "oLBMNvg9in8",
+  "category": "sink",
+  "geodesic_m": 11.564
+ },
+ {
+  "index": 1581,
+  "episode_id": "2",
+  "scene": "oLBMNvg9in8",
+  "category": "sink",
+  "geodesic_m": 14.233
+ },
+ {
+  "index": 1583,
+  "episode_id": "1",
+  "scene": "oLBMNvg9in8",
+  "category": "toilet",
+  "geodesic_m": 11.935
+ },
+ {
+  "index": 1584,
+  "episode_id": "2",
+  "scene": "oLBMNvg9in8",
+  "category": "toilet",
+  "geodesic_m": 9.685
+ },
+ {
+  "index": 1585,
+  "episode_id": "0",
+  "scene": "oLBMNvg9in8",
+  "category": "bathtub",
+  "geodesic_m": 7.814
+ },
+ {
+  "index": 1586,
+  "episode_id": "1",
+  "scene": "oLBMNvg9in8",
+  "category": "bathtub",
+  "geodesic_m": 8.165
+ },
+ {
+  "index": 1594,
+  "episode_id": "7",
+  "scene": "oLBMNvg9in8",
+  "category": "bed",
+  "geodesic_m": 5.029
+ },
+ {
+  "index": 1595,
+  "episode_id": "0",
+  "scene": "oLBMNvg9in8",
+  "category": "towel",
+  "geodesic_m": 5.937
+ },
+ {
+  "index": 1598,
+  "episode_id": "1",
+  "scene": "pLe4wQe7qrG",
+  "category": "shower",
+  "geodesic_m": 6.429
+ },
+ {
+  "index": 1606,
+  "episode_id": "9",
+  "scene": "pLe4wQe7qrG",
+  "category": "shower",
+  "geodesic_m": 8.912
+ },
+ {
+  "index": 1613,
+  "episode_id": "16",
+  "scene": "pLe4wQe7qrG",
+  "category": "shower",
+  "geodesic_m": 6.128
+ },
+ {
+  "index": 1614,
+  "episode_id": "17",
+  "scene": "pLe4wQe7qrG",
+  "category": "shower",
+  "geodesic_m": 8.617
+ },
+ {
+  "index": 1617,
+  "episode_id": "20",
+  "scene": "pLe4wQe7qrG",
+  "category": "shower",
+  "geodesic_m": 8.252
+ },
+ {
+  "index": 1622,
+  "episode_id": "25",
+  "scene": "pLe4wQe7qrG",
+  "category": "shower",
+  "geodesic_m": 6.452
+ },
+ {
+  "index": 1625,
+  "episode_id": "28",
+  "scene": "pLe4wQe7qrG",
+  "category": "shower",
+  "geodesic_m": 8.186
+ },
+ {
+  "index": 1639,
+  "episode_id": "13",
+  "scene": "pLe4wQe7qrG",
+  "category": "table",
+  "geodesic_m": 1.627
+ },
+ {
+  "index": 1662,
+  "episode_id": "36",
+  "scene": "pLe4wQe7qrG",
+  "category": "table",
+  "geodesic_m": 1.93
+ },
+ {
+  "index": 1668,
+  "episode_id": "42",
+  "scene": "pLe4wQe7qrG",
+  "category": "table",
+  "geodesic_m": 1.677
+ },
+ {
+  "index": 1690,
+  "episode_id": "64",
+  "scene": "pLe4wQe7qrG",
+  "category": "table",
+  "geodesic_m": 1.863
+ },
+ {
+  "index": 1702,
+  "episode_id": "76",
+  "scene": "pLe4wQe7qrG",
+  "category": "table",
+  "geodesic_m": 1.634
+ },
+ {
+  "index": 1712,
+  "episode_id": "86",
+  "scene": "pLe4wQe7qrG",
+  "category": "table",
+  "geodesic_m": 1.882
+ },
+ {
+  "index": 1716,
+  "episode_id": "90",
+  "scene": "pLe4wQe7qrG",
+  "category": "table",
+  "geodesic_m": 1.645
+ },
+ {
+  "index": 1747,
+  "episode_id": "7",
+  "scene": "pLe4wQe7qrG",
+  "category": "seating",
+  "geodesic_m": 3.11
+ },
+ {
+  "index": 1755,
+  "episode_id": "15",
+  "scene": "pLe4wQe7qrG",
+  "category": "seating",
+  "geodesic_m": 3.011
+ },
+ {
+  "index": 1758,
+  "episode_id": "18",
+  "scene": "pLe4wQe7qrG",
+  "category": "seating",
+  "geodesic_m": 3.013
+ },
+ {
+  "index": 1768,
+  "episode_id": "28",
+  "scene": "pLe4wQe7qrG",
+  "category": "seating",
+  "geodesic_m": 3.143
+ },
+ {
+  "index": 1782,
+  "episode_id": "42",
+  "scene": "pLe4wQe7qrG",
+  "category": "seating",
+  "geodesic_m": 3.007
+ },
+ {
+  "index": 1784,
+  "episode_id": "44",
+  "scene": "pLe4wQe7qrG",
+  "category": "seating",
+  "geodesic_m": 3.17
+ },
+ {
+  "index": 1801,
+  "episode_id": "4",
+  "scene": "x8F5xyUWy9e",
+  "category": "plant",
+  "geodesic_m": 11.079
+ },
+ {
+  "index": 1809,
+  "episode_id": "12",
+  "scene": "x8F5xyUWy9e",
+  "category": "plant",
+  "geodesic_m": 5.818
+ },
+ {
+  "index": 1815,
+  "episode_id": "0",
+  "scene": "x8F5xyUWy9e",
+  "category": "table",
+  "geodesic_m": 5.196
+ },
+ {
+  "index": 1822,
+  "episode_id": "7",
+  "scene": "x8F5xyUWy9e",
+  "category": "table",
+  "geodesic_m": 2.987
+ },
+ {
+  "index": 1837,
+  "episode_id": "4",
+  "scene": "x8F5xyUWy9e",
+  "category": "sink",
+  "geodesic_m": 15.432
+ },
+ {
+  "index": 1842,
+  "episode_id": "9",
+  "scene": "x8F5xyUWy9e",
+  "category": "sink",
+  "geodesic_m": 9.869
+ },
+ {
+  "index": 1874,
+  "episode_id": "14",
+  "scene": "x8F5xyUWy9e",
+  "category": "cabinet",
+  "geodesic_m": 3.815
+ },
+ {
+  "index": 1882,
+  "episode_id": "22",
+  "scene": "x8F5xyUWy9e",
+  "category": "cabinet",
+  "geodesic_m": 6.05
+ },
+ {
+  "index": 1891,
+  "episode_id": "8",
+  "scene": "x8F5xyUWy9e",
+  "category": "seating",
+  "geodesic_m": 14.997
+ },
+ {
+  "index": 1896,
+  "episode_id": "13",
+  "scene": "x8F5xyUWy9e",
+  "category": "seating",
+  "geodesic_m": 7.626
+ },
+ {
+  "index": 1912,
+  "episode_id": "15",
+  "scene": "x8F5xyUWy9e",
+  "category": "towel",
+  "geodesic_m": 10.902
+ },
+ {
+  "index": 1932,
+  "episode_id": "3",
+  "scene": "x8F5xyUWy9e",
+  "category": "shower",
+  "geodesic_m": 1.58
+ },
+ {
+  "index": 1933,
+  "episode_id": "4",
+  "scene": "x8F5xyUWy9e",
+  "category": "shower",
+  "geodesic_m": 1.628
+ },
+ {
+  "index": 1938,
+  "episode_id": "0",
+  "scene": "x8F5xyUWy9e",
+  "category": "clothes",
+  "geodesic_m": 15.76
+ },
+ {
+  "index": 1939,
+  "episode_id": "1",
+  "scene": "x8F5xyUWy9e",
+  "category": "clothes",
+  "geodesic_m": 5.026
+ },
+ {
+  "index": 1947,
+  "episode_id": "0",
+  "scene": "x8F5xyUWy9e",
+  "category": "bed",
+  "geodesic_m": 7.901
+ },
+ {
+  "index": 1950,
+  "episode_id": "3",
+  "scene": "x8F5xyUWy9e",
+  "category": "bed",
+  "geodesic_m": 10.156
+ },
+ {
+  "index": 1957,
+  "episode_id": "5",
+  "scene": "x8F5xyUWy9e",
+  "category": "counter",
+  "geodesic_m": 8.012
+ },
+ {
+  "index": 1960,
+  "episode_id": "8",
+  "scene": "x8F5xyUWy9e",
+  "category": "counter",
+  "geodesic_m": 6.848
+ },
+ {
+  "index": 1962,
+  "episode_id": "1",
+  "scene": "x8F5xyUWy9e",
+  "category": "chair",
+  "geodesic_m": 8.249
+ },
+ {
+  "index": 2012,
+  "episode_id": "15",
+  "scene": "zsNo4HB9uLZ",
+  "category": "cabinet",
+  "geodesic_m": 2.909
+ },
+ {
+  "index": 2018,
+  "episode_id": "5",
+  "scene": "zsNo4HB9uLZ",
+  "category": "bed",
+  "geodesic_m": 9.623
+ },
+ {
+  "index": 2038,
+  "episode_id": "18",
+  "scene": "zsNo4HB9uLZ",
+  "category": "picture",
+  "geodesic_m": 3.205
+ },
+ {
+  "index": 2044,
+  "episode_id": "1",
+  "scene": "zsNo4HB9uLZ",
+  "category": "table",
+  "geodesic_m": 10.089
+ },
+ {
+  "index": 2060,
+  "episode_id": "1",
+  "scene": "zsNo4HB9uLZ",
+  "category": "towel",
+  "geodesic_m": 7.067
+ },
+ {
+  "index": 2114,
+  "episode_id": "49",
+  "scene": "zsNo4HB9uLZ",
+  "category": "cushion",
+  "geodesic_m": 5.826
+ },
+ {
+  "index": 2131,
+  "episode_id": "0",
+  "scene": "zsNo4HB9uLZ",
+  "category": "seating",
+  "geodesic_m": 8.781
+ },
+ {
+  "index": 2133,
+  "episode_id": "1",
+  "scene": "zsNo4HB9uLZ",
+  "category": "chair",
+  "geodesic_m": 5.289
+ },
+ {
+  "index": 2142,
+  "episode_id": "4",
+  "scene": "zsNo4HB9uLZ",
+  "category": "chest_of_drawers",
+  "geodesic_m": 7.729
+ },
+ {
+  "index": 2149,
+  "episode_id": "4",
+  "scene": "zsNo4HB9uLZ",
+  "category": "sink",
+  "geodesic_m": 8.308
+ },
+ {
+  "index": 2156,
+  "episode_id": "2",
+  "scene": "zsNo4HB9uLZ",
+  "category": "counter",
+  "geodesic_m": 6.506
+ },
+ {
+  "index": 2169,
+  "episode_id": "6",
+  "scene": "zsNo4HB9uLZ",
+  "category": "plant",
+  "geodesic_m": 4.792
+ },
+ {
+  "index": 2171,
+  "episode_id": "1",
+  "scene": "zsNo4HB9uLZ",
+  "category": "toilet",
+  "geodesic_m": 3.943
+ },
+ {
+  "index": 2172,
+  "episode_id": "0",
+  "scene": "zsNo4HB9uLZ",
+  "category": "bathtub",
+  "geodesic_m": 16.282
+ },
+ {
+  "index": 2175,
+  "episode_id": "2",
+  "scene": "zsNo4HB9uLZ",
+  "category": "shower",
+  "geodesic_m": 8.785
+ },
+ {
+  "index": 2181,
+  "episode_id": "4",
+  "scene": "zsNo4HB9uLZ",
+  "category": "stool",
+  "geodesic_m": 10.665
+ },
+ {
+  "index": 2183,
+  "episode_id": "1",
+  "scene": "zsNo4HB9uLZ",
+  "category": "sofa",
+  "geodesic_m": 10.45
+ },
+ {
+  "index": 2186,
+  "episode_id": "0",
+  "scene": "zsNo4HB9uLZ",
+  "category": "tv_monitor",
+  "geodesic_m": 9.405
+ },
+ {
+  "index": 2187,
+  "episode_id": "0",
+  "scene": "zsNo4HB9uLZ",
+  "category": "fireplace",
+  "geodesic_m": 10.514
+ },
+ {
+  "index": 2190,
+  "episode_id": "2",
+  "scene": "zsNo4HB9uLZ",
+  "category": "clothes",
+  "geodesic_m": 18.547
+ }
+]

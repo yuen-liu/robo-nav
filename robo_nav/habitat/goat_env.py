@@ -31,12 +31,14 @@ Standalone on purpose (importing the robo_nav package pulls torch/cv2, which the
 """
 
 import argparse
+from collections import deque
 import gzip
 import json
 import logging
 import math
 import os
 import pickle
+import time
 from glob import glob
 from typing import Dict, List, Optional
 
@@ -57,10 +59,13 @@ LIN_VEL_RANGE = (0.0, 0.25)  # m/s
 ANG_VEL_RANGE = (-30.0, 30.0)  # deg/s
 MIN_ABS_LIN, MIN_ABS_ANG = 0.025, 1.0  # below both = the policy's STOP
 SUCCESS_DISTANCE = 0.25  # m to the nearest goal view point (GOAT-Bench / OVON standard)
+OBJECTNAV_SUCCESS_DISTANCE = 0.1  # m to the nearest goal view point (Habitat MP3D ObjectNav v1 standard)
 VLN_SUCCESS_DISTANCE = 3.0  # m to the path's end (VLN-CE standard)
 # VLN-CE (MP3D) episodes as one-subtask GOAT episodes; --split picks the file. RxR: English guide only.
 VLNCE = {"r2r": "datasets/R2R_VLNCE_v1-3_preprocessed/{split}/{split}.json.gz",
          "rxr": "datasets/RxR_VLNCE_v0/{split}/{split}_guide.json.gz"}
+# ObjectNav (MP3D v1) episodes as one-subtask GOAT episodes; reuses the 11 MP3D scenes & landmark maps.
+OBJECTNAV = {"objectnav_mp3d": "datasets/objectnav/mp3d/v1/{split}/content"}
 VLN_PROMPT = "Follow these directions and stop where they end: "
 
 
@@ -92,6 +97,24 @@ def load_vlnce(dataset: str, split: str, data: str = DATA) -> List[dict]:
         e["_goals"] = {}
         out.append(e)
     return out
+
+
+def load_objectnav(dataset: str, split: str, data: str = DATA) -> List[dict]:
+    """ObjectNav episodes (e.g. MP3D v1), scene-sorted, each as a single 'object' subtask."""
+    episodes = []
+    content_dir = os.path.join(data, OBJECTNAV[dataset].format(split=split))
+    for path in sorted(glob(os.path.join(content_dir, "*.json.gz"))):
+        with gzip.open(path, "rt") as f:
+            content = json.load(f)
+        goals = content["goals_by_category"]
+        for ep in content["episodes"]:
+            ep = dict(ep)
+            ep["_goals"] = goals
+            ep["tasks"] = [[ep["object_category"], "object", None]]
+            episodes.append(ep)
+    if not episodes:
+        raise SystemExit(f"no episodes under {content_dir}")
+    return episodes
 
 
 def subtask_goals(ep: dict, task: list) -> List[dict]:
@@ -141,12 +164,23 @@ def view_points(goals: List[dict]) -> List[List[float]]:
 
 class GoatEnv:
     def __init__(self, split: str, gpu_id: int = 0, data: str = DATA,
-                 navmesh_cell_height: Optional[float] = None, dataset: str = "goat"):
+                 navmesh_cell_height: Optional[float] = None, dataset: str = "goat",
+                 hfov: float = HFOV, image_hw: tuple = IMAGE_HW, rgb_down: bool = False):
         self.dataset = dataset
-        self.episodes = load_episodes(split, data) if dataset == "goat" else load_vlnce(dataset, split, data)
-        self.success_distance = SUCCESS_DISTANCE if dataset == "goat" else VLN_SUCCESS_DISTANCE
+        if dataset == "goat":
+            self.episodes = load_episodes(split, data)
+            self.success_distance = SUCCESS_DISTANCE
+        elif dataset in OBJECTNAV:
+            self.episodes = load_objectnav(dataset, split, data)
+            self.success_distance = OBJECTNAV_SUCCESS_DISTANCE
+        else:
+            self.episodes = load_vlnce(dataset, split, data)
+            self.success_distance = VLN_SUCCESS_DISTANCE
         self.split, self.gpu_id, self.data = split, gpu_id, data
         self.navmesh_cell_height = navmesh_cell_height
+        self.hfov = float(hfov)
+        self.image_hw = (int(image_hw[0]), int(image_hw[1]))
+        self.rgb_down = bool(rgb_down)
         self.sim = None
         self.scene = None
         self.ep: Optional[dict] = None
@@ -165,11 +199,20 @@ class GoatEnv:
         sim_cfg.gpu_device_id = self.gpu_id
         rgb = habitat_sim.CameraSensorSpec()
         rgb.uuid, rgb.sensor_type = "rgb", habitat_sim.SensorType.COLOR
-        rgb.resolution = list(IMAGE_HW)
+        rgb.resolution = list(self.image_hw)
         rgb.position = [0.0, CAMERA_HEIGHT, 0.0]
-        rgb.hfov = HFOV
+        rgb.hfov = self.hfov
+        sensors = [rgb]
+        if self.rgb_down:
+            down = habitat_sim.CameraSensorSpec()
+            down.uuid, down.sensor_type = "rgb_down", habitat_sim.SensorType.COLOR
+            down.resolution = list(self.image_hw)
+            down.position = [0.0, CAMERA_HEIGHT, 0.0]
+            down.orientation = [-math.radians(30.0), 0.0, 0.0]
+            down.hfov = self.hfov
+            sensors.append(down)
         agent = habitat_sim.agent.AgentConfiguration(height=AGENT_HEIGHT, radius=AGENT_RADIUS,
-                                                     sensor_specifications=[rgb])
+                                                     sensor_specifications=sensors)
         return habitat_sim.Configuration(sim_cfg, [agent])
 
     def _load_scene(self, scene: str):
@@ -193,7 +236,11 @@ class GoatEnv:
         self.vel.controlling_ang_vel = self.vel.ang_vel_is_local = True
 
     def _obs(self) -> dict:
-        return {"rgb": self.sim.get_sensor_observations()["rgb"][..., :3]}
+        raw = self.sim.get_sensor_observations()
+        out = {"rgb": raw["rgb"][..., :3]}
+        if self.rgb_down and "rgb_down" in raw:
+            out["rgb_down"] = raw["rgb_down"][..., :3]
+        return out
 
     def pose(self) -> dict:
         st = self.sim.get_agent(0).get_state()
@@ -227,7 +274,7 @@ class GoatEnv:
         subtasks = [{"category": t[0], "type": t[1], "text": subtask_text(self.ep, t)} for t in self.ep["tasks"]]
         info = {"episode_index": episode, "episode_id": self.ep["episode_id"], "scene_id": self.ep["scene_id"],
                 "subtasks": subtasks, "habitat_time_step": DT, "lin_vel_range": LIN_VEL_RANGE,
-                "ang_vel_range": ANG_VEL_RANGE, "hfov_deg": HFOV, "camera_height_m": CAMERA_HEIGHT,
+                "ang_vel_range": ANG_VEL_RANGE, "hfov_deg": self.hfov, "camera_height_m": CAMERA_HEIGHT,
                 "pose": self.pose()}
         return {"obs": self._obs(), "info": info}
 
@@ -340,22 +387,33 @@ def serve(env: GoatEnv, address: str):
 SLOT_ATTRS = ("ep", "steps", "sub", "noise", "rng")
 
 
-def serve_shared(env: GoatEnv, address: str):
+def serve_shared(env: GoatEnv, address: str, held_stale_s: float = 120.0,
+                 active_stale_s: float = 3600.0, poll_ms: int = 10000,
+                 jobs: Optional[List[dict]] = None):
     """Like serve(), but for several clients at once on one simulator (GPUs in Exclusive_Process mode fit one
     sim process each, and runs are bound by planner latency, not rendering). Each client (REQ socket) is a
     slot with its own episode state and robot pose, swapped into the sim around every command. All slots
-    share the loaded scene: a reset that needs another scene is held until every live slot is waiting for a
-    new scene too, then the scene most of them want loads -- so give clients goal lists in the same scene
-    order. A client's 'close' ends its slot; the server exits when the last slot has closed."""
+    share the loaded scene: a reset that needs another scene is registered in `held` and receives
+    `{"status": "wait"}` so the client polls cleanly instead of blocking on a ZMQ timeout. Once every live
+    slot is held (and none still await the currently loaded scene), the server loads the earliest requested
+    scene (lowest episode index) so trailing retries catch up instead of starving.
+
+    When `jobs` (a list of `{"episode", "mode", ...}` dicts) is provided, clients pull work dynamically via
+    `next_job` instead of static episode shards: jobs are grouped by scene so all clients drain the loaded
+    scene together (eliminating per-scene straggler imbalance), and jobs of evicted/aborted clients are
+    re-queued automatically. A client's 'close' ends its slot; stale/dead slots are evicted automatically;
+    the server exits when the last slot is gone."""
     import zmq
-    import habitat_sim
     ctx = zmq.Context()
     sock = ctx.socket(zmq.ROUTER)
     sock.setsockopt(zmq.LINGER, 0)
+    sock.setsockopt(zmq.RCVTIMEO, poll_ms)
     sock.bind(address)
-    logger.info("GOAT env on %s (%d episodes, split %s, shared)", address, len(env.episodes), env.split)
+    logger.info("GOAT env on %s (%d episodes, split %s, shared%s)", address, len(env.episodes), env.split,
+                f", {len(jobs)} queued jobs" if jobs is not None else "")
     slots: Dict[bytes, dict] = {}  # client id -> saved state
-    held: Dict[bytes, dict] = {}  # client id -> reset waiting for another scene
+    held: Dict[bytes, dict] = {}  # client id -> reset or next_job waiting for another scene
+    last_seen: Dict[bytes, float] = {}  # client id -> monotonic time of last message
     seen_any = False
 
     def reply(cid, msg):
@@ -364,6 +422,42 @@ def serve_shared(env: GoatEnv, address: str):
     def scene_of(d):
         ep = env.episodes[d["episode"]]
         return os.path.normpath(os.path.join(env.data, "scene_datasets", ep["scene_id"]))
+
+    pending_by_scene: Optional[Dict[str, deque]] = None
+    active_jobs: Dict[bytes, dict] = {}
+    if jobs is not None:
+        pending_by_scene = {}
+        for j in jobs:
+            pending_by_scene.setdefault(scene_of(j), deque()).append(j)
+
+    def requeue(cid):
+        job = active_jobs.pop(cid, None)
+        if job is not None and pending_by_scene is not None:
+            sc = scene_of(job)
+            pending_by_scene.setdefault(sc, deque()).appendleft(job)
+            logger.warning("re-queued %s ep %s (%s) from slot %s",
+                           os.path.basename(sc), job.get("episode"), job.get("mode"), cid.hex()[:8])
+
+    def next_nonempty_scene() -> Optional[str]:
+        if pending_by_scene is None:
+            return None
+        for sc, q in pending_by_scene.items():
+            if q:
+                return sc
+        return None
+
+    def prune_stale():
+        now = time.monotonic()
+        for c in list(slots):
+            limit = held_stale_s if c in held else active_stale_s
+            age = now - last_seen.get(c, now)
+            if age > limit:
+                logger.warning("evicting stale %s slot %s (silent %.0fs)",
+                               "held" if c in held else "active", c.hex()[:8], age)
+                slots.pop(c, None)
+                held.pop(c, None)
+                last_seen.pop(c, None)
+                requeue(c)
 
     def run(cid, cmd, data):
         st = slots.setdefault(cid, {})
@@ -388,36 +482,94 @@ def serve_shared(env: GoatEnv, address: str):
         reply(cid, out)
 
     def release():
-        """Load the next scene once every live slot is held, and serve the resets that want it."""
+        """Load the next scene once every live slot is held (and none still await env.scene)."""
+        prune_stale()
+        if pending_by_scene is not None:
+            if active_jobs or not held:
+                return
+            if env.scene is not None and pending_by_scene.get(env.scene):
+                return
+            sc = next_nonempty_scene()
+            if sc is not None and sc != env.scene:
+                logger.info("all %d slots waiting: loading %s (%d queued jobs)",
+                            len(slots), os.path.basename(sc), len(pending_by_scene[sc]))
+                env._load_scene(sc)
+            return
         if not held or any(c not in held for c in slots):
             return
-        want: Dict[str, int] = {}
+        if env.scene is not None and any(scene_of(d) == env.scene for d in held.values()):
+            return
+        want: Dict[str, List[int]] = {}
         for d in held.values():
-            want[scene_of(d)] = want.get(scene_of(d), 0) + 1
-        scene = max(sorted(want), key=lambda k: want[k])
-        logger.info("all %d slots waiting: loading %s for %d of them", len(slots), os.path.basename(scene), want[scene])
-        for cid in [c for c, d in held.items() if scene_of(d) == scene]:
-            run(cid, "reset", held.pop(cid))
+            want.setdefault(scene_of(d), []).append(int(d["episode"]))
+        scene = min(sorted(want), key=lambda k: min(want[k]))
+        logger.info("all %d slots waiting: loading %s for %d of them",
+                    len(slots), os.path.basename(scene), len(want[scene]))
+        env._load_scene(scene)
 
     try:
         while True:
-            cid, _, raw = sock.recv_multipart()
+            try:
+                cid, _, raw = sock.recv_multipart()
+            except zmq.Again:
+                prune_stale()
+                if seen_any and not slots:
+                    break
+                release()
+                continue
             msg = pickle.loads(raw)
             cmd, data = msg.get("command"), msg.get("data")
             seen_any = True
             if cmd == "close":
                 slots.pop(cid, None)
                 held.pop(cid, None)
+                last_seen.pop(cid, None)
+                requeue(cid)
                 reply(cid, {"status": "success"})
                 if not slots:
                     break
                 release()
                 continue
             slots.setdefault(cid, {})
-            if cmd == "reset" and env.scene is not None and scene_of(data) != env.scene:
-                held[cid] = data
-                release()
+            last_seen[cid] = time.monotonic()
+            if cmd == "next_job":
+                if pending_by_scene is None:
+                    reply(cid, {"status": "error", "message": "server has no --jobs queue"})
+                    continue
+                active_jobs.pop(cid, None)
+                prune_stale()
+                if env.scene is not None and pending_by_scene.get(env.scene):
+                    job = pending_by_scene[env.scene].popleft()
+                    active_jobs[cid] = job
+                    held.pop(cid, None)
+                    reply(cid, {"status": "success", "job": job})
+                    continue
+                sc = next_nonempty_scene()
+                if sc is None:
+                    held.pop(cid, None)
+                    reply(cid, {"status": "success", "job": None})
+                    continue
+                if active_jobs:
+                    held[cid] = {"_wait_job": True}
+                    reply(cid, {"status": "wait"})
+                    continue
+                logger.info("queue switching to %s (%d queued jobs, %d live slots)",
+                            os.path.basename(sc), len(pending_by_scene[sc]), len(slots))
+                env._load_scene(sc)
+                job = pending_by_scene[sc].popleft()
+                active_jobs[cid] = job
+                held.pop(cid, None)
+                reply(cid, {"status": "success", "job": job})
                 continue
+            if cmd == "reset":
+                target = scene_of(data)
+                if env.scene is not None and target != env.scene:
+                    held[cid] = data
+                    release()
+                    if env.scene != target:
+                        reply(cid, {"status": "wait"})
+                        continue
+                held.pop(cid, None)
             run(cid, cmd, data)
     finally:
         env.close()
@@ -492,9 +644,10 @@ def main():
     sub = parser.add_subparsers(dest="cmd", required=True)
     for name in ("serve", "tour"):
         p = sub.add_parser(name)
-        p.add_argument("--split", default="val_seen", choices=["val_seen", "val_seen_synonyms", "val_unseen"])
-        p.add_argument("--dataset", default="goat", choices=["goat", *VLNCE],
-                       help="goat (HM3D GOAT-Bench) or a VLN-CE set on MP3D, one 'vln' subtask per episode")
+        p.add_argument("--split", default="val_seen",
+                       choices=["val", "val_mini", "val_seen", "val_seen_synonyms", "val_unseen"])
+        p.add_argument("--dataset", default="goat", choices=["goat", *VLNCE, *OBJECTNAV],
+                       help="goat (HM3D GOAT-Bench), VLN-CE (r2r/rxr), or ObjectNav (objectnav_mp3d) on MP3D")
         p.add_argument("--gpu", type=int, default=0)
         p.add_argument("--data", default=DATA)
         p.add_argument("--navmesh_cell_height", type=float, default=None,
@@ -502,14 +655,27 @@ def main():
         if name == "serve":
             p.add_argument("--port", type=int, default=5560)
             p.add_argument("--shared", action="store_true", help="serve several clients on one sim (serve_shared)")
+            p.add_argument("--jobs", default=None,
+                           help="JSON file of {'episode', 'mode', ...} jobs for serve_shared dynamic work queue")
+            p.add_argument("--hfov", type=float, default=HFOV, help="Camera horizontal FOV in deg (default 120)")
+            p.add_argument("--image_hw", type=int, nargs=2, default=list(IMAGE_HW), metavar=("H", "W"),
+                           help="Camera resolution H W (default 270 480)")
+            p.add_argument("--rgb_down", action="store_true",
+                           help="Also render a -30 deg pitched RGB camera (`rgb_down`) for DualVLN/InternVLA-N1")
         else:
             p.add_argument("--out", required=True, help="Writes <out>/<scene>/frames/")
             p.add_argument("--scenes", nargs="*", help="Scene ids (default: all in the split)")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    env = GoatEnv(args.split, args.gpu, args.data, args.navmesh_cell_height, args.dataset)
+    env_kw = ({"hfov": args.hfov, "image_hw": tuple(args.image_hw), "rgb_down": args.rgb_down}
+              if args.cmd == "serve" else {})
+    env = GoatEnv(args.split, args.gpu, args.data, args.navmesh_cell_height, args.dataset, **env_kw)
     if args.cmd == "serve":
-        (serve_shared if args.shared else serve)(env, f"tcp://127.0.0.1:{args.port}")
+        if args.shared:
+            jobs = json.load(open(args.jobs)) if args.jobs else None
+            serve_shared(env, f"tcp://127.0.0.1:{args.port}", jobs=jobs)
+        else:
+            serve(env, f"tcp://127.0.0.1:{args.port}")
         return
     first = {}  # scene -> first episode index
     for i, ep in enumerate(env.episodes):

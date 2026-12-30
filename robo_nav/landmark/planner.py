@@ -12,6 +12,15 @@ PLAN_SCHEMA = obj_schema({
     "plan": {"type": "array", "items": {"type": "string"}, "description": "remaining landmark steps after this one"},
 })
 
+PLAN_PHOTO_SCHEMA = obj_schema({
+    "observation": {"type": "string", "description": "what the robot camera shows right now"},
+    "where_am_i": {"type": "string", "description": "position relative to landmarks in the map, or 'unsure'"},
+    "action": {"type": "string", "enum": ["instruct", "look_around", "view_landmark", "arrived", "give_up"]},
+    "instruction": {"type": "string", "description": "the single next instruction for the driving policy ('' unless action is instruct)"},
+    "landmark": {"type": "string", "description": "exact landmark name from the map whose stored photo you want to inspect ('' unless action is view_landmark)"},
+    "plan": {"type": "array", "items": {"type": "string"}, "description": "remaining landmark steps after this one"},
+})
+
 # When the planner may declare arrival. 'old' is the wording of the first GOAT val_unseen run; 'new' aims
 # at GOAT's success zone (0.25 m from a view point, i.e. close to the goal with it in view).
 ARRIVE = {
@@ -33,7 +42,7 @@ def fov_note(hfov_deg: float, has_look_around: bool = True) -> str:
 
 
 def planner_system(map_md: str, camera: str = "about 20 cm above the floor", arrive: str = "old",
-                   hfov_deg: float = 120.0) -> List[dict]:
+                   hfov_deg: float = 120.0, with_photos: bool = False) -> List[dict]:
     cam_line = (f"Its camera is {camera} and faces forward."
                 if round(float(hfov_deg)) == 120
                 else f"Its camera is {camera}, faces forward and {fov_note(hfov_deg, has_look_around=True)}.")
@@ -50,5 +59,14 @@ def planner_system(map_md: str, camera: str = "about 20 cm above the floor", arr
         "Rules: describe only physical things -- furniture, appliances, doors, wall corners, colors. Never "
         "name rooms or room types. Use action 'look_around' to get eight views (45 degrees apart) when you "
         f"cannot tell where the robot is, 'arrived' only when {ARRIVE[arrive]}, and 'give_up' only if the "
-        "goal cannot be found.\n\n# Landmark map\n\n" + map_md)
+        "goal cannot be found.")
+    if with_photos:
+        text += (
+            "\n\nEach landmark in the map also has a stored reference photo from the walkthrough tour. "
+            "Use action 'view_landmark' with `landmark` set to an exact landmark name from the map (and "
+            "`instruction: ''`) to inspect its stored photo -- this costs zero robot steps. Use it when "
+            "you want to see what a landmark or goal looks like, disambiguate where you are, or compare "
+            "against a nearby object before calling 'arrived' so you do not stop at a lookalike."
+        )
+    text += "\n\n# Landmark map\n\n" + map_md
     return [{"type": "text", "text": text, "cache_control": {"type": "ephemeral"}}]
